@@ -1,0 +1,48 @@
+{% extends 'admin/change_form.html' %}
+{% block after_field_sets %}
+{{ block.super }}
+<style>
+#content-main .studio-edit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,1fr);gap:20px;align-items:start}
+.studio-edit .aligned label{float:none;display:block;width:auto;margin-bottom:7px}
+.studio-edit .aligned .flex-container{display:block}.studio-edit .aligned .help{margin:6px 0;padding:0}
+.studio-edit textarea,.studio-edit input[type=text],.studio-edit input[type=url],.studio-edit .selector{width:100%;box-sizing:border-box}
+.studio-edit textarea{height:140px;line-height:1.6;resize:vertical}.studio-edit #id_body{height:340px}
+.studio-edit .selector-available,.studio-edit .selector-chosen{width:43%}
+.studio-edit .selector select,.studio-edit .selector-filter input{max-width:100%}
+#live{position:sticky;top:10px;height:82vh;width:100%;border-radius:16px;border:1px solid #dce3f1;background:white}
+.fmt{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}.fmt button{border:1px solid #cedbed;background:#f6f9ff;color:#224873;padding:6px 10px;border-radius:6px;cursor:pointer}
+@media(max-width:960px){#content-main .studio-edit{display:block}#live{height:540px;position:static}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const form=document.querySelector('#content-main form'),fields=[...form.querySelectorAll('fieldset.module.aligned')]
+const wrap=document.createElement('div'),left=document.createElement('div'),live=document.createElement('iframe')
+live.id='live';live.title='Interactive draft preview';wrap.className='studio-edit'
+fields[0].before(wrap);wrap.append(left,live);fields.forEach(f=>left.append(f))
+let timer,seq=0,last=''
+const show=async()=>{
+ const n=++seq,d=Object.fromEntries(new FormData(form))
+ d.type='draft';d.lessons=Array.from(form.querySelectorAll('#id_lessons_to option'),o=>o.textContent)
+ if(d.formula){
+ try{let r=await fetch('/graph-preview/',{method:'POST',body:new FormData(form)});Object.assign(d,await r.json())}
+ catch(e){d.error='Preview unavailable'}
+ }
+ if(n!==seq)return
+ delete d.csrfmiddlewaretoken
+ const key=JSON.stringify(d)
+ if(last!==key){last=key;live.contentWindow.postMessage(d,location.origin)}
+}
+function update(){clearTimeout(timer);timer=setTimeout(show,260)}
+for(let t of left.querySelectorAll('textarea')){
+ let bar=document.createElement('div');bar.className='fmt';t.before(bar)
+ for(let [label,mark,end] of [['Bold','**','**'],['Italic','*','*'],['Heading','\n## ',''],['List','\n- ',''],['Formula','`','`'],['π','π',''],['Δ','Δ',''],['²','²','']]){
+ let b=document.createElement('button');b.type='button';b.textContent=label
+ b.onclick=()=>{let value=t.value.slice(t.selectionStart,t.selectionEnd)||(end?'text':'')
+ t.setRangeText(mark+value+end,t.selectionStart,t.selectionEnd,'end');t.focus();update()}
+ bar.append(b)}
+}
+live.onload=()=>{last='';show()};live.src='/#studio-preview'
+form.addEventListener('input',update);form.addEventListener('change',update);form.addEventListener('click',update)
+})
+</script>
+{% endblock %}

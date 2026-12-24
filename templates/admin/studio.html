@@ -1,0 +1,4 @@
+{% extends "admin/base_site.html" %}
+{% block content %}<div class="studio"><h1>Learning library</h1>
+<section class="blue"><h2>Manage content</h2><a href="/admin/labs/lesson/">{{ lessons }} labs</a> · <a href="/admin/labs/note/">{{ notes }} notes</a> · <a href="/admin/labs/book/">Books</a></section>
+<section><h2>Recently edited notes</h2>{% for note in recent %}<p><a href="/admin/labs/note/{{ note.pk }}/change/">{{ note.title }}</a></p>{% endfor %}</section></div>{% endblock %}

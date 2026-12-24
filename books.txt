@@ -1,0 +1,16 @@
+University Physics, Volume 1|Ling, Sanny & Moebs|Mechanics & waves|Start with free-body diagrams, then connect energy and momentum to oscillations.|projectile|https://openstax.org/details/books/university-physics-volume-1
+University Physics, Volume 2|Ling, Sanny & Moebs|Thermal physics & E&M|Build intuition for fields, electric potential and the laws of thermodynamics.|electric|https://openstax.org/details/books/university-physics-volume-2
+University Physics, Volume 3|Ling, Sanny & Moebs|Modern physics|Work from wave optics to relativity, atoms and the quantum world.|light|https://openstax.org/details/books/university-physics-volume-3
+Classical Mechanics|John R. Taylor|Mechanics|Move from Newtonian motion to generalized coordinates and the action principle.|action
+Introduction to Electrodynamics|David J. Griffiths|Electromagnetism|Practice vector calculus through boundary conditions and Maxwell’s equations.|electric
+Introduction to Quantum Mechanics|David J. Griffiths & Darrell F. Schroeter|Quantum mechanics|Work through wavefunctions, operators and one-dimensional potentials.|box
+An Introduction to Thermal Physics|Daniel V. Schroeder|Thermodynamics|Connect entropy, multiplicity and probability to thermal equilibrium.|spin
+Introduction to Error Analysis|John R. Taylor|Laboratory methods|Estimate uncertainties, fit data and report results with appropriate precision.|error
+Classical Mechanics|Goldstein, Poole & Safko|Analytical mechanics|Develop canonical transformations and Hamiltonian dynamics.|action
+Classical Electrodynamics|John David Jackson|Electromagnetism|Study boundary-value problems, radiation and relativistic fields.|electric
+Modern Quantum Mechanics|J. J. Sakurai & Jim Napolitano|Quantum mechanics|Explore spin, symmetries and measurement using state vectors.|qubit
+Statistical Mechanics|R. K. Pathria & Paul D. Beale|Statistical mechanics|Compare ensembles and derive thermodynamic quantities from partition functions.|spin
+Gravitation and Cosmology|Steven Weinberg|General relativity|Connect curved spacetime to cosmological models and observable redshifts.|metric
+An Introduction to Quantum Field Theory|Michael Peskin & Daniel Schroeder|Quantum fields|Build from relativistic fields to perturbative scattering.|field
+Solid State Physics|Neil Ashcroft & N. David Mermin|Condensed matter|Study reciprocal lattices, bands and electron transport.|band
+Introduction to Plasma Physics and Controlled Fusion|Francis F. Chen|Plasma physics|Explore collective motion, shielding and plasma waves.|plasma

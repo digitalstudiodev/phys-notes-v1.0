@@ -1,0 +1,471 @@
+[
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 1 - Newton's Laws of Motion",
+    "url": "https://app.notion.com/p/b80d9bddc66f494bb0a16ef09c4be7b0",
+    "lab": "projectile",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 2 - Projectiles and Charged Particles",
+    "url": "https://app.notion.com/p/8b86420bd5624bb6be18825ed1bc1717",
+    "lab": "projectile",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 3 - Momentum and Angular Momentum",
+    "url": "https://app.notion.com/p/25897b48867348099d23292d62a45c36",
+    "lab": "rotation",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 4 - Energy",
+    "url": "https://app.notion.com/p/6d83a6d9e69341c9aadcbcc42b1a5545",
+    "lab": "spring",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 5 - Oscillations",
+    "url": "https://app.notion.com/p/f98a077313934601906d211a5fe6e88d",
+    "lab": "spring",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 6 - Calculus of Variations",
+    "url": "https://app.notion.com/p/2cef8b32939445a39ce25b4c372294c4",
+    "lab": "action",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 7 - Lagrange's Equations",
+    "url": "https://app.notion.com/p/a5893ae055b84be49f6ba35b4852428a",
+    "lab": "action",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 8 - Two-Body Central Force Problems",
+    "url": "https://app.notion.com/p/beca7b6d34754d2796360d96604c8caa",
+    "lab": "orbit",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 9 - Mechanics in Noninertial Frames",
+    "url": "https://app.notion.com/p/3d980f92bd5c4423a436a56fa176cad7",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Classical mechanics",
+    "title": "Chapter 10 - Rotational Motion of Rigid Bodies",
+    "url": "https://app.notion.com/p/f2fb3ee34a134ba3ad256d48cbc69186",
+    "lab": "rotation",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 1 · 2020-09-03",
+    "url": "https://app.notion.com/p/24f9896ba45c4f29b8062ec6bac79933",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 2 · 2020-09-08",
+    "url": "https://app.notion.com/p/0674c65259ff4d97bcec97c8c3197269",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 3 · 2020-09-10",
+    "url": "https://app.notion.com/p/364f2abbcc6b4538847ce9c149548da6",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 4 · 2020-09-14",
+    "url": "https://app.notion.com/p/7a44c9a094054eea9a4f918a3af90d17",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 5 · 2020-09-17",
+    "url": "https://app.notion.com/p/2aa6137135e545dca0e86649eb0d3f00",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 6 · 2020-09-21",
+    "url": "https://app.notion.com/p/c8d3b342b667416e8c690266810ac8c3",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 7 · 2020-09-24",
+    "url": "https://app.notion.com/p/5ae84b347bbb48b8a80aa61045b271fa",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 8 · 2020-09-28",
+    "url": "https://app.notion.com/p/cf7d522ddd434bc99878ea989a3e56e5",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 9 · 2020-10-01",
+    "url": "https://app.notion.com/p/7e6cac02999844bab3cbda97e67d0591",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 10 · 2020-10-05",
+    "url": "https://app.notion.com/p/1b450ce33e9441f5a78d6ea32876f0cb",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 11 · 2020-10-08",
+    "url": "https://app.notion.com/p/b4ce7abad1a544eebf5aaee21a324abc",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 12 · 2020-10-12",
+    "url": "https://app.notion.com/p/12b0fbdbe64b4832ac9c0efdfa93a1de",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 13 · 2020-10-15",
+    "url": "https://app.notion.com/p/8c273452d78e47768a7d7aed58248e36",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 14 · 2020-10-19",
+    "url": "https://app.notion.com/p/d60ee0ade77b48c2b553d45b961ee923",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 15 · 2020-10-26",
+    "url": "https://app.notion.com/p/2fda357f24b5468790e59434a69fb3ea",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 16 · 2020-10-29",
+    "url": "https://app.notion.com/p/7fd6ea42e38b4cf7b2d719a6ad674314",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 17 · 2020-11-02",
+    "url": "https://app.notion.com/p/39595028a3dc4e368c841d1b7bf89603",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 18 · 2020-11-05",
+    "url": "https://app.notion.com/p/e1514b07256f456aa9561fc544cb2940",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 19 · 2020-11-09",
+    "url": "https://app.notion.com/p/2560d8165bbb42ebb191728acb2790d7",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 20 · 2020-11-12",
+    "url": "https://app.notion.com/p/237ee4757cca4abe80227d4e64d3d9ea",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 21 · 2020-11-16",
+    "url": "https://app.notion.com/p/c3cb642d138c45adadd8a52ee500b4c5",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 22 · 2020-11-19",
+    "url": "https://app.notion.com/p/5410ccdcccc74ef7917941b6d9a84b7f",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 23 · 2020-11-23",
+    "url": "https://app.notion.com/p/0467da1c43cf46c4a34a05a434b74174",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 24 · 2020-11-26",
+    "url": "https://app.notion.com/p/160bf818ef9140e5ba2b8411d6776d18",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 25 · 2020-11-30",
+    "url": "https://app.notion.com/p/88dbca68b1c741578a8cfb762ca54879",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 26 · 2020-12-03",
+    "url": "https://app.notion.com/p/668654cb372d490bbba69115d9d29e47",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Lecture archive",
+    "title": "Lecture 27 · 2020-12-07",
+    "url": "https://app.notion.com/p/209c298caf7641dc803b982be26abd99",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "1.1 The Schrodinger Equation",
+    "url": "https://app.notion.com/p/51b3ba26df684ecba47011154c71e46d",
+    "lab": "box",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "An Introduction to Hilbert Spaces",
+    "url": "https://app.notion.com/p/916a0314fb06465daed8e0a9feea3853",
+    "lab": "qubit",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "1.2 The Statistical Interpretation",
+    "url": "https://app.notion.com/p/f58c4e11d8994ff189cff6e80cb6358d",
+    "lab": "qubit",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "1.3 Probability",
+    "url": "https://app.notion.com/p/daf4df88c77b4be0ae7b3c8401c24da9",
+    "lab": "qubit",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "1.4 Normalization",
+    "url": "https://app.notion.com/p/bb1f4335f16d42779c197be65ff22604",
+    "lab": "box",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "1.6 The Uncertainty Principle",
+    "url": "https://app.notion.com/p/545f4336dd324ec8b075e8e96fb15a0b",
+    "lab": "box",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "1.5 Momentum",
+    "url": "https://app.notion.com/p/13ab8f29487f4381b96cb16e6e4bdcc5",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "2.3 The Harmonic Oscillator",
+    "url": "https://app.notion.com/p/fdbaaf9ee0124851a58ace8c8fadd4fe",
+    "lab": "spring",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "2.1 Stationary States",
+    "url": "https://app.notion.com/p/c0e08155db49486a97c44925fb3199f4",
+    "lab": "box",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "2.2 The Infinite Square Well",
+    "url": "https://app.notion.com/p/2a346424df0f4919ac46185618aa567e",
+    "lab": "box",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "2.4 The Free Particle",
+    "url": "https://app.notion.com/p/51dee9f72b474caa87b9327e0775b866",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "2.5 The Delta Function Potential",
+    "url": "https://app.notion.com/p/0f3e4bcb39ba4cfbba9840320bd2fa6c",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "2.6 The Finite Square Well",
+    "url": "https://app.notion.com/p/8f01b79750334a24b6f29dae1182d666",
+    "lab": "box",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "The Scattering Matrix",
+    "url": "https://app.notion.com/p/b3071e564ec842b091e22ed7309beb19",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Class Notes Oct 1",
+    "url": "https://app.notion.com/p/409d0b0322e64ae28fd77b5eaa8ec33c",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Class Notes Oct 15",
+    "url": "https://app.notion.com/p/2883199b299943509f97b43e5f6b78d2",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Class Notes Sept 24",
+    "url": "https://app.notion.com/p/2939d6e510db4dbda83fa5ffc5469fff",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Class Notes Sept 28",
+    "url": "https://app.notion.com/p/27281b2da22d40a6bb9fe0a279660199",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Class Notes Oct 8",
+    "url": "https://app.notion.com/p/43c8017f4f264abdb3efa2a0b55720ed",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Chapter 3 Pre-requisite Information",
+    "url": "https://app.notion.com/p/581109e751f846f4a25d7dd130395de0",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Hermitian Operators",
+    "url": "https://app.notion.com/p/aa44207ecbdf4f468a4c62768f5e79df",
+    "lab": "qubit",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Commutators",
+    "url": "https://app.notion.com/p/2a91240beafc44e6858422db26e85dff",
+    "lab": "qubit",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Class Notes Nov 2",
+    "url": "https://app.notion.com/p/8e5164c6d06a4339bc4df4e7fbdb5d59",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Quantum mechanics",
+    "title": "Class Notes Nov 9",
+    "url": "https://app.notion.com/p/8cf383e70c9f4862bd4643ee1ab7a7e3",
+    "lab": "",
+    "note": ""
+  },
+  {
+    "group": "Wu Lab",
+    "title": "Magneto-Optical Trap",
+    "url": "https://app.notion.com/p/22d9527f964e499ba64b0b3585e2a2f0?pvs=204",
+    "lab": "mot",
+    "note": "A magneto-optical trap combines counterpropagating laser beams with a magnetic field gradient. Separate the force that depends on position from the force that depends on velocity."
+  },
+  {
+    "group": "Wu Lab",
+    "title": "Doppler cooling limit",
+    "url": "https://app.notion.com/p/c79bfeb471344721baebe4bd0caea0f1?pvs=204",
+    "lab": "mot",
+    "note": "Red-detuned light moving against an atom shifts closer to resonance in its frame. Absorption preferentially opposes motion. Random recoil limits cooling."
+  },
+  {
+    "group": "Wu Lab",
+    "title": "Zeeman Shift",
+    "url": "https://app.notion.com/p/3c088d18e9f54b61b8806fd3164e576b?pvs=204",
+    "lab": "zeeman",
+    "note": "Spectral splitting gives a way to measure fields in stars and plasmas. Compare the spacing of magnetic sublevels as you increase the applied field."
+  },
+  {
+    "group": "Wu Lab",
+    "title": "Atom Interferometry",
+    "url": "https://app.notion.com/p/c829508b099b41349dbd3f41bbb53a2e?pvs=204",
+    "lab": "waves",
+    "note": "Coherent matter-wave paths accumulate different phases before recombination. Use the wave lab as an analogy for varying phase, not as a model of the atom detector."
+  },
+  {
+    "group": "Wu Lab",
+    "title": "Simulating atomic motion in a magneto-optical trap",
+    "url": "https://app.notion.com/p/a243a55a93294436a1c7e03305c123f2?pvs=204",
+    "lab": "mot",
+    "note": "Research reading on simulated atomic motion. Compare a linear force approximation with the full trap dynamics."
+  },
+  {
+    "group": "Optical engineering",
+    "title": "First Order Optical System Design",
+    "url": "https://app.notion.com/p/f72248c8fcec4b03bdc2d063587c40df?pvs=204",
+    "lab": "light",
+    "note": "Trace a ray across a boundary and measure angles from its normal. Compare the small-angle approximation with the full refraction law."
+  }
+]
