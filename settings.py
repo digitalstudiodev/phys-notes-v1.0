@@ -10,7 +10,7 @@ if job_env.is_file():
             os.environ.setdefault(name.strip(),value.strip().strip(chr(34)+chr(39)))
 DEBUG = os.getenv('DEBUG','1') == '1'
 SECRET_KEY = os.getenv('SECRET_KEY') or (secrets.token_hex(48) if DEBUG else os.environ['SECRET_KEY'])
-ALLOWED_HOSTS = os.getenv('HOSTS','localhost,127.0.0.1,[::1],www.phys-notes.com,phys-notes.com').split(',')
+ALLOWED_HOSTS = os.getenv('HOSTS','localhost,127.0.0.1,[::1],www.phys-notes.com,phys-notes.com','phys-notes-e0f3e8904f00.herokuapp.com').split(',')
 ROOT_URLCONF = 'server'
 INSTALLED_APPS = ['django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','labs']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware']
