@@ -1,1 +1,1 @@
-web: gunicorn fieldwork.wsgi
+web: gunicorn wsgi
