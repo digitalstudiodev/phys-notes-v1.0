@@ -1041,7 +1041,7 @@ async function ai44(id=''){
  }
  }catch(err){v.textContent=err.message}
 }
-async function boardPage(position){
+async function boardPage(position,reportDay){
  heading('Careers','Physics job board','Search US openings. Apply on LinkedIn or Indeed.')
  let v=$('body')
  const select=(key,opts)=>'<select name="'+key+'" aria-label="'+key+'">'+Object.entries(opts).map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select>'
@@ -1055,7 +1055,7 @@ async function boardPage(position){
  if(!v.isConnected)return
  let list=jobs.map(score).filter(j=>(!source.value||j.source===source.value)&&j.pay>=Number($('pay44').value)&&[j.company,j.location,j.title,j.description].join(' ').toLowerCase().includes($('local44').value.toLowerCase()))
  list.sort((a,b)=>({recent:Date.parse(b.posted||0)-Date.parse(a.posted||0),match:b.score-a.score,pay:b.pay-a.pay})[order.value]||0)
- host.innerHTML=list.map(j=>`<article class="panel"><small>${esc(j.source)} · ${esc(j.employment||'')} ${esc((j.posted||'').slice(0,10))}</small><h3>${esc(j.title)}</h3><b>${esc(j.company)} · ${esc(j.location)}</b>${j.pay?' · up to $'+j.pay.toLocaleString():''}${j.score>=0?'<details><summary>'+j.score+'% keyword overlap</summary>Found · '+esc(j.hit.join(', ')||'None')+'<br>Not detected · '+esc(j.missing.join(', ')||'None')+'</details>':''}<p>${esc(j.description.slice(0,240))}</p><details><summary>Full description</summary>${esc(j.description)}</details>${ext(j.url,'Apply on '+esc(j.source))}</article>`).join('')||'No matching openings on this page.'
+ host.innerHTML=list.map(j=>`<article class="panel"><small>${esc(j.source)} · ${esc(j.employment||'')} ${esc((j.posted||'').slice(0,10))}</small><h3>${esc(j.title)}</h3><b>${esc(j.company)} · ${esc(j.location)}</b>${j.pay?' · up to $'+j.pay.toLocaleString():''}${j.score>=0?'<details><summary>'+j.score+'% keyword overlap</summary>Found · '+esc(j.hit.join(', ')||'None')+'<br>Not detected · '+esc(j.missing.join(', ')||'None')+'</details>':''}<p>${esc(j.description.slice(0,240))}</p><details><summary>Full description</summary>${esc(j.description)}</details>${j.url?ext(j.url,'Apply on '+esc(j.source)):'Sample posting · Preview only'}</article>`).join('')||'No matching openings on this page.'
  }
  for(let e of [order,$('local44'),$('pay44')])e.oninput=draw
  source.onchange=()=>load(1)
@@ -1065,11 +1065,11 @@ async function boardPage(position){
  jobs=d.items;$('prev44').disabled=n===1;$('next44').disabled=n>=20;$('info44').textContent='Page '+page+' · '+(d.status==='ok'?'JSearch':d.status==='unconfigured'?'Set JSEARCH_API_KEY on the server':d.status)+(Object.keys(d.failures||{}).length?' · Partial results · '+Object.entries(d.failures).map(([k,v])=>k+' '+v).join(', '):'')+(!jobs.length&&d.status==='ok'?' · No verified job links for these filters. Try broader terms.':'');draw()}
  f.onsubmit=e=>{e.preventDefault();load(1)};$('prev44').onclick=()=>load(page-1);$('next44').onclick=()=>load(page+1)
  if(position){
- let snap=await feed16('/market-trends/')
+ let snap=await report48(reportDay)
  if(!v.isConnected||seq)return
  jobs=snap.items.filter(j=>j.id===position)
  $('prev44').disabled=$('next44').disabled=true
- $('info44').innerHTML=go('jobs','← Market trends')+(jobs.length?' · Daily snapshot':' · This opening is no longer in the latest snapshot. Try a new search.')
+ $('info44').innerHTML=go(reportDay?'jobs/'+reportDay:'jobs','← Market trends')+(reportDay?' · Archived listing from '+esc(reportDay)+' · The original posting may have closed.':' · Daily snapshot')+(jobs.length?'':' · Listing unavailable for this date.')
  draw()
  }else load(1)
  if(!offline&&user.name)try{let m=await (await fetch('/match/')).json();if(m.resume&&Object.keys(m.profile).length){let result=await pdfText(await (await fetch('/documents/resume/'+m.resume+'/')).blob());if(!result.text.trim())throw Error();profile=words(result.text+' '+JSON.stringify(m.profile));draw()}}catch{v.insertAdjacentHTML('beforeend','<p>Match unavailable. Use a text-based résumé and complete your profile.</p>')}
@@ -5064,7 +5064,8 @@ if(route==='settings')return settings34()
 if(route.startsWith('certificate/'))return path34(route.split('/')[1])
 if(route==='graphs'){main.innerHTML='<section class="panel" id="graphs27"></section>';return graph27($('graphs27'))}
 if(route==='ask')return chat27()
-if(route.startsWith('board/'))return boardPage(route.split('/')[1]);if(route==='physics-ai')return ai44();if(route==='support')return support44();if(route==='features')return features21()
+if(route.startsWith('jobs/'))return jobsPage(route.slice(5))
+if(route.startsWith('board/'))return boardPage(...route.split('/').slice(1));if(route==='physics-ai')return ai44();if(route==='support')return support44();if(route==='features')return features21()
 if(route.split('/')[0]==='discuss')return forum42(route.split('/')[1])
 if(route.split('/')[0]==='math')return openDesk(route.replace(/^math/,'textbooks'))
 if(Object.hasOwn(desks,route.split('/')[0]))return openDesk(route)
@@ -5141,21 +5142,45 @@ function bars(rows){
  let peak=Math.max(1,...rows.map(r=>r[1]))
  return rows.map(([label,n,url,more])=>`<div class="meter"><div>${url?ext(url,label):esc(label)}<strong>${n.toLocaleString()}</strong></div><div class="track"><i style="width:${100*n/peak}%"></i></div>${more?'<span>'+esc(more)+'</span>':''}</div>`).join('')
 }
-async function jobsPage(){
- heading('Careers · US','Market trends','A daily sample of LinkedIn and Indeed openings from JSearch. Each area uses one search page for the past month. Related careers may accept several degrees.')
- let v=$('body');v.textContent='Checking the latest snapshot…'
- let d=await feed16('/market-trends/')
+async function report48(day){
+ if(offline&&offlineMarket)return offlineMarket[day||'latest']||{status:'missing',items:[]}
+ if(!day)return feed16('/market-trends/')
+ if(offline)return {status:'preview',items:[]}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return {status:'missing',items:[]}
+ try{
+ const r=await fetch('/market-trends/?date='+day,{cache:'no-store'})
+ if(r.ok||[400,404].includes(r.status))return await r.json()
+ }catch{}
+ return {status:'unavailable',items:[]}
+}
+async function jobsPage(day=''){
+ heading('Careers · US','Market trends',offline?'Preview only · All reports and listings shown here are fictional examples.':'A daily sample of LinkedIn and Indeed openings from JSearch. Each area uses one search page for the past month. Related careers may accept several degrees.')
+ let v=$('body');v.textContent='Opening market report…'
+ let d=await report48(day)
  if(!v.isConnected)return
+ if(!d.areas&&day){v.innerHTML='<p role="status">'+(['missing','invalid_date'].includes(d.status)?'No saved report for this date.':'This report is unavailable.')+'</p>'+go('jobs','Latest market report');return}
  if(!d.areas){v.innerHTML='<p>'+esc(d.warning||({preview:'Live data requires the connected site.',unconfigured:'Configure JSearch to begin collecting daily samples.',waiting:'Waiting for a successful daily refresh. Check the scheduled job and provider quota.'})[d.status]||'Market data unavailable.')+'</p>'+go('board','Search the job board');return}
  let size=Math.max(1,...d.areas.map(a=>a.count||0))
  let series=d.series||[],peak=Math.max(1,...series.map(p=>p.count))
- let chart=series.length>1?'<section class="panel"><h3>Daily posting links · last 30 samples</h3><div style="display:flex;align-items:end;height:125px;gap:4px">'+series.map(p=>'<span title="'+esc(p.day)+' · '+p.count+'" style="flex:1;background:'+(p.partial?'#b97f26':'#3669d8')+';height:'+Math.max(2,100*p.count/peak)+'%;border-radius:5px 5px 0 0"></span>').join('')+'</div><details><summary>Daily counts · amber indicates incomplete searches</summary>'+series.map(p=>'<p>'+esc(p.day)+' · '+p.count+(p.partial?' · partial':'')+'</p>').join('')+'</details></section>':''
- v.innerHTML=`<div class="panel"><small>${d.stale?'Last available sample':'Updated'} · ${new Date(d.asof).toLocaleString()}</small><h2>${d.items.length} distinct posting links · ${new Set(d.items.map(j=>j.company).filter(Boolean)).size} employers</h2><p>${esc(d.warning||"")}</p><p>Counts can overlap across searches. Changes compare matching listings with ${esc(d.before||'the next available comparison once another sample is saved')}. Listings may close after collection.</p></div>${chart}
+ const dates=d.dates||[],index=dates.indexOf(d.day)
+ const label=iso=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})
+ const archive=dates.length?`<section class="panel"><div class="row"><label for="report48"><b>Report date</b> · UTC</label>
+ <select id="report48">${dates.map(dt=>'<option value="'+dt+'" '+(d.day===dt?'selected':'')+'>'+label(dt)+'</option>').join('')}</select>
+ ${dates[index+1]?'<a href="#jobs/'+dates[index+1]+'">← Older</a>':''}
+ ${dates[index-1]?'<a href="#jobs/'+dates[index-1]+'">Newer →</a>':''}
+ ${day?'<a class="btn" href="#jobs">Latest report</a>':''}</div>
+ <small>${dates.length} saved report${dates.length===1?'':'s'} · Only days with a successful snapshot are listed.</small></section>`:''
+ const chart=series.length?`<section class="panel"><h3>Daily posting links · ${series.length} report${series.length===1?'':'s'}</h3><p>Select a bar to open its report. Amber indicates incomplete searches.</p>
+ <div style="display:flex;align-items:end;height:125px;gap:4px">${series.map(p=>`<a href="#jobs/${p.day}" aria-label="${label(p.day)} · ${p.count} postings" title="${label(p.day)} · ${p.count}" style="flex:1;border-radius:5px 5px 0 0;background:${p.partial?'#b97f26':'#3669d8'};height:${Math.max(3,100*p.count/peak)}%"></a>`).join('')}</div>
+ <div class="row" style="justify-content:space-between"><small>${label(series[0].day)}</small><small>${label(series.at(-1).day)}</small></div>
+ <details><summary>View daily counts</summary>${series.map(p=>'<p>'+go('jobs/'+p.day,label(p.day)+' · '+p.count+(p.partial?' · partial':''))+'</p>').join('')}</details></section>`:''
+ v.innerHTML=archive+`<div class="panel"><small>${day?'Archived report':d.stale?'Last available report':'Latest report'} · ${new Date(d.asof).toLocaleString('en-US',{timeZone:'UTC'})} UTC</small><h2>${d.items.length} distinct posting links · ${new Set(d.items.map(j=>j.company).filter(Boolean)).size} employers</h2><p>${esc(d.warning||"")}</p><p>Counts can overlap across searches. ${d.before?'Changes compare with '+label(d.before)+'.':'This is the first saved report.'} Listings may close after collection.</p></div>${chart}
  <div class="cols45">${['Physics fields','Related career paths'].map((label,i)=>'<section class="panel"><h3>'+label+'</h3>'+d.areas.slice(i?8:0,i?12:8).map(a=>'<button class="trend45" data-key="'+a.key+'">'+esc(a.name)+(Object.keys(a.partial||{}).length?' (partial)':'')+' · '+(a.count===null?'Unavailable':a.count+(a.before===null?'':' ('+(a.count>a.before?'+':'')+(a.count-a.before)+')'))+'<progress value="'+(a.count||0)+'" max="'+size+'"></progress></button>').join('')+'</section>').join('')}</div>
  <details class="panel"><summary>Most frequent job titles</summary>${d.titles.map(([t,n])=>'<p>'+esc(t)+' · '+n+'</p>').join('')}</details><div id="positions45"></div>`
+ if($('report48'))$('report48').onchange=e=>location.hash='jobs/'+e.target.value
  function show(key){
  let area=d.areas.find(a=>a.key===key)
- $('positions45').innerHTML='<h2>'+esc(area?.name||'All openings')+'</h2><button>Show all</button>'+d.items.filter(j=>!key||j.areas.includes(key)).map(j=>'<article class="panel"><small>'+esc(j.source)+' · '+esc(j.location)+'</small><h3>'+esc(j.title)+'</h3><p>'+esc(j.company)+'</p>'+go('board/'+j.id,'View on job board')+'</article>').join('')
+ $('positions45').innerHTML='<h2>'+esc(area?.name||'All openings')+'</h2><button>Show all</button>'+d.items.filter(j=>!key||j.areas.includes(key)).map(j=>'<article class="panel"><small>'+esc(j.source)+' · '+esc(j.location)+'</small><h3>'+esc(j.title)+'</h3><p>'+esc(j.company)+'</p>'+go('board/'+j.id+(d.day?'/'+d.day:''),'View on job board')+'</article>').join('')
  $('positions45').querySelector('button').onclick=()=>show('')
  }
  show('');v.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{show(b.dataset.key);$('positions45').scrollIntoView()})

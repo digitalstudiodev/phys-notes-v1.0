@@ -4,7 +4,7 @@ import logging
 import os
 import time
 from collections import Counter
-from datetime import timedelta
+from datetime import date, timedelta
 from django.conf import settings
 from django.db import close_old_connections
 from django.http import JsonResponse
@@ -57,10 +57,10 @@ def refresh(force=False):
             entry=found.setdefault(uid,dict(job,id=uid,areas=[]))
             if slug not in entry['areas']:entry['areas'].append(slug)
     if found:
-        MarketSnapshot.objects.update_or_create(source=SOURCE,day=ts.date(),defaults=dict(captured=now(),payload=dict(items=list(found.values()),failed=failed,partial=partial)))
+        MarketSnapshot.objects.update_or_create(source=SOURCE,day=ts.date(),defaults=dict(captured=now(),payload=dict(items=list(found.values()),failed=failed,partial=partial,definitions=AREAS,area_order=list(AREAS))))
     lease.payload=dict(done=bool(found),failed=failed,empty=not found)
     lease.save(update_fields=['payload'])
-    MarketSnapshot.objects.filter(source__in=[SOURCE,SOURCE+'-run'],day__lt=ts.date()-timedelta(days=90)).delete()
+    MarketSnapshot.objects.filter(source=SOURCE+'-run',day__lt=ts.date()-timedelta(days=90)).delete()
     return f'{len(found)} postings, {len(failed)} searches unavailable'
 
 
@@ -75,20 +75,39 @@ def loop():
 
 @never_cache
 def trends(request):
-    snapshots=MarketSnapshot.objects.filter(source=SOURCE)
-    latest=snapshots.first()
-    run=MarketSnapshot.objects.filter(source=SOURCE+'-run').first()
+    snapshots=MarketSnapshot.objects.filter(source=SOURCE).order_by('-day')
+    requested=request.GET.get('date','')
+    if requested:
+        try:
+            day=date.fromisoformat(requested)
+            if day.isoformat()!=requested:raise ValueError
+        except ValueError:
+            return JsonResponse(dict(status='invalid_date',items=[]),status=400)
+        snapshots_for_day=snapshots.filter(day__lte=day)
+    else:
+        snapshots_for_day=snapshots
+    latest=snapshots_for_day.first()
+    if requested and (not latest or latest.day!=day):
+        return JsonResponse(dict(status='missing',items=[]),status=404)
     warning=''
-    if run and run.payload.get('empty'):
-        warning='No verified posting links in the latest refresh. '+', '.join(sorted(set(run.payload.get('failed',{}).values())))
+    if not requested:
+        run=MarketSnapshot.objects.filter(source=SOURCE+'-run').first()
+        if run and run.payload.get('empty'):
+            warning='No verified posting links in the latest refresh. '+', '.join(sorted(set(run.payload.get('failed',{}).values())))
     if not latest:return JsonResponse(dict(status='waiting' if config()[1] else 'unconfigured',items=[],warning=warning))
+    dates=list(snapshots.values_list('day',flat=True))
     rows=latest.payload['items']
     prior=snapshots.filter(day__lt=latest.day).first()
     def counts(items):return Counter(k for x in items for k in x['areas'])
     current=counts(rows)
     old=counts(prior.payload['items']) if prior else {}
-    areas=[dict(key=k,name=name,query=q,partial=latest.payload.get('partial',{}).get(k,{}),count=None if k in latest.payload['failed'] else current[k],
-                before=old[k] if prior and k not in prior.payload['failed'] else None) for k,(name,q) in AREAS.items()]
-    series=[dict(day=x.day,count=len(x.payload['items']),partial=bool(x.payload['failed'] or x.payload.get('partial'))) for x in snapshots[:30]]
-    return JsonResponse(dict(status='ok',warning=warning,series=series[::-1],asof=latest.captured,stale=latest.day<now().date(),before=prior.day if prior else None,
+    definitions=latest.payload.get('definitions',AREAS)
+    areas=[dict(key=k,name=name,query=q,partial=latest.payload.get('partial',{}).get(k,{}),
+                count=None if k in latest.payload['failed'] else current[k],
+                before=old[k] if prior and k not in prior.payload['failed'] and k in prior.payload.get('definitions',AREAS) else None)
+           for k in latest.payload.get('area_order',list(definitions)) for name,q in [definitions[k]]]
+    series=[dict(day=x.day,count=len(x.payload['items']),partial=bool(x.payload['failed'] or x.payload.get('partial')))
+            for x in snapshots_for_day[:30].iterator(chunk_size=2)]
+    return JsonResponse(dict(status='ok',day=latest.day,dates=dates,warning=warning,series=series[::-1],
+        asof=latest.captured,stale=not requested and latest.day<now().date(),before=prior.day if prior else None,
         areas=areas,items=rows,titles=Counter(j['title'].strip() for j in rows).most_common(10)))

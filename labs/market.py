@@ -99,14 +99,14 @@ def refresh(force=False):
         last=time.monotonic()
         return research(area)
     for area in SEED['research']:pull('area:'+area['key'],12,lambda:get_area(area))
-    MarketSnapshot.objects.filter(day__lt=(now()-timedelta(days=90)).date()).delete()
+    MarketSnapshot.objects.exclude(source='jsearch45').filter(day__lt=(now()-timedelta(days=90)).date()).delete()
     return failures
 
 def dashboard():
     stamp=now()
     latest={}
     history={}
-    for item in MarketSnapshot.objects.all():
+    for item in MarketSnapshot.objects.exclude(source__startswith='jsearch45'):
         latest.setdefault(item.source,item)
         if item.source.startswith('board:') and item.day<stamp.date():
             history.setdefault(item.day.isoformat(),{})[item.source]=len(item.payload)
