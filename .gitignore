@@ -1,0 +1,7 @@
+course_store/
+db.sqlite3*
+.env
+__pycache__/
+staticfiles/
+.venv/
+.DS_Store

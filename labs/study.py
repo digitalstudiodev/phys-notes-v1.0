@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 from django.db import transaction
 from .reviews import pdf_bytes
-from .models import StudyEntry, Lesson, HomeworkPDF, Note, StudentNote
+from .models import Enrollment, StudyEntry, Lesson, HomeworkPDF, Note, StudentNote
 
 
 def error(msg, status=400):
@@ -51,14 +51,14 @@ def valid_resources(raw, user, current):
         if kind == 'lab':
             if not re.fullmatch('[A-Za-z0-9_-]{1,50}', value):
                 return False
-        elif kind not in ('note','personal','compute','homework','report') or not re.fullmatch('[1-9][0-9]{0,17}',value):
+        elif kind not in ('shared','personal','compute','homework','report') or not re.fullmatch('[1-9][0-9]{0,17}',value):
             return False
         if kind == 'homework' and value == current:
             return False
         groups.setdefault(kind,set()).add(value)
     sources = {
         'lab': Lesson.objects.all(),
-        'note': Note.objects.filter(public=True),
+        'shared': StudentNote.objects.filter(library=True,owner__is_active=True),
         'personal': StudentNote.objects.filter(owner=user),
         'report': StudyEntry.objects.filter(owner=user,kind='experiment'),
         'compute': StudyEntry.objects.filter(owner=user,kind='python'),
@@ -81,6 +81,9 @@ def study(request):
     entries = StudyEntry.objects.filter(owner=request.user)
     if action == 'save':
         kind = form.get('kind')
+        course=form.get('courseKey','')
+        if course and (kind not in ('python','homework','experiment') or not Enrollment.objects.filter(owner=request.user,course=course).exists()):
+            return error('Enroll first.',403)
         title = form.get('title','').strip()
         lab = form.get('lab','')
         raw = form.get('data','')
@@ -109,10 +112,14 @@ def study(request):
         with transaction.atomic():
             pk = form.get('id','')
             if pk:
-                if not re.fullmatch('[0-9]{1,18}',pk) or kind=='attempt' or not entries.filter(pk=pk, kind=kind).update(title=title,lab=lab,data=data,updated=now()):
+                if re.fullmatch('[0-9]{1,18}',pk):
+                    prior=entries.select_for_update().filter(pk=pk,kind=kind).first()
+                    if prior and prior.data.get('assignment33'):
+                        data['assignment33']=prior.data['assignment33']
+                if not re.fullmatch('[0-9]{1,18}',pk) or kind=='attempt' or not entries.filter(pk=pk, kind=kind).update(title=title,lab=lab,data=data,submitted=False,updated=now()):
                     return error('Document unavailable.',404)
             else:
-                pk = entries.create(owner=request.user,kind=kind,title=title,lab=lab,data=data).pk
+                pk = entries.create(owner=request.user,course_id26=course,kind=kind,title=title,lab=lab,data=data).pk
             if pdf is not None:
                 HomeworkPDF.objects.update_or_create(entry_id=pk,defaults={'content':pdf})
             elif kind=='homework' and form.get('remove_pdf')=='1':
@@ -120,4 +127,4 @@ def study(request):
         return JsonResponse({'id':int(pk)})
     if action != 'list':
         return error('Unknown action.')
-    return JsonResponse({'personal':list(StudentNote.objects.filter(owner=request.user).values('id','title','course')),'items':list(entries.order_by('-updated').values('id','kind','title','lab','data','updated'))})
+    return JsonResponse({'personal':list(StudentNote.objects.filter(owner=request.user).values('id','title','course')),'items':list(entries.order_by('-updated').values('id','kind','title','lab','data','updated','course_id26'))})

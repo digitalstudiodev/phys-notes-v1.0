@@ -1,0 +1,765 @@
+[
+  {
+    "course": "Engineering Mechanics I",
+    "edition": "Fall 2007",
+    "url": "https://ocw.mit.edu/courses/1-050-engineering-mechanics-i-fall-2007/",
+    "documents": 65,
+    "pages": 355,
+    "pages_with_text": 354
+  },
+  {
+    "course": "Engineering Mechanics II",
+    "edition": "Spring 2006",
+    "url": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/",
+    "documents": 78,
+    "pages": 665,
+    "pages_with_text": 116
+  },
+  {
+    "course": "Numerical Methods Applied to Chemical Engineering",
+    "edition": "Fall 2005",
+    "url": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/",
+    "documents": 93,
+    "pages": 744,
+    "pages_with_text": 736
+  },
+  {
+    "course": "Integrated Chemical Engineering I",
+    "edition": "Fall 2006",
+    "url": "https://ocw.mit.edu/courses/10-490-integrated-chemical-engineering-i-fall-2006/",
+    "documents": 17,
+    "pages": 60,
+    "pages_with_text": 60
+  },
+  {
+    "course": "Computational Methods of Scientific Programming",
+    "edition": "Fall 2011",
+    "url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+    "documents": 34,
+    "pages": 561,
+    "pages_with_text": 561
+  },
+  {
+    "course": "Computational Methods of Scientific Programming",
+    "edition": "Fall 2024",
+    "url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2024/",
+    "documents": 26,
+    "pages": 461,
+    "pages_with_text": 461,
+    "slides": 23
+  },
+  {
+    "course": "Classical Mechanics: A Computational Approach",
+    "edition": "Fall 2008",
+    "url": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/",
+    "documents": 4,
+    "pages": 82,
+    "pages_with_text": 82
+  },
+  {
+    "course": "Single Variable Calculus",
+    "edition": "Fall 2010",
+    "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+    "documents": 842,
+    "pages": 5177,
+    "pages_with_text": 5170,
+    "videos": 364,
+    "transcripts": 361
+  },
+  {
+    "course": "Differential Equations",
+    "edition": "Fall 2011",
+    "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+    "documents": 642,
+    "pages": 2800,
+    "pages_with_text": 2800,
+    "videos": 122,
+    "transcripts": 122
+  },
+  {
+    "course": "Introduction to Probability and Statistics",
+    "edition": "Spring 2022",
+    "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+    "documents": 181,
+    "pages": 1922,
+    "pages_with_text": 1922
+  },
+  {
+    "course": "Linear Algebra",
+    "edition": "Fall 2011",
+    "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+    "documents": 265,
+    "pages": 2289,
+    "pages_with_text": 2287,
+    "videos": 160,
+    "transcripts": 145
+  },
+  {
+    "course": "Geometry and Quantum Field Theory",
+    "edition": "Spring 2023",
+    "url": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/",
+    "documents": 14,
+    "pages": 428,
+    "pages_with_text": 428
+  },
+  {
+    "course": "Theory of Computation",
+    "edition": "Fall 2020",
+    "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+    "documents": 61,
+    "pages": 754,
+    "pages_with_text": 752,
+    "videos": 25,
+    "transcripts": 25,
+    "slides": 25
+  },
+  {
+    "course": "Quantum Computation",
+    "edition": "Fall 2003",
+    "url": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/",
+    "documents": 45,
+    "pages": 139,
+    "pages_with_text": 139
+  },
+  {
+    "course": "Statistics for Applications ",
+    "edition": "Fall 2016",
+    "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+    "documents": 45,
+    "pages": 769,
+    "pages_with_text": 769,
+    "videos": 22,
+    "transcripts": 22
+  },
+  {
+    "course": "Advanced Thermodynamics",
+    "edition": "Spring 2024",
+    "url": "https://ocw.mit.edu/courses/2-43-advanced-thermodynamics-spring-2024/",
+    "documents": 61,
+    "pages": 1209,
+    "pages_with_text": 1209,
+    "videos": 25
+  },
+  {
+    "course": "Intermediate Heat and Mass Transfer",
+    "edition": "Fall 2008",
+    "url": "https://ocw.mit.edu/courses/2-51-intermediate-heat-and-mass-transfer-fall-2008/",
+    "documents": 5,
+    "pages": 94,
+    "pages_with_text": 94
+  },
+  {
+    "course": "Optics",
+    "edition": "Spring 2009",
+    "url": "https://ocw.mit.edu/courses/2-71-optics-spring-2009/",
+    "documents": 108,
+    "pages": 1495,
+    "pages_with_text": 1489,
+    "videos": 29,
+    "transcripts": 23
+  },
+  {
+    "course": "Introduction to Applied Nuclear Physics",
+    "edition": "Spring 2012",
+    "url": "https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/",
+    "documents": 36,
+    "pages": 365,
+    "pages_with_text": 365
+  },
+  {
+    "course": "Neutron Science and Reactor Physics",
+    "edition": "Fall 2009",
+    "url": "https://ocw.mit.edu/courses/22-05-neutron-science-and-reactor-physics-fall-2009/",
+    "documents": 18,
+    "pages": 305,
+    "pages_with_text": 305
+  },
+  {
+    "course": "Engineering of Nuclear Systems",
+    "edition": "Fall 2010",
+    "url": "https://ocw.mit.edu/courses/22-06-engineering-of-nuclear-systems-fall-2010/",
+    "documents": 24,
+    "pages": 362,
+    "pages_with_text": 362
+  },
+  {
+    "course": "Applied Nuclear Physics",
+    "edition": "Fall 2003",
+    "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2003/",
+    "documents": 14,
+    "pages": 69,
+    "pages_with_text": 38
+  },
+  {
+    "course": "Applied Nuclear Physics",
+    "edition": "Fall 2006",
+    "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/",
+    "documents": 44,
+    "pages": 299,
+    "pages_with_text": 282
+  },
+  {
+    "course": "Engineering of Nuclear Reactors",
+    "edition": "Fall 2015",
+    "url": "https://ocw.mit.edu/courses/22-312-engineering-of-nuclear-reactors-fall-2015/",
+    "documents": 35,
+    "pages": 231,
+    "pages_with_text": 231
+  },
+  {
+    "course": "Introduction to Plasma Physics I",
+    "edition": "Fall 2003",
+    "url": "https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/",
+    "documents": 14,
+    "pages": 153,
+    "pages_with_text": 153
+  },
+  {
+    "course": "Photon and Neutron Scattering Spectroscopy and Its Applications in Condensed Matter",
+    "edition": "Spring 2005",
+    "url": "https://ocw.mit.edu/courses/22-903-photon-and-neutron-scattering-spectroscopy-and-its-applications-in-condensed-matter-spring-2005/",
+    "documents": 5,
+    "pages": 14,
+    "pages_with_text": 14
+  },
+  {
+    "course": "Mathematics for Materials Scientists and Engineers",
+    "edition": "Fall 2005",
+    "url": "https://ocw.mit.edu/courses/3-016-mathematics-for-materials-scientists-and-engineers-fall-2005/",
+    "documents": 34,
+    "pages": 182,
+    "pages_with_text": 182
+  },
+  {
+    "course": "Electronic, Optical and Magnetic Properties of Materials",
+    "edition": "Spring 2013",
+    "url": "https://ocw.mit.edu/courses/3-024-electronic-optical-and-magnetic-properties-of-materials-spring-2013/",
+    "documents": 51,
+    "pages": 399,
+    "pages_with_text": 399
+  },
+  {
+    "course": "Polymer Physics",
+    "edition": "Spring 2007",
+    "url": "https://ocw.mit.edu/courses/3-063-polymer-physics-spring-2007/",
+    "documents": 30,
+    "pages": 564,
+    "pages_with_text": 564
+  },
+  {
+    "course": "Introduction to Solid-State Chemistry",
+    "edition": "Fall 2018",
+    "url": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/",
+    "documents": 244,
+    "pages": 3045,
+    "pages_with_text": 3042,
+    "videos": 247,
+    "transcripts": 244
+  },
+  {
+    "course": "Electrical, Optical & Magnetic Materials and Devices",
+    "edition": "Fall 2006",
+    "url": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/",
+    "documents": 44,
+    "pages": 188,
+    "pages_with_text": 188
+  },
+  {
+    "course": "Photonic Materials and Devices",
+    "edition": "Spring 2006",
+    "url": "https://ocw.mit.edu/courses/3-46-photonic-materials-and-devices-spring-2006/",
+    "documents": 48,
+    "pages": 291,
+    "pages_with_text": 232
+  },
+  {
+    "course": "Organic Chemistry I",
+    "edition": "Spring 2003",
+    "url": "https://ocw.mit.edu/courses/5-12-organic-chemistry-i-spring-2003/",
+    "documents": 47,
+    "pages": 276,
+    "pages_with_text": 182
+  },
+  {
+    "course": "Thermodynamics & Kinetics",
+    "edition": "Spring 2008",
+    "url": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/",
+    "documents": 115,
+    "pages": 803,
+    "pages_with_text": 802,
+    "videos": 36,
+    "transcripts": 36
+  },
+  {
+    "course": "Physical Chemistry",
+    "edition": "Fall 2007",
+    "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/",
+    "documents": 36,
+    "pages": 236,
+    "pages_with_text": 236
+  },
+  {
+    "course": "Physical Chemistry",
+    "edition": "Fall 2017",
+    "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/",
+    "videos": 36,
+    "transcripts": 35,
+    "documents": 103,
+    "pages": 1262,
+    "pages_with_text": 1261
+  },
+  {
+    "course": "Physical Chemistry II",
+    "edition": "Spring 2008",
+    "url": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/",
+    "documents": 37,
+    "pages": 288,
+    "pages_with_text": 288
+  },
+  {
+    "course": "Quantum Mechanics I",
+    "edition": "Fall 2018",
+    "url": "https://ocw.mit.edu/courses/5-73-quantum-mechanics-i-fall-2018/",
+    "documents": 124,
+    "pages": 734,
+    "pages_with_text": 733
+  },
+  {
+    "course": "Introductory Quantum Mechanics II",
+    "edition": "Spring 2009",
+    "url": "https://ocw.mit.edu/courses/5-74-introductory-quantum-mechanics-ii-spring-2009/",
+    "videos": 4,
+    "documents": 33,
+    "pages": 327,
+    "pages_with_text": 327
+  },
+  {
+    "course": "Signals and Systems",
+    "edition": "Fall 2011",
+    "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/",
+    "documents": 111,
+    "pages": 2498,
+    "pages_with_text": 2493,
+    "videos": 25,
+    "transcripts": 25
+  },
+  {
+    "course": "Electromagnetics and Applications",
+    "edition": "Fall 2005",
+    "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-fall-2005/",
+    "documents": 49,
+    "pages": 406,
+    "pages_with_text": 406
+  },
+  {
+    "course": "Practical Programming in C",
+    "edition": "January IAP 2010",
+    "url": "https://ocw.mit.edu/courses/6-087-practical-programming-in-c-january-iap-2010/",
+    "documents": 32,
+    "pages": 583,
+    "pages_with_text": 583
+  },
+  {
+    "course": "Solid-State Circuits",
+    "edition": "Fall 2010",
+    "url": "https://ocw.mit.edu/courses/6-301-solid-state-circuits-fall-2010/",
+    "documents": 44,
+    "pages": 269,
+    "pages_with_text": 269
+  },
+  {
+    "course": "Optical Signals, Devices, and Systems",
+    "edition": "Spring 2003",
+    "url": "https://ocw.mit.edu/courses/6-637-optical-signals-devices-and-systems-spring-2003/",
+    "documents": 9,
+    "pages": 26,
+    "pages_with_text": 26
+  },
+  {
+    "course": "Applied Quantum and Statistical Physics",
+    "edition": "Fall 2006",
+    "url": "https://ocw.mit.edu/courses/6-728-applied-quantum-and-statistical-physics-fall-2006/",
+    "documents": 36,
+    "pages": 94,
+    "pages_with_text": 94
+  },
+  {
+    "course": "Applied Quantum and Statistical Physics",
+    "edition": "Fall 2006",
+    "url": "https://ocw.mit.edu/courses/6-728-applied-quantum-and-statistical-physics-fall-2006/",
+    "documents": 36,
+    "pages": 94,
+    "pages_with_text": 94
+  },
+  {
+    "course": "Physics for Solid-State Applications",
+    "edition": "Spring 2003",
+    "url": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/",
+    "documents": 29,
+    "pages": 618,
+    "pages_with_text": 615
+  },
+  {
+    "course": "Applied Superconductivity",
+    "edition": "Fall 2005",
+    "url": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/",
+    "documents": 28,
+    "pages": 223,
+    "pages_with_text": 223
+  },
+  {
+    "course": "Physics of Microfabrication: Front End Processing",
+    "edition": "Fall 2004",
+    "url": "https://ocw.mit.edu/courses/6-774-physics-of-microfabrication-front-end-processing-fall-2004/",
+    "videos": 21,
+    "documents": 21,
+    "pages": 394,
+    "pages_with_text": 394
+  },
+  {
+    "course": "Operating System Engineering",
+    "edition": "Fall 2012",
+    "url": "https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/",
+    "documents": 71,
+    "pages": 729,
+    "pages_with_text": 712
+  },
+  {
+    "course": "Database Systems",
+    "edition": "Fall 2010",
+    "url": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/",
+    "documents": 35,
+    "pages": 316,
+    "pages_with_text": 316
+  },
+  {
+    "course": "Computer Graphics",
+    "edition": "Fall 2012",
+    "url": "https://ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/",
+    "documents": 37,
+    "pages": 1925,
+    "pages_with_text": 1925
+  },
+  {
+    "course": "Physics I: Classical Mechanics",
+    "edition": "Fall 2008",
+    "url": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/",
+    "documents": 41,
+    "pages": 424,
+    "pages_with_text": 407
+  },
+  {
+    "course": "Physics I: Classical Mechanics",
+    "edition": "Fall 2005",
+    "url": "https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/",
+    "documents": 88,
+    "pages": 158,
+    "pages_with_text": 151
+  },
+  {
+    "course": "Classical Mechanics",
+    "edition": "Fall 2016",
+    "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+    "documents": 253,
+    "pages": 2315,
+    "pages_with_text": 2071,
+    "videos": 211,
+    "transcripts": 205
+  },
+  {
+    "course": "Physics II: Electricity and Magnetism",
+    "edition": "Spring 2007",
+    "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
+    "documents": 181,
+    "pages": 2627,
+    "pages_with_text": 2626
+  },
+  {
+    "course": "Physics II: Electricity and Magnetism",
+    "edition": "Fall 2004",
+    "url": "https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/",
+    "documents": 60,
+    "pages": 513,
+    "pages_with_text": 491,
+    "invalid": 2
+  },
+  {
+    "course": "Electricity and Magnetism",
+    "edition": "Spring 2005",
+    "url": "https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/",
+    "documents": 117,
+    "pages": 2084,
+    "pages_with_text": 2084
+  },
+  {
+    "course": "Physics II: Electricity & Magnetism with an Experimental Focus",
+    "edition": "Spring 2005",
+    "url": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/",
+    "documents": 99,
+    "pages": 1220,
+    "pages_with_text": 1116
+  },
+  {
+    "course": "Relativity",
+    "edition": "Fall 2006",
+    "url": "https://ocw.mit.edu/courses/8-033-relativity-fall-2006/",
+    "documents": 53,
+    "pages": 848,
+    "pages_with_text": 727
+  },
+  {
+    "course": "Introduction to Relativity and Spacetime Physics",
+    "edition": "Fall 2024",
+    "url": "https://ocw.mit.edu/courses/8-033-introduction-to-relativity-and-spacetime-physics-fall-2024/",
+    "documents": 23,
+    "pages": 415,
+    "pages_with_text": 415
+  },
+  {
+    "course": "Physics III: Vibrations and Waves",
+    "edition": "Fall 2016",
+    "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+    "documents": 216,
+    "pages": 3881,
+    "pages_with_text": 3657,
+    "videos": 122,
+    "transcripts": 122
+  },
+  {
+    "course": "Quantum Physics I",
+    "edition": "Spring 2016",
+    "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/",
+    "documents": 154,
+    "pages": 714,
+    "pages_with_text": 711,
+    "videos": 133,
+    "transcripts": 133
+  },
+  {
+    "course": "Statistical Physics I",
+    "edition": "Spring 2013",
+    "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/",
+    "documents": 89,
+    "pages": 950,
+    "pages_with_text": 914
+  },
+  {
+    "course": "Quantum Physics II",
+    "edition": "Fall 2013",
+    "url": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/",
+    "documents": 56,
+    "pages": 1002,
+    "pages_with_text": 1002,
+    "videos": 26,
+    "transcripts": 26
+  },
+  {
+    "course": "Quantum Physics III",
+    "edition": "Spring 2005",
+    "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2005/",
+    "documents": 14,
+    "pages": 77,
+    "pages_with_text": 72
+  },
+  {
+    "course": "Quantum Physics III",
+    "edition": "Spring 2016",
+    "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2016/",
+    "documents": 17,
+    "pages": 251,
+    "pages_with_text": 251
+  },
+  {
+    "course": "Quantum Physics III",
+    "edition": "Spring 2018",
+    "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/",
+    "documents": 117,
+    "pages": 653,
+    "pages_with_text": 651,
+    "videos": 100,
+    "transcripts": 97
+  },
+  {
+    "course": "Electromagnetism II",
+    "edition": "Fall 2012",
+    "url": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/",
+    "documents": 35,
+    "pages": 472,
+    "pages_with_text": 435
+  },
+  {
+    "course": "Statistical Physics II",
+    "edition": "Spring 2005",
+    "url": "https://ocw.mit.edu/courses/8-08-statistical-physics-ii-spring-2005/",
+    "documents": 25,
+    "pages": 175,
+    "pages_with_text": 49
+  },
+  {
+    "course": "Classical Mechanics III",
+    "edition": "Fall 2014",
+    "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/",
+    "documents": 18,
+    "pages": 449,
+    "pages_with_text": 449
+  },
+  {
+    "course": "Introduction to Special Relativity",
+    "edition": "January IAP 2021",
+    "url": "https://ocw.mit.edu/courses/8-20-introduction-to-special-relativity-january-iap-2021/",
+    "documents": 67,
+    "pages": 293,
+    "pages_with_text": 293,
+    "videos": 52,
+    "transcripts": 52
+  },
+  {
+    "course": "Classical Mechanics II",
+    "edition": "January IAP 2017",
+    "url": "https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/",
+    "documents": 26,
+    "pages": 207,
+    "pages_with_text": 207
+  },
+  {
+    "course": "Modern Astrophysics",
+    "edition": "Spring 2006",
+    "url": "https://ocw.mit.edu/courses/8-284-modern-astrophysics-spring-2006/",
+    "documents": 12,
+    "pages": 72,
+    "pages_with_text": 72
+  },
+  {
+    "course": "Quantum Theory II",
+    "edition": "Spring 2003",
+    "url": "https://ocw.mit.edu/courses/8-322-quantum-theory-ii-spring-2003/",
+    "documents": 30,
+    "pages": 299,
+    "pages_with_text": 287
+  },
+  {
+    "course": "Relativistic Quantum Field Theory I",
+    "edition": "Spring 2023",
+    "url": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/",
+    "documents": 59,
+    "pages": 611,
+    "pages_with_text": 611,
+    "videos": 26,
+    "transcripts": 26
+  },
+  {
+    "course": "Relativistic Quantum Field Theory III",
+    "edition": "Spring 2007",
+    "url": "https://ocw.mit.edu/courses/8-325-relativistic-quantum-field-theory-iii-spring-2007/",
+    "documents": 7,
+    "pages": 11,
+    "pages_with_text": 11
+  },
+  {
+    "course": "Statistical Mechanics II: Statistical Physics of Fields",
+    "edition": "Spring 2014",
+    "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/",
+    "documents": 64,
+    "pages": 937,
+    "pages_with_text": 937,
+    "videos": 26,
+    "transcripts": 25
+  },
+  {
+    "course": "Atomic and Optical Physics I",
+    "edition": "Spring 2014",
+    "url": "https://ocw.mit.edu/courses/8-421-atomic-and-optical-physics-i-spring-2014/",
+    "documents": 39,
+    "pages": 652,
+    "pages_with_text": 652,
+    "videos": 25,
+    "transcripts": 25
+  },
+  {
+    "course": "Atomic and Optical Physics II",
+    "edition": "Spring 2013",
+    "url": "https://ocw.mit.edu/courses/8-422-atomic-and-optical-physics-ii-spring-2013/",
+    "documents": 41,
+    "pages": 753,
+    "pages_with_text": 743,
+    "videos": 28,
+    "transcripts": 28
+  },
+  {
+    "course": "Introduction to Nuclear and Particle Physics",
+    "edition": "Fall 2020",
+    "url": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/",
+    "documents": 185,
+    "pages": 825,
+    "pages_with_text": 825,
+    "videos": 67,
+    "transcripts": 67
+  },
+  {
+    "course": "Particle Physics II",
+    "edition": "Fall 2005",
+    "url": "https://ocw.mit.edu/courses/8-811-particle-physics-ii-fall-2005/",
+    "documents": 37,
+    "pages": 319,
+    "pages_with_text": 194
+  },
+  {
+    "course": "String Theory and Holographic Duality",
+    "edition": "Fall 2014",
+    "url": "https://ocw.mit.edu/courses/8-821-string-theory-and-holographic-duality-fall-2014/",
+    "documents": 57,
+    "pages": 597,
+    "pages_with_text": 597,
+    "videos": 24,
+    "transcripts": 24
+  },
+  {
+    "course": "Brain Structure and Its Origins",
+    "edition": "Spring 2014",
+    "url": "https://ocw.mit.edu/courses/9-14-brain-structure-and-its-origins-spring-2014/",
+    "documents": 164,
+    "pages": 3153,
+    "pages_with_text": 3153,
+    "videos": 35
+  },
+  {
+    "course": "Holographic Imaging",
+    "edition": "Spring 2003",
+    "url": "https://ocw.mit.edu/courses/mas-450-holographic-imaging-spring-2003/",
+    "documents": 64,
+    "pages": 219,
+    "pages_with_text": 205
+  },
+  {
+    "course": "Electromagnetic Field Theory: A Problem Solving Approach",
+    "edition": "Spring 2008",
+    "url": "https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/",
+    "documents": 40,
+    "pages": 2980,
+    "pages_with_text": 2965
+  },
+  {
+    "course": "Introduction to Oscillations and Waves ",
+    "edition": "Summer 2017",
+    "url": "https://ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/",
+    "documents": 33,
+    "pages": 289,
+    "pages_with_text": 289
+  },
+  {
+    "course": "Introduction to Statistical Physics",
+    "edition": "Summer 2018",
+    "url": "https://ocw.mit.edu/courses/res-8-010-introduction-to-statistical-physics-summer-2018/",
+    "documents": 44,
+    "pages": 431,
+    "pages_with_text": 431
+  },
+  {
+    "course": "The History of Computing",
+    "edition": "Spring 2004",
+    "url": "https://ocw.mit.edu/courses/sts-035-the-history-of-computing-spring-2004/",
+    "documents": 33,
+    "pages": 71,
+    "pages_with_text": 71
+  }
+]

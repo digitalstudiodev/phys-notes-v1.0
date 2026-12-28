@@ -82,9 +82,9 @@ class WorkspaceTest(TestCase):
         from .community import snapshot
         compute=StudyEntry.objects.create(owner=self.a,kind='python',title='Solver')
         earlier=StudyEntry.objects.create(owner=self.a,kind='homework',title='Kinematics')
-        note=Note.objects.create(title='Vectors',course='Physics',public=True)
+        note=StudentNote.objects.create(owner=self.a,title='Vectors',course='Physics',library=True)
         mine=StudentNote.objects.create(owner=self.a,title='Motion',course='Physics')
-        refs=['lab:fall',f'compute:{compute.pk}',f'homework:{earlier.pk}',f'note:{note.pk}',f'personal:{mine.pk}']
+        refs=['lab:fall',f'compute:{compute.pk}',f'homework:{earlier.pk}',f'shared:{note.pk}',f'personal:{mine.pk}']
         def save(keys,pk=''):
             payload={'resources':json.dumps(keys),'Problems':'Find x'}
             return self.post('save',kind='homework',title='Set',id=pk,data=json.dumps(payload))
@@ -95,7 +95,7 @@ class WorkspaceTest(TestCase):
         for invalid in [[f'homework:{pk}'],[f'compute:{earlier.pk}'],['lab:fall']*2,['javascript:alert(1)'],['lab:missing']]:
             self.assertEqual(save(invalid,pk).status_code,400)
         self.assertEqual(save([],pk).status_code,200)
-        note.public=False
+        note.library=False
         note.save()
         self.assertEqual(save([refs[3]]).status_code,400)
         self.client.force_login(self.b)

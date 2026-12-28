@@ -11,7 +11,12 @@ class LibraryTests(TestCase):
         self.assertEqual(send('write',key='gas').status_code,403)
         pw='example-Physics-4982'
         for name in ('studentA','studentB'):
-            self.assertEqual(send('Join',username=name,password1=pw,password2=pw).json()['records'],{})
+            from django.core import mail
+            import re
+            email=name+'@example.com'
+            send('SendCode',purpose='signup',email=email)
+            code=re.search(r'[0-9]{8}',mail.outbox[-1].body).group()
+            self.assertEqual(send('Join',username=name,email=email,code=code,password1=pw,password2=pw).json()['records'],{})
             send('write',key='gas',saved='1',notes=name)
             send('write',key='gas',score='2')
             send('Logout')
@@ -30,11 +35,11 @@ class ResourceTests(TestCase):
         self.client.force_login(self.a)
 
     def test_notes(self):
-        self.assertEqual(self.client.get('/college/').status_code,403)
+        self.assertEqual(self.client.get('/college/').json()['entries'],[])
         self.assertNotContains(self.client.get('/'),'app.notion.com')
         self.a.is_superuser=True
         self.a.save()
-        self.assertEqual(len(self.client.get('/college/').json()['entries']),67)
+        self.assertEqual(self.client.get('/college/').json()['entries'],[])
 
     def test_feed(self):
         raw=b'<rss><channel><item><title>Physics</title><link>https://phys.org/news/test</link></item><item><title>X</title><link>javascript:alert(0)</link></item></channel></rss>'
