@@ -3,7 +3,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 from labs.mail_config import load_env
 load_env(BASE/'.env',os.environ)
-DEBUG = os.getenv('DEBUG','1') == '1'
+DEBUG = not os.getenv('DYNO') and os.getenv('DEBUG','1') == '1'
 SECRET_KEY = os.getenv('SECRET_KEY') or (secrets.token_hex(48) if DEBUG else os.environ['SECRET_KEY'])
 if os.getenv('DYNO'):
     SECURE_PROXY_SSL_HEADER=('HTTP_X_FORWARDED_PROTO','https')
@@ -12,9 +12,10 @@ ROOT_URLCONF = 'server'
 INSTALLED_APPS = ['django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','labs']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware']
 DATABASES = {'default':{'ENGINE':'django.db.backends.sqlite3','NAME':BASE/'db.sqlite3'}}
-if os.getenv('PHYS_NOTES_DATABASE_URL'):
+DB_URL = os.getenv('PHYS_NOTES_DATABASE_URL') or (os.getenv('DATABASE_URL') if os.getenv('DYNO') else None)
+if DB_URL:
     import dj_database_url
-    DATABASES['default']=dj_database_url.parse(os.environ['PHYS_NOTES_DATABASE_URL'],conn_max_age=60,conn_health_checks=True)
+    DATABASES['default']=dj_database_url.parse(DB_URL,conn_max_age=60,conn_health_checks=True)
 AUTH_PASSWORD_VALIDATORS = [{'NAME':'django.contrib.auth.password_validation.'+v} for v in ['UserAttributeSimilarityValidator','MinimumLengthValidator','CommonPasswordValidator','NumericPasswordValidator']]
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
 DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'

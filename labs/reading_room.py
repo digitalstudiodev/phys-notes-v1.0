@@ -65,18 +65,76 @@ def news():
     store(rows,'Phys.org')
 
 
+def recent_papers():
+    """Use arXiv's recent physics list even on days the RSS channel is empty."""
+    key='arxiv-recent46'
+    ids=cache.get(key)
+    if ids is not None:return ids
+    try:
+        doc=BeautifulSoup(download('https://arxiv.org/list/physics/recent'),'html.parser')
+        rows=[]
+        for dt in doc.select('dl#articles dt'):
+            a=dt.select_one('a[href^="/abs/"]')
+            dd=dt.find_next_sibling('dd')
+            if not a or not dd:continue
+            uid=a['href'][5:]
+            title=dd.select_one('.list-title')
+            if not re.fullmatch(ARX,uid) or not title:continue
+            subject=dd.select_one('.list-subjects')
+            date=dt.find_previous('h3')
+            rows.append(dict(url='https://arxiv.org/abs/'+uid,title=title.get_text(' ',strip=True).removeprefix('Title:').strip(),
+                author=', '.join(x.get_text(strip=True) for x in dd.select('.list-authors a')),
+                date=date.get_text(strip=True).split(' (')[0][:70] if date else '',
+                summary=subject.get_text(' ',strip=True) if subject else 'Open the original for the abstract.'))
+        ids=store(rows,'arXiv')
+        cache.set(key,ids,3600 if ids else 120)
+        return ids
+    except (OSError,ValueError,LookupError):
+        return []
+
+
+def abstract_record(uid):
+    if not re.fullmatch(ARX,uid):return None
+    url='https://arxiv.org/abs/'+uid
+    cached=ReadingSource.objects.filter(url=url).first()
+    if cached and not cached.summary.startswith('Subjects:'):return cached
+    try:
+        doc=BeautifulSoup(download(url),'html.parser')
+        title=doc.select_one('h1.title')
+        abstract=doc.select_one('blockquote.abstract')
+        if not title or not abstract:return cached
+        date=doc.select_one('meta[name=citation_date]')
+        attrs=dict(title=title.get_text(' ',strip=True).removeprefix('Title:').strip(),
+                   author=', '.join(a.get_text(strip=True) for a in doc.select('div.authors a')),
+                   date=date.get('content','')[:60] if date else '',
+                   summary=abstract.get_text(' ',strip=True).removeprefix('Abstract:').strip())
+        if cached:
+            if not SavedReading.objects.filter(source=cached).exists():
+                ReadingSource.objects.filter(pk=cached.pk).update(**attrs)
+                cached.refresh_from_db()
+            return cached
+        return ReadingSource.objects.get_or_create(url=url,defaults=dict(provider='arXiv',**attrs))[0]
+    except (OSError,ValueError,LookupError):
+        return cached
+
+
 def query_papers(q,page):
+    if re.fullmatch(ARX,q):
+        if page:return []
+        record=abstract_record(q)
+        if record:return [{k:getattr(record,k) for k in FIELDS}]
     from hashlib import sha256
-    key='arxiv36-'+sha256((str(page)+':'+q).encode()).hexdigest()
+    key='arxiv46-'+sha256((str(page)+':'+q).encode()).hexdigest()
     ids=cache.get(key)
     if ids is None:
         if not cache.add('arxiv36busy',True,30):return None
         try:
-            term=' AND '.join('all:"'+x+'"' for x in q.replace('"','').split()) if q else '(cat:physics.* OR cat:quant-ph OR cat:astro-ph.* OR cat:cs.*)'
-            if re.fullmatch(ARX,q):term='id:'+q
-            params=urlencode(dict(search_query=term,start=page*12,max_results=12,sortBy='relevance' if q else 'submittedDate',sortOrder='descending'))
-            rows=papers(download('https://export.arxiv.org/api/query?'+params))
+            term=' AND '.join('all:'+x for x in q.replace('"','').split()) if q else 'cat:physics.* OR cat:quant-ph OR cat:astro-ph.* OR cat:cs.*'
+            params=dict(search_query=term,start=page*12,max_results=12,sortBy='relevance' if q else 'submittedDate',sortOrder='descending')
+            if re.fullmatch(ARX,q):params=dict(id_list=q)
+            rows=papers(download('https://export.arxiv.org/api/query?'+urlencode(params)))
             ids=store(rows,'arXiv')
+            if not ids:return None
             cache.set(key,ids,1800)
         except (ValueError,OSError,ET.ParseError,LookupError):return None
         finally:cache.set('arxiv36busy',True,3)
@@ -87,8 +145,9 @@ def query_papers(q,page):
 def search(request):
     f=request.POST
     q=' '.join(f.get('q','').split())[:160]
-    direct=re.fullmatch(r'https?://(?:www\.)?arxiv\.org/(?:abs|pdf|html)/('+ARX+r')(?:\.pdf)?',q)
+    direct=re.fullmatch(r'https?://(?:www\.)?arxiv\.org/(?:abs|pdf|html)/('+ARX+r')(?:\.pdf)?/?(?:[?#].*)?',q)
     if direct:q=direct.group(1)
+    elif q.lower().startswith('arxiv:'):q=q[6:].strip()
     page=int(f['page']) if re.fullmatch('[0-9]{1,2}',f.get('page','')) else 0
     source=f.get('source')
     if source not in ('arXiv','Phys.org','saved'):return error('Choose a reading source.')
@@ -97,7 +156,9 @@ def search(request):
     warning=''
     if source=='arXiv':
         rows=query_papers(q,page)
-        if rows is None:warning='arXiv is busy or unavailable. Showing matching indexed papers. Retry shortly.'
+        if rows is None:
+            recent_papers()
+            warning='No live API matches available. Searching recent and previously indexed arXiv papers.'
     if source!='arXiv' or warning:
         data=ReadingSource.objects.all()
         if source=='saved':
@@ -166,7 +227,10 @@ def room(request):
     user=request.user
     if op=='open':
         row=SavedReading.objects.filter(owner=user,source=item).first() if user.is_authenticated else None
-        if not row or not row.private_text:extract(item)
+        if not row or not row.private_text:
+            if item.provider=='arXiv' and item.summary.startswith('Subjects:'):
+                item=abstract_record(item.url.split('/abs/')[-1]) or item
+            extract(item)
         return JsonResponse(dict(**{k:getattr(item,k) for k in FIELDS},headings=item.headings,private=bool(row and row.private_text),text=text_of(item,row),license=item.license_url,saved=bool(row),marks=list(row.marks.values()) if row else []))
     if not user.is_authenticated:return error('Sign in to save readings.',403)
     with transaction.atomic():

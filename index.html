@@ -882,14 +882,30 @@ async function ai44(id=''){
  let v=$('body')
  if(offline||!user.name){v.innerHTML=offline?'Connect to the Django site to chat.':'<button onclick="auth()">Sign in</button>';return}
  try{
- let d=await call44('physics-ai','list',{id})
- v.innerHTML=`<div class="chat44"><aside><button data-id="">＋ New chat</button>${d.threads.map(t=>'<button data-id="'+t.id+'">'+esc(t.title)+'</button>').join('')}</aside><section><div class="log44"></div><form><details open><summary>Choose context</summary>${['Notes','Courses','Labs','Textbooks','Articles','Profile','homework','experiment','python','Collections','response','attempt'].map(g=>'<label><input type="checkbox" value="'+g+'"> '+g+' </label>').join('')}<p>Up to eight matching excerpts, your question and recent chat are sent to OpenAI using your <a href="#settings">own key</a>. Chats are saved here.</p></details><textarea required maxlength="4000" placeholder="Ask Physics AI…"></textarea><button class="primary">Send ↑</button> <button type="button" id="delete44">Delete chat</button><p role="status"></p></form></section></div>`
+ let d=await call44('physics-ai','list',{id});if(!v.isConnected)return
+ v.innerHTML=`<div class="chat44"><aside><button data-id="">＋ New chat</button>${d.threads.map(t=>'<button data-id="'+t.id+'">'+esc(t.title)+'</button>').join('')}</aside><section><div class="log44"></div><form><details open><summary>Attach specific sources</summary><input type="search" id="find46" placeholder="Find a note, workbook, course or lab" aria-label="Search your sources"><select id="group46" aria-label="Filter sources"><option value="">All types</option></select><div id="picked46"></div><div id="options46" style="max-height:180px;overflow:auto"></div><p>Up to eight matching excerpts, your question and recent chat are sent to OpenAI using your <a href="#settings">own key</a>. Chats are saved here.</p></details><textarea required maxlength="4000" placeholder="Ask Physics AI…"></textarea><button class="primary">Send ↑</button> <button type="button" id="delete44">Delete chat</button><p role="status"></p></form></section></div>`
  let log=v.querySelector('.log44'),f=v.querySelector('form'),say=t=>f.lastElementChild.textContent=t
+ const chosen46=new Set(),search=$('find46'),group=$('group46'),picked=$('picked46'),options=$('options46')
+ function choose46(rows){
+ const label=x=>x.group+' · '+x.title+(x.detail?' — '+x.detail:'')+' ('+x.id+')'
+ const refresh=()=>{
+ let hits=rows.filter(x=>(!group.value||group.value===x.group)&&matches45(label(x),search.value))
+ picked.innerHTML='<small>'+chosen46.size+'/8 selected</small> '+rows.filter(x=>chosen46.has(x.id)).map(x=>'<button type="button" data-remove="'+esc(x.id)+'">'+esc(x.title)+' ×</button>').join(' ')
+ options.innerHTML=hits.map(x=>'<label style="display:block"><input type="checkbox" value="'+esc(x.id)+'" '+(chosen46.has(x.id)?'checked':chosen46.size>=8?'disabled':'')+'> '+esc(label(x))+'</label>').join('')||'No matching sources.'
+ }
+ for(let name of new Set(rows.map(x=>x.group)))group.add(new Option(name,name))
+ search.oninput=group.onchange=refresh
+ options.onchange=e=>{let x=e.target;if(x.checked)chosen46.add(x.value);else chosen46.delete(x.value);refresh()}
+ picked.onclick=e=>{if(e.target.dataset.remove){chosen46.delete(e.target.dataset.remove);refresh()}}
+ refresh()
+ }
+ options.textContent='Loading your sources…'
+ call44('physics-ai','sources').then(x=>choose46(x.items||[])).catch(e=>options.textContent=e.message)
  function paint(){log.innerHTML=d.messages.map(m=>'<article class="panel"><b>'+(m.role==='user'?'You':'Physics AI')+'</b><p style="white-space:pre-wrap">'+esc(m.content)+'</p><small>'+esc((m.sources||[]).join(' · '))+'</small></article>').join('');log.scrollTop=log.scrollHeight}
  paint();v.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>ai44(b.dataset.id))
  v.querySelector('#delete44').onclick=async()=>{if(d.id&&confirm('Delete this conversation?')){await call44('physics-ai','delete',{id:d.id});ai44()}}
- f.onsubmit=async e=>{e.preventDefault();let b=f.querySelector('button'),t=f.querySelector('textarea');b.disabled=true;say('Thinking…')
- try{d=await call44('physics-ai','ask',{id:d.id,question:t.value,groups:Array.from(f.querySelectorAll(':checked'),x=>x.value).join(',')});paint();t.value='';say('Saved')}catch(err){say(err.message)}finally{b.disabled=false}}
+ f.onsubmit=async e=>{e.preventDefault();let b=f.querySelector('.primary'),t=f.querySelector('textarea');b.disabled=true;say('Thinking…')
+ try{d=await call44('physics-ai','ask',{id:d.id,question:t.value,items:[...chosen46].join(',')});paint();t.value='';say('Saved')}catch(err){say(err.message)}finally{b.disabled=false}}
  }catch(err){v.textContent=err.message}
 }
 async function boardPage(position){
@@ -908,11 +924,12 @@ async function boardPage(position){
  list.sort((a,b)=>({recent:Date.parse(b.posted||0)-Date.parse(a.posted||0),match:b.score-a.score,pay:b.pay-a.pay})[order.value]||0)
  host.innerHTML=list.map(j=>`<article class="panel"><small>${esc(j.source)} · ${esc(j.employment||'')} ${esc((j.posted||'').slice(0,10))}</small><h3>${esc(j.title)}</h3><b>${esc(j.company)} · ${esc(j.location)}</b>${j.pay?' · up to $'+j.pay.toLocaleString():''}${j.score>=0?'<details><summary>'+j.score+'% keyword overlap</summary>Found · '+esc(j.hit.join(', ')||'None')+'<br>Not detected · '+esc(j.missing.join(', ')||'None')+'</details>':''}<p>${esc(j.description.slice(0,240))}</p><details><summary>Full description</summary>${esc(j.description)}</details>${ext(j.url,'Apply on '+esc(j.source))}</article>`).join('')||'No matching openings on this page.'
  }
- for(let e of [source,order,$('local44'),$('pay44')])e.oninput=draw
- async function load(n){page=n;let params=form44(f),ticket=++seq;params.q=params.q||'physics';params.page=n;host.textContent='Checking openings…'
+ for(let e of [order,$('local44'),$('pay44')])e.oninput=draw
+ source.onchange=()=>load(1)
+ async function load(n){page=n;let params=form44(f),ticket=++seq;params.q=params.q||'physics';params.page=n;params.publisher=source.value;host.textContent='Checking openings…'
  let d=await feed16('/openings/?'+new URLSearchParams(params))
  if(!v.isConnected||ticket!==seq)return
- jobs=d.items;$('prev44').disabled=n===1;$('next44').disabled=n>=20;$('info44').textContent='Page '+page+' · '+(d.status==='ok'?'JSearch':d.status==='unconfigured'?'Set JSEARCH_API_KEY on the server':d.status);draw()}
+ jobs=d.items;$('prev44').disabled=n===1;$('next44').disabled=n>=20;$('info44').textContent='Page '+page+' · '+(d.status==='ok'?'JSearch':d.status==='unconfigured'?'Set JSEARCH_API_KEY on the server':d.status)+(Object.keys(d.failures||{}).length?' · Partial results · '+Object.entries(d.failures).map(([k,v])=>k+' '+v).join(', '):'')+(!jobs.length&&d.status==='ok'?' · No verified job links for these filters. Try broader terms.':'');draw()}
  f.onsubmit=e=>{e.preventDefault();load(1)};$('prev44').onclick=()=>load(page-1);$('next44').onclick=()=>load(page+1)
  if(position){
  let snap=await feed16('/market-trends/')
@@ -2874,9 +2891,9 @@ async function personalNotes15(v,nav,arg){
 
 const desks={report:'View lab',calculators:'Physics calculators',profile:'My profile',people:'People',mentors:'Mentors',mynotes:'My notes',reviews:'Community résumé review',dashboard:'Dashboard',map:'Knowledge map',homework:'Practice problem sets',compute:'Python workbooks',formulas:'Equations',notebook:'Lab notebook',textbooks:'Textbook Reader',research:'Research & grad school',careers:'Career pathways'}
 const sections11=[
- ['Community',[['support','Community support'],['physics-ai','Physics AI'],['discuss','Physics Q&A'],['settings','Account settings'],['settings/connections','Storage & compute'],['profile','My profile & portfolio'],['people','People'],['mentors','Mentors'],['mynotes','My notes']]],
+ ['Community',[['support','Community support'],['discuss','Physics Q&A'],['settings','Account settings'],['settings/connections','Storage & compute'],['profile','My profile & portfolio'],['people','People'],['mentors','Mentors'],['mynotes','My notes']]],
  ['Learning resources',[['textbooks','Textbook Reader'],['courses','Courses'],['map','Knowledge map'],['college','Community notes'],['formulas','Equation library'],['books','Books'],['saved','My library']]],
- ['Practice & experiments',[['documents','Document Library'],['graphs','Graphs'],['ask','Homework tutor'],['calculators','Physics calculators'],['homework','Practice problem sets'],['compute','Python workbooks'],['notebook','Lab notebook']]],
+ ['Practice & experiments',[['physics-ai','Physics AI'],['documents','Document Library'],['graphs','Graphs'],['ask','Homework tutor'],['calculators','Physics calculators'],['homework','Practice problem sets'],['compute','Python workbooks'],['notebook','Lab notebook']]],
  ['Research & careers',[['articles','Articles & research papers'],['articles/saved','Saved readings'],['research','Research & graduate school'],['careers','Career pathways'],['board','Job board'],['jobs','Market trends'],['reviews','Résumé review']]]]
 let studyItems=[],trialDraft=null,workspaceVersion=0,stopPython=null
 const labBy=k=>labs.find(l=>l.id===k)
@@ -4874,7 +4891,7 @@ function navPage(route){
  nav.innerHTML=`<a class="brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#102653"/><path d="M9 19Q21 17 32 25Q42 17 55 19V48Q43 46 32 53Q21 46 9 48Z" fill="#315bc5"/><path d="M32 25Q42 17 55 19V48Q43 46 32 53Z" fill="#4978ee"/><path d="M32 27V51M10 48Q21 46 32 53Q44 46 54 48" fill="none" stroke="#c6e9ff" stroke-width="2.4" stroke-linecap="round"/><path d="M7 35C17 35 16 24 22 24S29 44 35 44 41 14 52 14" stroke="#60ffe2" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="52" cy="14" r="5.3" fill="#ffcf5c" stroke="#102653" stroke-width="2"/></svg><span class="word43">Phys Notes<span>Own your physics knowledge</span></span></a>
  <div class="account"><button id="mode" onclick="toggleMode()">Theme</button>
  ${offline?'<small>Offline</small>':user.name?'<a class="who" href="#settings" title="Account settings">'+esc(user.name)+' ⚙</a><button onclick="api(\'Logout\').then(render)">Sign out</button>':'<button class="plain" onclick="auth()">Sign in</button><button class="primary" onclick="auth(true)">Create account</button>'}</div>
- <div class="navlinks">${[['start','Start here'],['','Labs'],['courses','Courses'],['isle','ISLE'],['features','Features'],['physics-ai','Physics AI'],['dashboard','Dashboard']].map(([k,t])=>'<a href="#'+k+'" '+(k===(['start','','math','courses','isle','features'].includes(active)?active:'dashboard')?'class="active" aria-current="page"':'')+'>'+t+'</a>').join('')}</div>`
+ <div class="navlinks">${[['start','Start here'],['','Labs'],['courses','Courses'],['isle','ISLE'],['features','Features'],['dashboard','Dashboard']].map(([k,t])=>'<a href="#'+k+'" '+(k===(['start','','math','courses','isle','features'].includes(active)?active:'dashboard')?'class="active" aria-current="page"':'')+'>'+t+'</a>').join('')}</div>`
  applyTheme()
  const selected=nav.querySelector('.navlinks .active')
  if(selected?.parentElement)selected.parentElement.scrollLeft=Math.max(0,selected.offsetLeft-100)
@@ -4996,12 +5013,12 @@ async function jobsPage(){
  let v=$('body');v.textContent='Checking the latest snapshot…'
  let d=await feed16('/market-trends/')
  if(!v.isConnected)return
- if(!d.areas){v.innerHTML='<p>'+esc(({preview:'Live data requires the connected site.',unconfigured:'Configure JSearch to begin collecting daily samples.',waiting:'Waiting for a successful daily refresh. Check the scheduled job and provider quota.'})[d.status]||'Market data unavailable.')+'</p>'+go('board','Search the job board');return}
+ if(!d.areas){v.innerHTML='<p>'+esc(d.warning||({preview:'Live data requires the connected site.',unconfigured:'Configure JSearch to begin collecting daily samples.',waiting:'Waiting for a successful daily refresh. Check the scheduled job and provider quota.'})[d.status]||'Market data unavailable.')+'</p>'+go('board','Search the job board');return}
  let size=Math.max(1,...d.areas.map(a=>a.count||0))
  let series=d.series||[],peak=Math.max(1,...series.map(p=>p.count))
  let chart=series.length>1?'<section class="panel"><h3>Daily posting links · last 30 samples</h3><div style="display:flex;align-items:end;height:125px;gap:4px">'+series.map(p=>'<span title="'+esc(p.day)+' · '+p.count+'" style="flex:1;background:'+(p.partial?'#b97f26':'#3669d8')+';height:'+Math.max(2,100*p.count/peak)+'%;border-radius:5px 5px 0 0"></span>').join('')+'</div><details><summary>Daily counts · amber indicates incomplete searches</summary>'+series.map(p=>'<p>'+esc(p.day)+' · '+p.count+(p.partial?' · partial':'')+'</p>').join('')+'</details></section>':''
- v.innerHTML=`<div class="panel"><small>${d.stale?'Last available sample':'Updated'} · ${new Date(d.asof).toLocaleString()}</small><h2>${d.items.length} distinct posting links · ${new Set(d.items.map(j=>j.company).filter(Boolean)).size} employers</h2><p>Counts can overlap across searches. Changes compare matching listings with ${esc(d.before||'the next available comparison once another sample is saved')}. Listings may close after collection.</p></div>${chart}
- <div class="cols45">${['Physics fields','Related career paths'].map((label,i)=>'<section class="panel"><h3>'+label+'</h3>'+d.areas.slice(i?8:0,i?12:8).map(a=>'<button class="trend45" data-key="'+a.key+'">'+esc(a.name)+' · '+(a.count===null?'Unavailable':a.count+(a.before===null?'':' ('+(a.count>a.before?'+':'')+(a.count-a.before)+')'))+'<progress value="'+(a.count||0)+'" max="'+size+'"></progress></button>').join('')+'</section>').join('')}</div>
+ v.innerHTML=`<div class="panel"><small>${d.stale?'Last available sample':'Updated'} · ${new Date(d.asof).toLocaleString()}</small><h2>${d.items.length} distinct posting links · ${new Set(d.items.map(j=>j.company).filter(Boolean)).size} employers</h2><p>${esc(d.warning||"")}</p><p>Counts can overlap across searches. Changes compare matching listings with ${esc(d.before||'the next available comparison once another sample is saved')}. Listings may close after collection.</p></div>${chart}
+ <div class="cols45">${['Physics fields','Related career paths'].map((label,i)=>'<section class="panel"><h3>'+label+'</h3>'+d.areas.slice(i?8:0,i?12:8).map(a=>'<button class="trend45" data-key="'+a.key+'">'+esc(a.name)+(Object.keys(a.partial||{}).length?' (partial)':'')+' · '+(a.count===null?'Unavailable':a.count+(a.before===null?'':' ('+(a.count>a.before?'+':'')+(a.count-a.before)+')'))+'<progress value="'+(a.count||0)+'" max="'+size+'"></progress></button>').join('')+'</section>').join('')}</div>
  <details class="panel"><summary>Most frequent job titles</summary>${d.titles.map(([t,n])=>'<p>'+esc(t)+' · '+n+'</p>').join('')}</details><div id="positions45"></div>`
  function show(key){
  let area=d.areas.find(a=>a.key===key)

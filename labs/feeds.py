@@ -91,7 +91,34 @@ def posting(url):
         return
 
 
+class Matches(list):
+    def __init__(self, rows, failures):
+        super().__init__(rows)
+        self.failures=failures
+
+
 def jobs(key,provider='rapidapi',filters=None):
+    if not filters:
+        return query_jobs(key,provider)
+    from concurrent.futures import ThreadPoolExecutor
+    filters=dict(filters)
+    source=filters.pop('publisher','')
+    publishers=[source] if source in ('Indeed','LinkedIn') else ['Indeed','LinkedIn']
+    found={}
+    failures={}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        tasks={name:pool.submit(query_jobs,key,provider,dict(filters,query=filters['query']+' via '+name)) for name in publishers}
+        for name,task in tasks.items():
+            try:
+                for row in task.result():
+                    if not source or row['source']==source:found[row['url']]=row
+            except (FeedFailure,OSError,ValueError,KeyError,TypeError,AttributeError,EOFError,HTTPException) as exc:
+                failures[name]=failure_code(exc)
+    if not found and failures:raise FeedFailure(next(iter(failures.values())))
+    return Matches(found.values(),failures)
+
+
+def query_jobs(key,provider,filters=None):
     filters=filters or {}
     if provider=='rapidapi':
         host='jsearch.p.rapidapi.com'
@@ -114,7 +141,7 @@ def jobs(key,provider='rapidapi',filters=None):
             options=job.get('apply_options') or job.get('job_apply_options') or []
             if not isinstance(options,list):
                 options=[]
-            urls=[job.get('job_apply_link')]+[a.get('apply_link') or a.get('link') for a in options if isinstance(a,dict)]
+            urls=[job.get('job_apply_link'),job.get('job_link')]+[a.get('apply_link') or a.get('link') or a.get('url') for a in options if isinstance(a,dict)]
             for link in urls:
                 match=posting(unescape(link.strip())) if isinstance(link,str) else None
                 if match:
@@ -159,6 +186,7 @@ def listings(request, kind):
     if kind=='jobs' and request.GET.get('q'):
         g=request.GET
         filters=dict(query=g['q'][:100]+' in '+(g.get('where','')[:80] or 'United States'),page=min(20,int(g['page'])) if re.fullmatch('[1-9][0-9]?',g.get('page','')) else 1)
+        if g.get('publisher') in ('Indeed','LinkedIn'):filters['publisher']=g['publisher']
         if g.get('date') in ('today','3days','week','month'):filters['date_posted']=g['date']
         if g.get('type') in ('FULLTIME','PARTTIME','CONTRACTOR','INTERN'):filters['employment_types']=g['type']
         if g.get('remote'):filters['remote_jobs_only']='true'
@@ -166,12 +194,12 @@ def listings(request, kind):
         bucket='jobquery44:'+str(request.user.pk or request.META.get('REMOTE_ADDR'))
         cache.add(bucket,0,300)
         if cache.incr(bucket)>30:return JsonResponse(dict(items=[],status='quota'))
-    name = 'feed44-'+sha256(str(filters).encode()).hexdigest()[:20]+kind+sha256((provider+key).encode()).hexdigest()[:16]
+    name = 'feed46-'+sha256(str(filters).encode()).hexdigest()[:20]+kind+sha256((provider+key).encode()).hexdigest()[:16]
     result = cache.get(name)
     if result is None:
         try:
             items = (jobs(key,provider,filters) if filters else jobs(key,provider)) if kind=='jobs' else research()
-            result = dict(items=items,status='ok',asof=datetime.datetime.now(datetime.timezone.utc).isoformat())
+            result = dict(items=items,failures=getattr(items,'failures',{}),status='ok',asof=datetime.datetime.now(datetime.timezone.utc).isoformat())
             if items:
                 cache.set(name+'-last',result,86400)
         except (FeedFailure,OSError,ValueError,KeyError,TypeError,AttributeError,EOFError,HTTPException) as exc:

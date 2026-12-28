@@ -1,3 +1,11 @@
+# Phys Notes v46
+
+On Heroku, set a stable SECRET_KEY and use persistent PostgreSQL. PHYS_NOTES_DATABASE_URL takes precedence over the Heroku DATABASE_URL. Confirm the destination and back up your existing database before changing it. Switching URLs does not copy data. The Procfile migrates before starting Gunicorn, including on an ephemeral SQLite web dyno. SQLite is for testing only and resets when that dyno is replaced. Debug output is disabled on Heroku. Set SITE_URL to the public origin for canonical URLs and the sitemap.
+
+Check the release with python manage.py check_jsearch and python manage.py refresh_market --force on the shared database. The board searches both publishers in parallel unless one is selected. The daily market batch can use 24 JSearch requests. Empty refreshes retain the last usable snapshot and retry after three hours. Check /market-trends/ for asof, stale, warning and per-area partial status.
+
+Physics AI is under Dashboard → Practice & experiments. Search by item title, type or ID, then choose up to eight specific records. Only selected excerpts and recent chat history accompany the question. The directory uses site-relative links. The reading room supports arXiv links and IDs, Atom searches and recent physics listings when the API is unavailable.
+
 # Phys Notes v45
 
 Run python manage.py migrate before serving the release. Keep your existing course_store and database. Study Studio lives inside owned platform folders. Link your saved work and select sources explicitly. Summaries, briefings, quizzes, cards, Q&A, guides and podcast scripts use your own Settings key. Generated outputs are private and persist in the folder until deleted. Removing a link or source does not purge past outputs. Text downloads include references. Listen uses browser speech synthesis with available voices, not an exported audio file. Excerpts are capped at 24,000 characters per item and 72,000 total, with up to 12 items. PDFs must have a text layer. For audio, video or scans add a transcript. Do not include confidential data or credentials in sources.
