@@ -1,0 +1,20 @@
+{
+ "origin":"https://www.phys-notes.com",
+ "targets":{
+  "disk":{"type":"Local folder","path":"~/Documents","label":"Documents on this computer"},
+  "drive":{"type":"Google Drive","remote":"drive:Study"},
+  "onedrive":{"type":"Microsoft OneDrive","remote":"onedrive:Study"},
+  "dropbox":{"type":"Dropbox","remote":"dropbox:Study"},
+  "s3":{"type":"Amazon S3","remote":"aws:your-private-bucket/Study"},
+  "azure":{"type":"Azure Blob Storage","remote":"azure:your-private-container/Study"},
+  "own":{"type":"Self-hosted","remote":"webdav:Study"},
+  "campus":{"type":"University storage","remote":"campus:Study"},
+  "postgres":{"type":"PostgreSQL","dsn_env":"PHYS_DATABASE_URL"},
+  "supabase":{"type":"Supabase","dsn_env":"PHYS_SUPABASE_URL"},
+  "github":{"type":"GitHub","repo":"OWNER/PRIVATE-REPOSITORY","token_env":"PHYS_GITHUB_TOKEN"},
+  "jupyter":{"type":"Jupyter","url":"http://127.0.0.1:8888","token_env":"PHYS_JUPYTER_TOKEN"},
+  "colab":{"type":"Google Colab","remote":"drive:Colab Notebooks"},
+  "hpc":{"type":"University HPC","url":"https://hub.example.edu/user/USERNAME","token_env":"PHYS_HUB_TOKEN"},
+  "sftp":{"type":"University HPC","remote":"campus:notebooks","portal":"https://hub.example.edu/","label":"Cluster transfer"}
+ }
+}

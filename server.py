@@ -4,31 +4,30 @@ from django.core.wsgi import get_wsgi_application
 from django.conf import settings
 from django.urls import path
 from django.http import HttpResponse, JsonResponse
-from django.contrib.auth import login, logout
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth import logout
+from labs.accounts import access,send_code
+from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_POST
 from django.views.decorators.cache import never_cache
-from labs.models import Notebook,Note,NoteBookmark
+from labs.models import Notebook,StudentNote,StorageIdentity
 
 @never_cache
 @ensure_csrf_cookie
 @xframe_options_sameorigin
 def home(request):
-    html=(settings.BASE/'index.html').read_text()
-    # Only the offline preview uses the bundled study guides.
-    html=re.sub(r'const studies=.*?\nfunction heading', 'const studies=[]\nfunction heading',html,flags=re.S)
-    return HttpResponse(html)
+    return web44.public(request)
 
+@sensitive_post_parameters("password","password1","password2","code")
+@never_cache
 @require_POST
 def api(request):
     data=request.POST
     action=data.get('action')
+    if action=='SendCode':return send_code(request)
     if action in ('Join','Sign in'):
-        form=UserCreationForm(data) if action=='Join' else AuthenticationForm(request,data=data)
-        if not form.is_valid():
-            return JsonResponse({'error':' '.join(str(e) for errors in form.errors.values() for e in errors)},status=400)
-        login(request,form.save() if action=='Join' else form.get_user())
+        failure=access(request)
+        if failure is not None:return failure
     elif action=='Logout':
         logout(request)
     records={}
@@ -36,17 +35,16 @@ def api(request):
     if request.user.is_authenticated:
         book,_=Notebook.objects.get_or_create(owner=request.user)
         records=book.records
-        visible=Note.objects.all() if request.user.is_superuser else Note.objects.filter(public=True)
+        visible=StudentNote.objects.filter(library=True,owner__is_active=True)
         if action=='note-save':
             value=data.get('note','')
             if not re.fullmatch('[0-9]{1,15}',value) or not visible.filter(pk=value).exists():
                 return JsonResponse({'error':'Note not found.'},status=404)
-            kw=dict(owner=request.user,note_id=int(value))
             if data.get('saved')=='1':
-                NoteBookmark.objects.get_or_create(**kw)
+                request.user.community_bookmarks.add(int(value))
             else:
-                NoteBookmark.objects.filter(**kw).delete()
-        saved_notes=list(NoteBookmark.objects.filter(owner=request.user,note__in=visible).values_list('note_id',flat=True))
+                request.user.community_bookmarks.remove(int(value))
+        saved_notes=list(visible.filter(bookmarked_by=request.user).values_list('id',flat=True))
         if action=='write':
             key=data.get('key','')
             if not re.fullmatch('[a-z0-9-]{1,50}',key) or (key not in records and len(records)>=500):
@@ -58,7 +56,8 @@ def api(request):
             book.save()
     elif action in ('write','note-save'):
         return JsonResponse({'error':'Sign in again to save.'},status=403)
-    return JsonResponse({'name':request.user.get_username(),'records':records,'owner':request.user.is_superuser,'savedNotes':saved_notes})
+    space=StorageIdentity.objects.get_or_create(owner=request.user)[0].namespace.hex if request.user.is_authenticated else ''
+    return JsonResponse({'space':space,'name':request.user.get_username(),'records':records,'owner':request.user.is_superuser,'savedNotes':saved_notes})
 
 urlpatterns=[path('',home),path('api/',api)]
 
@@ -100,3 +99,52 @@ def public_profile(request,username):
 urlpatterns += [path('in/<str:username>',public_profile),path('in/<str:username>/',public_profile)]
 
 urlpatterns += [path('articles/'+kind+'/',resources.reading,{'kind':kind}) for kind in resources.EXTRA_FEEDS]
+from labs import courses
+urlpatterns += [path('courses/',courses.courses),path('verify/<uuid:token>/',courses.verify)]
+urlpatterns += [path('materials/<slug:key>/',courses.materials),path('materials/<slug:key>/<slug:file>/',courses.materials)]
+from labs.reader import reader
+urlpatterns += [path('reader/<slug:key>/',reader)]
+from labs.studio27 import studio
+urlpatterns.append(path('studio27/',studio))
+from labs.reader import extracted
+urlpatterns += [path('reading/<slug:digest>/',extracted),path('scan/<slug:digest>/<int:page>/',extracted)]
+from labs.reading_room import room
+urlpatterns.append(path('reading-room/',room))
+from labs import library
+urlpatterns += [path('library/',library.library),path('library/file/<int:pk>/',library.content),path('library/assets/<str:name>',library.asset)]
+
+def companion_archive(request):
+    from io import BytesIO
+    from zipfile import ZipFile, ZIP_DEFLATED
+    from django.http import FileResponse
+    buffer=BytesIO()
+    with ZipFile(buffer,'w',ZIP_DEFLATED) as archive:
+        for filename in ('bridge.py','example.json','README.md'):
+            archive.write(settings.BASE/'companion'/filename,filename)
+    buffer.seek(0)
+    return FileResponse(buffer,as_attachment=True,filename='Phys-Notes-Companion-v38.zip')
+
+
+urlpatterns.append(path('personal-companion/',companion_archive))
+
+from labs import textbooks
+urlpatterns += [
+    path('textbooks/', textbooks.library),
+    path('textbooks/progress/', textbooks.progress),
+    path('textbooks/<str:k>/', textbooks.library),
+]
+from labs.collections40 import collection
+urlpatterns.append(path('study-collections/',collection))
+
+from labs.discussions import discussion
+urlpatterns.append(path('discussion/',discussion))
+
+from labs import web44, factors
+urlpatterns += [path('learn/<path:key>/',web44.public),path('factor/',factors.factors),
+    path('support/',web44.support),path('physics-ai/',web44.assistant),path('match/',web44.match)]
+urlpatterns += [path(k,web44.public,{'key':k}) for k in ('robots.txt','sitemap.xml','llms.txt')]
+
+from labs.studio45 import studio as folder_studio
+urlpatterns.append(path('folder-studio/',folder_studio))
+from labs.trends45 import trends
+urlpatterns.append(path('market-trends/',trends))

@@ -50,16 +50,17 @@ def articles(request):
             cache.set('previous',items,86400)
     return JsonResponse({'items':items or cache.get('previous',[]),'stale':not items})
 
+from .models import Lesson, StudentNote
+
+def community_notes():
+    notes=StudentNote.objects.filter(library=True,owner__is_active=True).defer('content').order_by('-updated')
+    return [dict(id=n.pk,group=n.course,title=n.title,note=n.latex,extension=n.extension,
+                 links=[])
+            for n in notes]
+
 @never_cache
 def college(request):
-    if not request.user.is_superuser:return JsonResponse({},status=403)
-    return JsonResponse({'entries':notes(False)})
-
-from .models import Lesson,Note
-
-def notes(public):
-    return [dict(id=n.pk,group=n.course,title=n.title,note=n.body,url=n.url,private=not public,
-                 links=[l.slug for l in n.lessons.all()]) for n in Note.objects.filter(public=public).prefetch_related('lessons')]
+    return JsonResponse({'entries':community_notes()})
 
 from .models import Book
 from .expressions import compile_formula
@@ -71,7 +72,7 @@ def catalog(request):
         row={f.name:getattr(l,f.name) for f in Lesson._meta.fields}
         if l.formula:row['tree']=compile_formula(l)
         lessons.append(row)
-    return JsonResponse(dict(lessons=lessons,notes=notes(True),books=list(Book.objects.values())))
+    return JsonResponse(dict(lessons=lessons,notes=community_notes(),books=list(Book.objects.values())))
 
 def error(message,status=409):
     return JsonResponse({'error':message},status=status)

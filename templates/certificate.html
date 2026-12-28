@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Phys Notes · Credential</title>
+<style>body{font:18px/1.6 system-ui;color:#142947;padding:5%;text-align:center}article{border:7px double #3b8390;padding:5%}h1{font:italic 42px Georgia}small{color:#466375}@media print{button{display:none}}</style>
+<article><b>PHYS NOTES　 /　 INDEPENDENT STUDY</b><h1>{{badge.award}}</h1>Issued to <h2>{{name}}</h2>for completing the Phys Notes learning track<h2>{{course}}</h2>
+<p>{% if badge.evidence.courses %}Proficiency earned in each course.{% elif badge.evidence.average != None %}Materials and checks completed. Best-score average {{badge.evidence.average|floatformat:2}}%. {% if badge.award == 'Certificate of Mastery' %}Staff-reviewed project passed.{% endif %}{% endif %}</p>
+<small>Study progress is self-reported. Submissions checked for required fields, not graded for correctness. No identity verification, university credit or endorsement.</small><p>{{badge.issued|date:"F j, Y"}} · {{badge.token}}</p><button onclick="window.print()">Print or save PDF</button></article>

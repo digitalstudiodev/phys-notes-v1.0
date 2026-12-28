@@ -1,0 +1,803 @@
+[
+  {
+    "archive": "1.050-fall-2007.zip",
+    "source": "https://ocw.mit.edu/courses/1-050-engineering-mechanics-i-fall-2007/",
+    "authors": "Prof. Franz-Josef Ulm, Prof. Markus Buehler",
+    "modules": 12,
+    "entries": 74,
+    "practice": 11,
+    "experiments": 0
+  },
+  {
+    "archive": "1.060-spring-2006.zip",
+    "source": "https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/",
+    "authors": "Prof. David Gonzalez-Rodriguez, Prof. Ole Madsen",
+    "modules": 9,
+    "entries": 86,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "10.34-fall-2005.zip",
+    "source": "https://ocw.mit.edu/courses/10-34-numerical-methods-applied-to-chemical-engineering-fall-2005/",
+    "authors": "Prof. Kenneth Beers",
+    "modules": 12,
+    "entries": 172,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "10.490-fall-2006.zip",
+    "source": "https://ocw.mit.edu/courses/10-490-integrated-chemical-engineering-i-fall-2006/",
+    "authors": "Dr. Barry S. Johnston",
+    "modules": 4,
+    "entries": 22,
+    "practice": 4,
+    "experiments": 0
+  },
+  {
+    "archive": "12.010-fall-2011.zip",
+    "source": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+    "authors": "Prof. Thomas Herring, Dr. Chris Hill",
+    "modules": 12,
+    "entries": 100,
+    "practice": 18,
+    "experiments": 0
+  },
+  {
+    "archive": "12.010-fall-2024.zip",
+    "source": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2024/",
+    "authors": "Prof. Thomas Herring, Dr. Chris Hill",
+    "modules": 6,
+    "entries": 137,
+    "practice": 3,
+    "experiments": 0
+  },
+  {
+    "archive": "12.620j-fall-2008.zip",
+    "source": "https://ocw.mit.edu/courses/12-620j-classical-mechanics-a-computational-approach-fall-2008/",
+    "authors": "Prof. Gerald Sussman, Prof. Jack Wisdom",
+    "modules": 2,
+    "entries": 10,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "18.01sc-fall-2010.zip",
+    "source": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+    "authors": "Prof. David Jerison",
+    "modules": 4,
+    "entries": 2282,
+    "practice": 178,
+    "experiments": 0
+  },
+  {
+    "archive": "18.03sc-fall-2011.zip",
+    "source": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+    "authors": "Prof. Arthur Mattuck, Prof. Haynes Miller, Dr. Jeremy Orloff, Dr. John Lewis",
+    "modules": 4,
+    "entries": 1095,
+    "practice": 147,
+    "experiments": 0
+  },
+  {
+    "archive": "18.05-spring-2022.zip",
+    "source": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+    "authors": "Dr. Jeremy Orloff, Dr. Jennifer French Kamrin",
+    "modules": 12,
+    "entries": 299,
+    "practice": 34,
+    "experiments": 0
+  },
+  {
+    "archive": "18.06sc-fall-2011.zip",
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+    "authors": "Prof. Gilbert Strang",
+    "modules": 4,
+    "entries": 789,
+    "practice": 62,
+    "experiments": 0
+  },
+  {
+    "archive": "18.238-Spring-2023.zip",
+    "source": "https://ocw.mit.edu/courses/18-238-geometry-and-quantum-field-theory-spring-2023/",
+    "authors": "Prof. Pavel Etingof",
+    "modules": 4,
+    "entries": 18,
+    "practice": 1,
+    "experiments": 0
+  },
+  {
+    "archive": "18.404j-fall-2020.zip",
+    "source": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+    "authors": "Prof. Michael Sipser",
+    "modules": 12,
+    "entries": 171,
+    "practice": 7,
+    "experiments": 0
+  },
+  {
+    "archive": "18.435j-fall-2003.zip",
+    "source": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/",
+    "authors": "Prof. Peter Shor",
+    "modules": 8,
+    "entries": 52,
+    "practice": 15,
+    "experiments": 0
+  },
+  {
+    "archive": "18.650-fall-2016.zip",
+    "source": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/",
+    "authors": "Prof. Philippe Rigollet",
+    "modules": 9,
+    "entries": 117,
+    "practice": 11,
+    "experiments": 0
+  },
+  {
+    "archive": "2.43-spring-2024.zip",
+    "source": "https://ocw.mit.edu/courses/2-43-advanced-thermodynamics-spring-2024/",
+    "authors": "Prof. Gian Paolo Beretta",
+    "modules": 12,
+    "entries": 117,
+    "practice": 1,
+    "experiments": 0
+  },
+  {
+    "archive": "2.51-fall-2008.zip",
+    "source": "https://ocw.mit.edu/courses/2-51-intermediate-heat-and-mass-transfer-fall-2008/",
+    "authors": "Prof. Bora Mikic",
+    "modules": 2,
+    "entries": 12,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "2.71-spring-2009.zip",
+    "source": "https://ocw.mit.edu/courses/2-71-optics-spring-2009/",
+    "authors": "Prof. George Barbastathis, Prof. Colin Sheppard, Dr. Se Baek Oh",
+    "modules": 9,
+    "entries": 195,
+    "practice": 16,
+    "experiments": 0
+  },
+  {
+    "archive": "22.02-spring-2012.zip",
+    "source": "https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/",
+    "authors": "Prof. Paola Cappellaro",
+    "modules": 8,
+    "entries": 58,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "22.05-fall-2009.zip",
+    "source": "https://ocw.mit.edu/courses/22-05-neutron-science-and-reactor-physics-fall-2009/",
+    "authors": "Prof. Benoit Forget",
+    "modules": 8,
+    "entries": 23,
+    "practice": 8,
+    "experiments": 0
+  },
+  {
+    "archive": "22.06-fall-2010.zip",
+    "source": "https://ocw.mit.edu/courses/22-06-engineering-of-nuclear-systems-fall-2010/",
+    "authors": "Prof. Jacopo Buongiorno",
+    "modules": 8,
+    "entries": 29,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "22.101-fall-2003.zip",
+    "source": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2003/",
+    "authors": "Prof. Sow-Hsin Chen",
+    "modules": 1,
+    "entries": 20,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "22.101-fall-2006.zip",
+    "source": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/",
+    "authors": "Prof. Sidney Yip",
+    "modules": 6,
+    "entries": 49,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "22.312-fall-2015.zip",
+    "source": "https://ocw.mit.edu/courses/22-312-engineering-of-nuclear-reactors-fall-2015/",
+    "authors": "Prof. Jacopo Buongiorno",
+    "modules": 1,
+    "entries": 63,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "22.611j-fall-2003.zip",
+    "source": "https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/",
+    "authors": "Prof. Ian Hutchinson, Prof. Jeffrey Freidberg",
+    "modules": 6,
+    "entries": 21,
+    "practice": 6,
+    "experiments": 0
+  },
+  {
+    "archive": "22.903-spring-2005.zip",
+    "source": "https://ocw.mit.edu/courses/22-903-photon-and-neutron-scattering-spectroscopy-and-its-applications-in-condensed-matter-spring-2005/",
+    "authors": "Prof. Sow-Hsin Chen",
+    "modules": 1,
+    "entries": 10,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "3.016-fall-2005.zip",
+    "source": "https://ocw.mit.edu/courses/3-016-mathematics-for-materials-scientists-and-engineers-fall-2005/",
+    "authors": "Prof. W. Craig Carter",
+    "modules": 12,
+    "entries": 76,
+    "practice": 6,
+    "experiments": 2
+  },
+  {
+    "archive": "3.024-spring-2013.zip",
+    "source": "https://ocw.mit.edu/courses/3-024-electronic-optical-and-magnetic-properties-of-materials-spring-2013/",
+    "authors": "Prof. Polina Anikeeva, Prof. Geoffrey Beach, Niels Holten-Andersen",
+    "modules": 7,
+    "entries": 58,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "3.063-spring-2007.zip",
+    "source": "https://ocw.mit.edu/courses/3-063-polymer-physics-spring-2007/",
+    "authors": "Prof. Edwin (Ned) Thomas",
+    "modules": 6,
+    "entries": 34,
+    "practice": 5,
+    "experiments": 0
+  },
+  {
+    "archive": "3.091-fall-2018.zip",
+    "source": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/",
+    "authors": "Prof. Jeffrey Grossman",
+    "modules": 12,
+    "entries": 516,
+    "practice": 13,
+    "experiments": 0
+  },
+  {
+    "archive": "3.15-fall-2006.zip",
+    "source": "https://ocw.mit.edu/courses/3-15-electrical-optical-magnetic-materials-and-devices-fall-2006/",
+    "authors": "Prof. Caroline Ross",
+    "modules": 4,
+    "entries": 52,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "3.46-spring-2006.zip",
+    "source": "https://ocw.mit.edu/courses/3-46-photonic-materials-and-devices-spring-2006/",
+    "authors": "Prof. Lionel C. Kimerling, Dr. Sajan Saini",
+    "modules": 7,
+    "entries": 55,
+    "practice": 7,
+    "experiments": 0
+  },
+  {
+    "archive": "5.12-spring-2003.zip",
+    "source": "https://ocw.mit.edu/courses/5-12-organic-chemistry-i-spring-2003/",
+    "authors": "Dr. Sarah Tabacco, Prof. Barbara Imperiali",
+    "modules": 8,
+    "entries": 53,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "5.60-spring-2008.zip",
+    "source": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/",
+    "authors": "Prof. Keith A. Nelson, Prof. Moungi Bawendi",
+    "modules": 12,
+    "entries": 230,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "5.61-fall-2007.zip",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/",
+    "authors": "Prof. Robert Guy Griffin, Prof. Troy Van Voorhis",
+    "modules": 9,
+    "entries": 42,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "5.61-fall-2017.zip",
+    "source": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/",
+    "authors": "Prof. Robert Field",
+    "modules": 12,
+    "entries": 220,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "5.62-spring-2008.zip",
+    "source": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/",
+    "authors": "Prof. Robert Field, Prof. Robert Guy Griffin",
+    "modules": 9,
+    "entries": 43,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "5.73-fall-2018.zip",
+    "source": "https://ocw.mit.edu/courses/5-73-quantum-mechanics-i-fall-2018/",
+    "authors": "Prof. Robert Field",
+    "modules": 8,
+    "entries": 131,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "5.74-spring-2009.zip",
+    "source": "https://ocw.mit.edu/courses/5-74-introductory-quantum-mechanics-ii-spring-2009/",
+    "authors": "Prof. Andrei Tokmakoff",
+    "modules": 8,
+    "entries": 51,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "6.003-fall-2011.zip",
+    "source": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/",
+    "authors": "Prof. Dennis Freeman",
+    "modules": 12,
+    "entries": 196,
+    "practice": 14,
+    "experiments": 0
+  },
+  {
+    "archive": "6.013-fall-2005.zip",
+    "source": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-fall-2005/",
+    "authors": "Prof. David Staelin, Prof. Erich Ippen, Markus Zahn",
+    "modules": 8,
+    "entries": 58,
+    "practice": 11,
+    "experiments": 0
+  },
+  {
+    "archive": "6.087-january-iap-2010.zip",
+    "source": "https://ocw.mit.edu/courses/6-087-practical-programming-in-c-january-iap-2010/",
+    "authors": "Daniel Weller, Sharat Chikkerur",
+    "modules": 8,
+    "entries": 46,
+    "practice": 11,
+    "experiments": 5
+  },
+  {
+    "archive": "6.301-fall-2010.zip",
+    "source": "https://ocw.mit.edu/courses/6-301-solid-state-circuits-fall-2010/",
+    "authors": "James Roberge",
+    "modules": 2,
+    "entries": 51,
+    "practice": 0,
+    "experiments": 3
+  },
+  {
+    "archive": "6.637-spring-2003.zip",
+    "source": "https://ocw.mit.edu/courses/6-637-optical-signals-devices-and-systems-spring-2003/",
+    "authors": "Prof. Cardinal Warde",
+    "modules": 8,
+    "entries": 13,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "6.728-fall-2006 (1).zip",
+    "source": "https://ocw.mit.edu/courses/6-728-applied-quantum-and-statistical-physics-fall-2006/",
+    "authors": "Prof. Terry Orlando",
+    "modules": 2,
+    "entries": 57,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "6.728-fall-2006.zip",
+    "source": "https://ocw.mit.edu/courses/6-728-applied-quantum-and-statistical-physics-fall-2006/",
+    "authors": "Prof. Terry Orlando",
+    "modules": 2,
+    "entries": 57,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "6.730-spring-2003.zip",
+    "source": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/",
+    "authors": "Prof. Rajeev Ram, Prof. Terry Orlando",
+    "modules": 7,
+    "entries": 35,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "6.763-fall-2005.zip",
+    "source": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/",
+    "authors": "Prof. Terry Orlando",
+    "modules": 8,
+    "entries": 38,
+    "practice": 7,
+    "experiments": 0
+  },
+  {
+    "archive": "6.774-fall-2004.zip",
+    "source": "https://ocw.mit.edu/courses/6-774-physics-of-microfabrication-front-end-processing-fall-2004/",
+    "authors": "Prof. Judy Hoyt, Prof. L. Rafael Reif",
+    "modules": 6,
+    "entries": 70,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "6.828-fall-2012.zip",
+    "source": "https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/",
+    "authors": "Prof. Frans Kaashoek",
+    "modules": 8,
+    "entries": 94,
+    "practice": 17,
+    "experiments": 5
+  },
+  {
+    "archive": "6.830-fall-2010.zip",
+    "source": "https://ocw.mit.edu/courses/6-830-database-systems-fall-2010/",
+    "authors": "Prof. Samuel Madden, Prof. Robert Morris, Prof. Michael Stonebraker, Dr. Carlo Curino",
+    "modules": 11,
+    "entries": 69,
+    "practice": 4,
+    "experiments": 5
+  },
+  {
+    "archive": "6.837-fall-2012.zip",
+    "source": "https://ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/",
+    "authors": "Prof. Wojciech Matusik, Prof. Fr\u00e9do Durand",
+    "modules": 8,
+    "entries": 68,
+    "practice": 12,
+    "experiments": 0
+  },
+  {
+    "archive": "8.012-fall-2008.zip",
+    "source": "https://ocw.mit.edu/courses/8-012-physics-i-classical-mechanics-fall-2008/",
+    "authors": "Prof. Adam Burgasser",
+    "modules": 8,
+    "entries": 49,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.01l-fall-2005.zip",
+    "source": "https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/",
+    "authors": "Dr. George Stephans",
+    "modules": 12,
+    "entries": 95,
+    "practice": 11,
+    "experiments": 0
+  },
+  {
+    "archive": "8.01sc-fall-2016.zip",
+    "source": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+    "authors": "Prof. Deepto Chakrabarty, Dr. Peter Dourmashkin, Dr. Michelle Tomasik, Prof. Anna Frebel, Prof. Vladan Vuletic",
+    "modules": 4,
+    "entries": 1118,
+    "practice": 12,
+    "experiments": 0
+  },
+  {
+    "archive": "8.02-spring-2007 (2).zip",
+    "source": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
+    "authors": "Physics Department Faculty, Lecturers, and Technical Staff",
+    "modules": 4,
+    "entries": 189,
+    "practice": 0,
+    "experiments": 9
+  },
+  {
+    "archive": "8.022-fall-2004.zip",
+    "source": "https://ocw.mit.edu/courses/8-022-physics-ii-electricity-and-magnetism-fall-2004/",
+    "authors": "Prof. Gabriella Sciolla",
+    "modules": 8,
+    "entries": 75,
+    "practice": 14,
+    "experiments": 3
+  },
+  {
+    "archive": "8.02t-spring-2005.zip",
+    "source": "https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/",
+    "authors": "Bruce Knuteson, Prof. Eric Hudson, Dr. George Stephans, Prof. John Belcher, Prof. John Joannopoulos, Prof. Michael Feld, Dr. Peter Dourmashkin",
+    "modules": 12,
+    "entries": 176,
+    "practice": 11,
+    "experiments": 13
+  },
+  {
+    "archive": "8.02x-spring-2005.zip",
+    "source": "https://ocw.mit.edu/courses/8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005/",
+    "authors": "Prof. Gunther M. Roland, Dr. Peter Dourmashkin",
+    "modules": 8,
+    "entries": 105,
+    "practice": 14,
+    "experiments": 10
+  },
+  {
+    "archive": "8.033-fall-2006.zip",
+    "source": "https://ocw.mit.edu/courses/8-033-relativity-fall-2006/",
+    "authors": "Prof. Max Tegmark",
+    "modules": 8,
+    "entries": 60,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "8.033-fall-2024.zip",
+    "source": "https://ocw.mit.edu/courses/8-033-introduction-to-relativity-and-spacetime-physics-fall-2024/",
+    "authors": "Prof. Scott Hughes",
+    "modules": 6,
+    "entries": 27,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "8.03sc-fall-2016.zip",
+    "source": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+    "authors": "Prof. Yen-Jie Lee",
+    "modules": 4,
+    "entries": 618,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.04-spring-2016.zip",
+    "source": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/",
+    "authors": "Prof. Barton Zwiebach",
+    "modules": 12,
+    "entries": 521,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.044-spring-2013.zip",
+    "source": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/",
+    "authors": "Prof. Thomas Greytak",
+    "modules": 9,
+    "entries": 95,
+    "practice": 22,
+    "experiments": 0
+  },
+  {
+    "archive": "8.05-fall-2013.zip",
+    "source": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/",
+    "authors": "Prof. Barton Zwiebach",
+    "modules": 10,
+    "entries": 143,
+    "practice": 11,
+    "experiments": 0
+  },
+  {
+    "archive": "8.06-spring-2005.zip",
+    "source": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2005/",
+    "authors": "Prof. Krishna Rajagopal",
+    "modules": 8,
+    "entries": 23,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.06-spring-2016.zip",
+    "source": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2016/",
+    "authors": "Prof. Aram Harrow",
+    "modules": 8,
+    "entries": 28,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.06-spring-2018.zip",
+    "source": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/",
+    "authors": "Prof. Barton Zwiebach",
+    "modules": 12,
+    "entries": 432,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "8.07-fall-2012.zip",
+    "source": "https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/",
+    "authors": "Prof. Alan Guth, Prof. Min Chen",
+    "modules": 8,
+    "entries": 41,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.08-spring-2005.zip",
+    "source": "https://ocw.mit.edu/courses/8-08-statistical-physics-ii-spring-2005/",
+    "authors": "Prof. Xiao-Gang Wen",
+    "modules": 8,
+    "entries": 30,
+    "practice": 12,
+    "experiments": 0
+  },
+  {
+    "archive": "8.09-fall-2014.zip",
+    "source": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/",
+    "authors": "Prof. Iain Stewart",
+    "modules": 8,
+    "entries": 27,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.20-january-iap-2021.zip",
+    "source": "https://ocw.mit.edu/courses/8-20-introduction-to-special-relativity-january-iap-2021/",
+    "authors": "Prof. Markus  Klute",
+    "modules": 12,
+    "entries": 233,
+    "practice": 5,
+    "experiments": 0
+  },
+  {
+    "archive": "8.223-january-iap-2017.zip",
+    "source": "https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/",
+    "authors": "Prof. Matthew Evans",
+    "modules": 6,
+    "entries": 37,
+    "practice": 4,
+    "experiments": 0
+  },
+  {
+    "archive": "8.284-spring-2006.zip",
+    "source": "https://ocw.mit.edu/courses/8-284-modern-astrophysics-spring-2006/",
+    "authors": "Prof. Paul Schechter",
+    "modules": 8,
+    "entries": 16,
+    "practice": 11,
+    "experiments": 0
+  },
+  {
+    "archive": "8.322-spring-2003.zip",
+    "source": "https://ocw.mit.edu/courses/8-322-quantum-theory-ii-spring-2003/",
+    "authors": "Prof. Washington Taylor",
+    "modules": 8,
+    "entries": 35,
+    "practice": 12,
+    "experiments": 0
+  },
+  {
+    "archive": "8.323-spring-2023.zip",
+    "source": "https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/",
+    "authors": "Prof. Hong Liu",
+    "modules": 12,
+    "entries": 117,
+    "practice": 12,
+    "experiments": 0
+  },
+  {
+    "archive": "8.325-spring-2007.zip",
+    "source": "https://ocw.mit.edu/courses/8-325-relativistic-quantum-field-theory-iii-spring-2007/",
+    "authors": "Prof. Iain Stewart",
+    "modules": 7,
+    "entries": 11,
+    "practice": 7,
+    "experiments": 0
+  },
+  {
+    "archive": "8.334-spring-2014.zip",
+    "source": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/",
+    "authors": "Prof. Mehran Kardar",
+    "modules": 12,
+    "entries": 152,
+    "practice": 6,
+    "experiments": 0
+  },
+  {
+    "archive": "8.421-spring-2014.zip",
+    "source": "https://ocw.mit.edu/courses/8-421-atomic-and-optical-physics-i-spring-2014/",
+    "authors": "Prof. Wolfgang Ketterle",
+    "modules": 8,
+    "entries": 128,
+    "practice": 11,
+    "experiments": 0
+  },
+  {
+    "archive": "8.422-spring-2013.zip",
+    "source": "https://ocw.mit.edu/courses/8-422-atomic-and-optical-physics-ii-spring-2013/",
+    "authors": "Prof. Wolfgang Ketterle",
+    "modules": 8,
+    "entries": 138,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.701-fall-2020.zip",
+    "source": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/",
+    "authors": "Prof. Markus  Klute",
+    "modules": 12,
+    "entries": 403,
+    "practice": 6,
+    "experiments": 0
+  },
+  {
+    "archive": "8.811-fall-2005.zip",
+    "source": "https://ocw.mit.edu/courses/8-811-particle-physics-ii-fall-2005/",
+    "authors": "Prof. Min Chen",
+    "modules": 8,
+    "entries": 44,
+    "practice": 10,
+    "experiments": 0
+  },
+  {
+    "archive": "8.821-fall-2014.zip",
+    "source": "https://ocw.mit.edu/courses/8-821-string-theory-and-holographic-duality-fall-2014/",
+    "authors": "Prof. Hong Liu",
+    "modules": 12,
+    "entries": 137,
+    "practice": 7,
+    "experiments": 0
+  },
+  {
+    "archive": "9.14-spring-2014.zip",
+    "source": "https://ocw.mit.edu/courses/9-14-brain-structure-and-its-origins-spring-2014/",
+    "authors": "Prof. Gerald E. Schneider",
+    "modules": 12,
+    "entries": 315,
+    "practice": 7,
+    "experiments": 0
+  },
+  {
+    "archive": "mas.450-spring-2003.zip",
+    "source": "https://ocw.mit.edu/courses/mas-450-holographic-imaging-spring-2003/",
+    "authors": "Prof. Michael Halle, Prof. Stephen Benton",
+    "modules": 2,
+    "entries": 74,
+    "practice": 0,
+    "experiments": 12
+  },
+  {
+    "archive": "res.6-002-spring-2008.zip",
+    "source": "https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/",
+    "authors": "Markus Zahn",
+    "modules": 7,
+    "entries": 42,
+    "practice": 0,
+    "experiments": 0
+  },
+  {
+    "archive": "res.8-009-summer-2017.zip",
+    "source": "https://ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/",
+    "authors": "Dr. Mobolaji Williams",
+    "modules": 7,
+    "entries": 53,
+    "practice": 6,
+    "experiments": 0
+  },
+  {
+    "archive": "res.8-010-summer-2018.zip",
+    "source": "https://ocw.mit.edu/courses/res-8-010-introduction-to-statistical-physics-summer-2018/",
+    "authors": "Dr. Mobolaji Williams",
+    "modules": 8,
+    "entries": 56,
+    "practice": 9,
+    "experiments": 0
+  },
+  {
+    "archive": "sts.035-spring-2004.zip",
+    "source": "https://ocw.mit.edu/courses/sts-035-the-history-of-computing-spring-2004/",
+    "authors": "Dr. Slava Gerovitch",
+    "modules": 1,
+    "entries": 38,
+    "practice": 0,
+    "experiments": 0
+  }
+]

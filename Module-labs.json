@@ -1,0 +1,4811 @@
+[
+ [
+  "1.050",
+  "Fall 2007",
+  1,
+  "Introduction and Galileo’s problem",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  2,
+  "Dimensional analysis and atomic explosion",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  3,
+  "Stress vector and stress tensor",
+  "depth"
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  4,
+  "Continuum model: geostatics example",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  5,
+  "Strength models",
+  "depth"
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  6,
+  "Beam section strength model (M/N interactions",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  7,
+  "Deformation and strain tensor",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  8,
+  "Mohr circle in strain space",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  9,
+  "Beam elasticity I",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  10,
+  "Energy bounds: 1D system (minimum complementary energy",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  11,
+  "Clapeyron’s formulas for 1D",
+  ""
+ ],
+ [
+  "1.050",
+  "Fall 2007",
+  12,
+  "Last lecture: review and summary",
+  ""
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  1,
+  "Subject Outline, Fluid Concepts, The Continuum Hypothesis",
+  "depth"
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  2,
+  "Mass and Volume Conservation",
+  "nozzle"
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  3,
+  "Conservation Laws for Finite Control Volumes, Reynolds Transport Theorem",
+  "elastic"
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  4,
+  "Special Forms and Interpretations of the Bernoulli Equation",
+  "nozzle"
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  5,
+  "Pipe Flow Analysis",
+  "flow"
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  6,
+  "Lift Forces on Immersed Bodies",
+  "nozzle"
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  7,
+  "Application of Specific Head in Open Channel Flow, Super- and Sub-critical Flows",
+  ""
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  8,
+  "Gradually Varied Flow Profiles",
+  ""
+ ],
+ [
+  "1.060",
+  "Spring 2006",
+  9,
+  "Flood Routing",
+  "flow"
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  1,
+  "Systems of linear equations",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  2,
+  "Matrix transformations and bases",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  3,
+  "Inverses and matrix decomposition",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  4,
+  "Reading numerical input in MATLAB",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  5,
+  "One-dimensional transport models",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  6,
+  "Transport functions and boundary conditions",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  7,
+  "Finite differences",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  8,
+  "Testing scalar calculations",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  9,
+  "Reactor model implementation",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  10,
+  "Quasi-Newton optimization",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  11,
+  "Linear least squares",
+  ""
+ ],
+ [
+  "10.34",
+  "Fall 2005",
+  12,
+  "Nonlinear least squares",
+  ""
+ ],
+ [
+  "10.490",
+  "Fall 2006",
+  1,
+  "Topics data analysis",
+  ""
+ ],
+ [
+  "10.490",
+  "Fall 2006",
+  2,
+  "Integrated Chemical Engineering I · Unit 2",
+  ""
+ ],
+ [
+  "10.490",
+  "Fall 2006",
+  3,
+  "Integrated Chemical Engineering I · Unit 3",
+  ""
+ ],
+ [
+  "10.490",
+  "Fall 2006",
+  4,
+  "Memo 10 Engineering Economics(Courtesy of Kangyi Mao. Used with permission",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  1,
+  "Lec #1 Lec #2",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  2,
+  "Lec #3 Lec #4 Lec #5 Lec #6 Lec #7",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  3,
+  "Lec #8 Lec #9 Lec #10 Lec #11",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  4,
+  "Computational Methods of Scientific Programming · Unit 4",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  5,
+  "Computational Methods of Scientific Programming · Unit 5",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  6,
+  "Scientific Programming",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  7,
+  "Lec #12 Lec #13",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  8,
+  "Lec #14 Lec #15 Lec #16 Lec #17",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  9,
+  "Computational Methods of Scientific Programming · Unit 9",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  10,
+  "Lec #18 Lec #19",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  11,
+  "Lec #20",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2011",
+  12,
+  "Lec #21",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2024",
+  1,
+  "Getting Started with Python and Programming Environment",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2024",
+  2,
+  "Algorithms and Common Problems",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2024",
+  3,
+  "Graphics (cont.) and GUIs",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2024",
+  4,
+  "Outputting and Formatting Results",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2024",
+  5,
+  "C/C++ (cont.)",
+  ""
+ ],
+ [
+  "12.010",
+  "Fall 2024",
+  6,
+  "Parallel Programming; Algorithms and Scaling; MPI",
+  ""
+ ],
+ [
+  "12.620J",
+  "Fall 2008",
+  1,
+  "Classical Mechanics: A Computational Approach · Unit 1",
+  ""
+ ],
+ [
+  "12.620J",
+  "Fall 2008",
+  2,
+  "Classical Mechanics: A Computational Approach · Unit 2",
+  ""
+ ],
+ [
+  "18.01SC",
+  "Fall 2010",
+  1,
+  "Instantaneous change",
+  "fall"
+ ],
+ [
+  "18.01SC",
+  "Fall 2010",
+  2,
+  "Optimization",
+  "projectile"
+ ],
+ [
+  "18.01SC",
+  "Fall 2010",
+  3,
+  "Accumulation",
+  "springwork"
+ ],
+ [
+  "18.01SC",
+  "Fall 2010",
+  4,
+  "Series and error",
+  "pendulum"
+ ],
+ [
+  "18.03SC",
+  "Fall 2011",
+  1,
+  "First-order models",
+  "decay"
+ ],
+ [
+  "18.03SC",
+  "Fall 2011",
+  2,
+  "Driven oscillators",
+  "damping"
+ ],
+ [
+  "18.03SC",
+  "Fall 2011",
+  3,
+  "Frequency methods",
+  "resonance"
+ ],
+ [
+  "18.03SC",
+  "Fall 2011",
+  4,
+  "Systems and stability",
+  "chaos"
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  1,
+  "Introduction, Counting, and Sets",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  2,
+  "Discrete Random Variables: Expected Value",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  3,
+  "Central Limit Theorem",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  4,
+  "Bayesian Updating with (Known) Discrete Priors",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  5,
+  "Choosing Priors; Probability Intervals",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  6,
+  "Comparison of Frequentist and Bayesian Inference",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  7,
+  "Linear Regression",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  8,
+  "Problems",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  9,
+  "Introduction to Probability and Statistics · Unit 9",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  10,
+  "Introduction to Probability and Statistics · Unit 10",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  11,
+  "Introduction to Probability and Statistics · Unit 11",
+  ""
+ ],
+ [
+  "18.05",
+  "Spring 2022",
+  12,
+  "Introduction to Probability and Statistics · Unit 12",
+  ""
+ ],
+ [
+  "18.06SC",
+  "Fall 2011",
+  1,
+  "Elimination and rank",
+  "circuit"
+ ],
+ [
+  "18.06SC",
+  "Fall 2011",
+  2,
+  "Projection and modes",
+  "spring"
+ ],
+ [
+  "18.06SC",
+  "Fall 2011",
+  3,
+  "Energy and positive matrices",
+  "elastic"
+ ],
+ [
+  "18.06SC",
+  "Fall 2011",
+  4,
+  "Matrix review",
+  "numerics"
+ ],
+ [
+  "18.238",
+  "Spring 2023",
+  1,
+  "Lecture: Generalities on Quantum Field Theory",
+  ""
+ ],
+ [
+  "18.238",
+  "Spring 2023",
+  2,
+  "Lecture: Matrix Integrals",
+  ""
+ ],
+ [
+  "18.238",
+  "Spring 2023",
+  3,
+  "Lecture: Quantum Mechanics",
+  "fermions"
+ ],
+ [
+  "18.238",
+  "Spring 2023",
+  4,
+  "Lecture: Quantum Mechanics for Fermions",
+  "fermions"
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  1,
+  "Introduction, Finite Automata, Regular Expressions",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  2,
+  "The Regular Pumping Lemma, Finite Automata → Regular Expressions, CFGs",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  3,
+  "TM Variants, the Church-Turing Thesis",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  4,
+  "Undecidability",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  5,
+  "The Recursion Theorem and Logic",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  6,
+  "P and NP, SAT, Poly-time Reducibility",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  7,
+  "Space Complexity, PSPACE, Savitch's Theorem",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  8,
+  "Games, Generalized Geography",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  9,
+  "Provably Intractable Problems, Oracles",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  10,
+  "Probabilistic Computation (cont.)",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  11,
+  "CF Pumping Lemma, Turing Machines",
+  ""
+ ],
+ [
+  "18.404J",
+  "Fall 2020",
+  12,
+  "P and NP, SAT, Poly-Time Reducibility",
+  ""
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  1,
+  "Principles of quantum computation",
+  "qubit"
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  2,
+  "Quantum states and operations",
+  "qubit"
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  3,
+  "Quantum circuits",
+  "qubit"
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  4,
+  "Quantum algorithms",
+  "qubit"
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  5,
+  "Qubits and gates",
+  "qubit"
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  6,
+  "Quantum error correction",
+  "qubit"
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  7,
+  "Fault-tolerant computation",
+  "qubit"
+ ],
+ [
+  "18.435J",
+  "Fall 2003",
+  8,
+  "Superdense coding and teleportation",
+  "qubit"
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  1,
+  "Lectures 1-2: Introduction",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  2,
+  "The Method of Moments",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  3,
+  "Lectures 17-18: Bayesian Statistics",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  4,
+  "Introduction to Statistics",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  5,
+  "Maximum Likelihood Estimation (cont.)",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  6,
+  "Parametric Hypothesis Testing (cont.)",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  7,
+  "Regression",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  8,
+  "Bayesian Statistics (cont.)",
+  ""
+ ],
+ [
+  "18.650",
+  "Fall 2016",
+  9,
+  "Generalized Linear Models (cont.)",
+  ""
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  1,
+  "Analytical Index with Hyperlinks to Slides and Video Timestamps",
+  ""
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  2,
+  "Energy vs Entropy Diagrams to Represent Equilibrium and Nonequilibrium States",
+  "mixing"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  3,
+  "Minimum Work of Partitioning Small Systems; Gibbs’ Phase Rule; The Van der Waals Model",
+  "box"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  4,
+  "Liquid-Vapor Equilibria in Mixtures; Ideal and Excess Chemical Potentials",
+  "adiabat"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  5,
+  "Definition of \"Heat&Diffusion\" Interaction; Diffusive and Convective Fluxes",
+  "diffusion"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  6,
+  "Second Law and Entropy; Adiabatic Availability; Maximum Entropy Principle",
+  "carnot"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  7,
+  "Definition of Heat Interaction; First and Second Law Efficiencies",
+  "carnot"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  8,
+  "Availability Functions and the LeChatelier-Braun Principle",
+  ""
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  9,
+  "Allocation in Hybrid Power Production; Chemical Potentials and Partial Pressures",
+  "box"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  10,
+  "Stratification in Gas and Liquid Mixtures; Liquid-Vapor Spinodal Decomposition",
+  "spin"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  11,
+  "Affinity and Nonequilibrium Law of Mass Action; Potential Energy Surface",
+  "mixing"
+ ],
+ [
+  "2.43",
+  "Spring 2024",
+  12,
+  "Definition of “Heat&Diffusion” Interaction; Diffusive and Convective Fluxes",
+  "diffusion"
+ ],
+ [
+  "2.51",
+  "Fall 2008",
+  1,
+  "Intermediate Heat and Mass Transfer · Unit 1",
+  "wall"
+ ],
+ [
+  "2.51",
+  "Fall 2008",
+  2,
+  "Intermediate Heat and Mass Transfer · Unit 2",
+  "diffusion"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  1,
+  "Course organization; introduction to optics",
+  "lens"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  2,
+  "Thick lenses; the composite lens; the eye",
+  "lens"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  3,
+  "More aberrations; optical design; GRadient INdex (GRIN)",
+  "lens"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  4,
+  "Maxwell's equations; polarization; Poynting's vector",
+  "polarizer"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  5,
+  "Spatial filtering; lens transfer functions & transforms",
+  "oneslit"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  6,
+  "Imaging with a single lens Lecture 23: Imaging with a single lens",
+  "lens"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  7,
+  "Design of a Cooke Triplet",
+  "lens"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  8,
+  "Imaging with a single lens",
+  "lens"
+ ],
+ [
+  "2.71",
+  "Spring 2009",
+  9,
+  "Supplement to Lecture 19A, 19B",
+  "light"
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  1,
+  "Lecture notes, Chapter 1. Introduction to Nuclear Physics",
+  ""
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  2,
+  "Semi-empirical mass formula Intro to radioactive decay",
+  "decay"
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  3,
+  "Measurement and probability",
+  "decay"
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  4,
+  "Tunneling & scattering",
+  "barrier"
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  5,
+  "Lecture notes, Chapter 5. Nuclear Structure",
+  "orbit"
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  6,
+  "Lecture notes, Chapter 6. Time Evolution in Quantum Mechanics",
+  "decay"
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  7,
+  "Lecture notes, Chapter 8. Applications of Nuclear Science",
+  ""
+ ],
+ [
+  "22.02",
+  "Spring 2012",
+  8,
+  "Rutherford scattering",
+  "scatter"
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  1,
+  "Binding energy and thorium fuel cycle",
+  "binding"
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  2,
+  "Chapter 1 [EEL]",
+  ""
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  3,
+  "Chapters 2 and 3 [EEL] (cont",
+  "atom"
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  4,
+  "Chapter 4 [EEL]",
+  ""
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  5,
+  "Point kinetics equations",
+  ""
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  6,
+  "Notes Chapter 5 [EEL]",
+  "binding"
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  7,
+  "Chapter 8 [EEL]",
+  "diffusion"
+ ],
+ [
+  "22.05",
+  "Fall 2009",
+  8,
+  "Xtrapolated radius and flux distribution",
+  ""
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  1,
+  "Course Introduction Nuclear Power Overview",
+  ""
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  2,
+  "Thermal Parameters + Conservation Equations",
+  ""
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  3,
+  "PWR and BWR Description",
+  ""
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  4,
+  "Other Reactor Designs (Heavy Water, Gas, Liquid Metal",
+  "wall"
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  5,
+  "Pure Substance Model Two-Phase Coolant Flow (Parameters",
+  ""
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  6,
+  "Nuclear safety",
+  "wall"
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  7,
+  "Dynamic Behavior of BWR",
+  ""
+ ],
+ [
+  "22.06",
+  "Fall 2010",
+  8,
+  "Advanced LWRs",
+  ""
+ ],
+ [
+  "22.101",
+  "Fall 2003",
+  1,
+  "Applied Nuclear Physics · Unit 1",
+  ""
+ ],
+ [
+  "22.101",
+  "Fall 2006",
+  1,
+  "Basic Nuclear Concepts Supplement",
+  "waves"
+ ],
+ [
+  "22.101",
+  "Fall 2006",
+  2,
+  "Bound States in One Dimensional Systems – Particle in a Square Well",
+  "box"
+ ],
+ [
+  "22.101",
+  "Fall 2006",
+  3,
+  "Overview of Cross Section Calculation",
+  "binding"
+ ],
+ [
+  "22.101",
+  "Fall 2006",
+  4,
+  "Binding Energy and Mass Parabolas",
+  "binding"
+ ],
+ [
+  "22.101",
+  "Fall 2006",
+  5,
+  "Neutron Interactions: Q-equation and Elastic Scattering",
+  "scatter"
+ ],
+ [
+  "22.101",
+  "Fall 2006",
+  6,
+  "Detection of Nuclear Radiation: Pulse Height Spectra",
+  "decay"
+ ],
+ [
+  "22.312",
+  "Fall 2015",
+  1,
+  "Readings and Assignments",
+  ""
+ ],
+ [
+  "22.611J",
+  "Fall 2003",
+  1,
+  "Ionization and plasma fundamentals",
+  "plasma"
+ ],
+ [
+  "22.611J",
+  "Fall 2003",
+  2,
+  "Charged particles in fields",
+  "lorentz"
+ ],
+ [
+  "22.611J",
+  "Fall 2003",
+  3,
+  "Collisions in plasmas",
+  "plasma"
+ ],
+ [
+  "22.611J",
+  "Fall 2003",
+  4,
+  "Fluid description of plasma",
+  "plasma"
+ ],
+ [
+  "22.611J",
+  "Fall 2003",
+  5,
+  "Electromagnetic waves in plasma",
+  "waves"
+ ],
+ [
+  "22.611J",
+  "Fall 2003",
+  6,
+  "Plasma equilibrium",
+  "plasma"
+ ],
+ [
+  "22.903",
+  "Spring 2005",
+  1,
+  "Photon and Neutron Scattering Spectroscopy and Its Applications in Condensed Matter · Unit 1",
+  "scatter"
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  1,
+  "Learning to program in mathematica",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  2,
+  "Mathematica®: Symbolic and Numeric Calculations, Linear Algebra, Roots of Equations",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  3,
+  "Vectors and matrices and matrix operations",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  4,
+  "Hermitian Forms, Similar Matrices, Eigenvalue Basis, Diagonal Forms",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  5,
+  "Vector products",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  6,
+  "Vector Differential Operations: Divergence and its Interpretation, Curl and its Interpretation",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  7,
+  "Higher dimensional integrals",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  8,
+  "Fourier transforms and it’s properties",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  9,
+  "High-order equations",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  10,
+  "Differential Operators, Damped and Forced Harmonic Oscillators, Non-homogeneous Equations",
+  "damping"
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  11,
+  "Systems of Differential Equations, Linearization, Stable Points, Classification of Stable Points",
+  ""
+ ],
+ [
+  "3.016",
+  "Fall 2005",
+  12,
+  "Special functions",
+  ""
+ ],
+ [
+  "3.024",
+  "Spring 2013",
+  1,
+  "Intro Lecture 1",
+  ""
+ ],
+ [
+  "3.024",
+  "Spring 2013",
+  2,
+  "Introduction to quantum mechanical way of thinking",
+  ""
+ ],
+ [
+  "3.024",
+  "Spring 2013",
+  3,
+  "Symmetries, conserved quantities, and the labeling of states: Angular momentum",
+  "rotation"
+ ],
+ [
+  "3.024",
+  "Spring 2013",
+  4,
+  "Band gap",
+  "band"
+ ],
+ [
+  "3.024",
+  "Spring 2013",
+  5,
+  "Carriers in intrinsic semiconductors",
+  "band"
+ ],
+ [
+  "3.024",
+  "Spring 2013",
+  6,
+  "Reminder / introduction to wave optics",
+  "paramagnet"
+ ],
+ [
+  "3.024",
+  "Spring 2013",
+  7,
+  "Hysteresis in ferromagnetic materials",
+  ""
+ ],
+ [
+  "3.063",
+  "Spring 2007",
+  1,
+  "Introduction; hard vs. soft solids; polymerization",
+  ""
+ ],
+ [
+  "3.063",
+  "Spring 2007",
+  2,
+  "Polymer blends; viscosity; osmometry",
+  "flow"
+ ],
+ [
+  "3.063",
+  "Spring 2007",
+  3,
+  "Diffusion of polymers; reptation; elasticity",
+  "diffusion"
+ ],
+ [
+  "3.063",
+  "Spring 2007",
+  4,
+  "Photonic crystals",
+  ""
+ ],
+ [
+  "3.063",
+  "Spring 2007",
+  5,
+  "Top down meets bottom up",
+  ""
+ ],
+ [
+  "3.063",
+  "Spring 2007",
+  6,
+  "Single wall and multi-wall nanotubes (SWNT, MWNT",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  1,
+  "Goodie Bag 1: Atoms and Reactions",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  2,
+  "Extra Notes on Equilibrium (Lecture 28) - Intro to Solid-State Chemistry - Fall 2018",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  3,
+  "Hybridization",
+  "band"
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  4,
+  "Reaction Rates",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  5,
+  "Quantum Domination",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  6,
+  "Moseley’s Law",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  7,
+  "Carbon Dioxide Concentration",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  8,
+  "Lecture 25: Introduction to Glassy Solids",
+  "oneslit"
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  9,
+  "\"Weak” Forces Are Strong",
+  ""
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  10,
+  "Grid-scale Energy Storage",
+  "diffusion"
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  11,
+  "How to Make Blue LEDs",
+  "bragg"
+ ],
+ [
+  "3.091",
+  "Fall 2018",
+  12,
+  "Bonus Lecture 2: The Chemistry of Batteries",
+  ""
+ ],
+ [
+  "3.15",
+  "Fall 2006",
+  1,
+  "Overview, Carrier Fundamentals",
+  "diffusion"
+ ],
+ [
+  "3.15",
+  "Fall 2006",
+  2,
+  "Bipolar Junction Transistor ( 1 ) ( 2",
+  ""
+ ],
+ [
+  "3.15",
+  "Fall 2006",
+  3,
+  "LEDs, Lasers",
+  "laser"
+ ],
+ [
+  "3.15",
+  "Fall 2006",
+  4,
+  "Transformers and DC Motors",
+  ""
+ ],
+ [
+  "3.46",
+  "Spring 2006",
+  1,
+  "Optical Materials Design 1",
+  "light"
+ ],
+ [
+  "3.46",
+  "Spring 2006",
+  2,
+  "Optical Materials Design 2",
+  ""
+ ],
+ [
+  "3.46",
+  "Spring 2006",
+  3,
+  "Ray Optics, EM Optics and Guided Wave Optics",
+  "polarizer"
+ ],
+ [
+  "3.46",
+  "Spring 2006",
+  4,
+  "Optical Amplifiers and Lasers",
+  "laser"
+ ],
+ [
+  "3.46",
+  "Spring 2006",
+  5,
+  "Crystal Growth",
+  ""
+ ],
+ [
+  "3.46",
+  "Spring 2006",
+  6,
+  "III-V Processing",
+  "resonance"
+ ],
+ [
+  "3.46",
+  "Spring 2006",
+  7,
+  "Detectors 2",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  1,
+  "General Class Information. Review of Lewis Bonding Theory",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  2,
+  "Acidity",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  3,
+  "About the stereochemistry and fischer projections",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  4,
+  "Alkyl Halides/SN2",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  5,
+  "ALKYNES: Structure and Bonding",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  6,
+  "AROMATIC COMPOUNDS: Structure and Reactions",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  7,
+  "Practice Exam I (and info) Review Session Handout I",
+  ""
+ ],
+ [
+  "5.12",
+  "Spring 2003",
+  8,
+  "Practice Exam II (and info) Review Session Handout II",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  1,
+  "Work, Heat, and the First Law",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  2,
+  "Thermochemistry",
+  "carnot"
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  3,
+  "Criteria for Spontaneous Change",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  4,
+  "Clausius-Clapeyron Equation",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  5,
+  "Statistical Thermodynamics",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  6,
+  "Enzyme Catalysis",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  7,
+  "Work, heat, first law",
+  "adiabat"
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  8,
+  "Calorimetry",
+  "carnot"
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  9,
+  "Gibbs free energy",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  10,
+  "Clausius-Clapeyron equation",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  11,
+  "Partition function (Q) — many particles",
+  ""
+ ],
+ [
+  "5.60",
+  "Spring 2008",
+  12,
+  "Steady-state and equilibrium approximations",
+  ""
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  1,
+  "Historical development",
+  "matterwave"
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  2,
+  "Uncertainty principle",
+  "box"
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  3,
+  "Probabilities, expectation values, operators II",
+  "spring"
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  4,
+  "Quantum harmonic oscillator",
+  "spring"
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  5,
+  "Spherical harmonics",
+  "atom"
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  6,
+  "Variation principle",
+  "spin"
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  7,
+  "Born-Oppenheimer approximation",
+  ""
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  8,
+  "Qualitative molecular orbital theory",
+  ""
+ ],
+ [
+  "5.61",
+  "Fall 2007",
+  9,
+  "Perturbation theory",
+  ""
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  1,
+  "Quantum Mechanics--Historical Background, Photoelectric Effect, Compton Scattering",
+  "photoelectric"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  2,
+  "3-D Box and Separation of Variables",
+  "spring"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  3,
+  "Looking Backward Before First Hour Exam: Postulate",
+  "spring"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  4,
+  "Spectroscopy: Probing Molecules with Light",
+  "atom"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  5,
+  "Supplement: Slater Determinantal Matrix Elements",
+  ""
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  6,
+  "Modern Electronic Structure Guided Notes",
+  "adiabat"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  7,
+  "Delta-functions, Eigenfunctions of X, and Discrete Variable Representation",
+  ""
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  8,
+  "Classical Mechanical Harmonic Oscillator",
+  "spring"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  9,
+  "Hydrogen Atom I",
+  "atom"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  10,
+  "Molecular Orbital Theory II. H2+, A2, AB Diatomics",
+  ""
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  11,
+  "Quantum Mechanics: Free Particle and Particle in 1D box",
+  "rotation"
+ ],
+ [
+  "5.61",
+  "Fall 2017",
+  12,
+  "Time Dependence of Two-Level Systems: Density Matrix, Rotating Wave Approximation",
+  ""
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  1,
+  "Assemblies⇒Ensembles, the Ergodic Hypothesis",
+  ""
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  2,
+  "Microcanonical Ensemble: Replace {Pi} by Ω, Q vs. Ω",
+  ""
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  3,
+  "Boltzmann, Fermi-Dirac, and Bose–Einstein Statistics",
+  "fermions"
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  4,
+  "Rotational Partition Function. Equipartition",
+  "spin"
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  5,
+  "Polyatomic Molecules: Rotation and Vibration",
+  ""
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  6,
+  "Configurational Integral: Cluster Expansion",
+  "gas"
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  7,
+  "1–D Linear Chain of Atoms",
+  "gas"
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  8,
+  "Kinetic Theory of Gases: Effusion and Collisions",
+  "elastic"
+ ],
+ [
+  "5.62",
+  "Spring 2008",
+  9,
+  "Transition State Theory I",
+  ""
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  1,
+  "Course Outline. Free Particle. Motion?",
+  ""
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  2,
+  "Motion, Position, Spreading, Gaussian Wavepacket",
+  ""
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  3,
+  "Numerov-Cooley Method: 1-D Schrodinger Equation",
+  "box"
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  4,
+  "HSO + HZeeman: Coupled vs. Uncoupled Basis Sets",
+  ""
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  5,
+  "Supplement 1: Angular Momentum Eigenvalues",
+  "rotation"
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  6,
+  "Matrix Elements of One-Electron",
+  ""
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  7,
+  "Slater Sum Rule Method",
+  ""
+ ],
+ [
+  "5.73",
+  "Fall 2018",
+  8,
+  "Infinite 1-D Lattice I",
+  ""
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  1,
+  "Time-dependent Quantum Mechanics",
+  ""
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  2,
+  "A Classical Description of Spectroscopy",
+  ""
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  3,
+  "Time-correlation Functions",
+  ""
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  4,
+  "Nuclear Motion Coupled to Electronic Transition",
+  ""
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  5,
+  "Vibrational Relaxation",
+  ""
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  6,
+  "Diagrammatic Perturbation Theory",
+  ""
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  7,
+  "Two-dimensional Correlation Spectroscopy",
+  "polarizer"
+ ],
+ [
+  "5.74",
+  "Spring 2009",
+  8,
+  "Diagrammatic perturbation theory",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  1,
+  "Signals and systems",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  2,
+  "Z transform",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  3,
+  "Feedback and control",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  4,
+  "Fourier series",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  5,
+  "Applications of Fourier transforms",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  6,
+  "Audio CD",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  7,
+  "Repeated roots",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  8,
+  "Discrete-Time (DT) Systems",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  9,
+  "Z Transform",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  10,
+  "Feedback and Control",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  11,
+  "Fourier Series",
+  ""
+ ],
+ [
+  "6.003",
+  "Fall 2011",
+  12,
+  "Applications of Fourier Transforms",
+  ""
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  1,
+  "Coulomb",
+  "coulomb"
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  2,
+  "Differential Form of Maxwell’s Equations",
+  "coulomb"
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  3,
+  "Lectures 6 and 7: Polarization, Conduction, and Magnetization",
+  "polarizer"
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  4,
+  "Oblique Incidence of Electromagnetic Waves",
+  ""
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  5,
+  "Transient Waves on Transmission Lines",
+  ""
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  6,
+  "Electroquasistatic and Magnetoquasistatic Forces",
+  ""
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  7,
+  "Electromagnetic Radiation",
+  ""
+ ],
+ [
+  "6.013",
+  "Fall 2005",
+  8,
+  "Acoustic Waves",
+  "sound"
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  1,
+  "Introduction. Writing, compiling, and debugging C programs. Hello world",
+  ""
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  2,
+  "Variables and datatypes, operators",
+  ""
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  3,
+  "More control flow. Input and output",
+  ""
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  4,
+  "User-defined datatypes, structs, unions, bitfields. Memory allocation. Linked lists, binary trees",
+  ""
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  5,
+  "Void and function pointers. Hash tables",
+  ""
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  6,
+  "C standard library: stdio.h, ctype.h, stdlib.h, assert.h, stdarg.h, time.h",
+  ""
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  7,
+  "Multithreading and concurrency",
+  ""
+ ],
+ [
+  "6.087",
+  "January IAP 2010",
+  8,
+  "Linux inter process communication",
+  ""
+ ],
+ [
+  "6.301",
+  "Fall 2010",
+  1,
+  "Lab reference",
+  "circuit"
+ ],
+ [
+  "6.301",
+  "Fall 2010",
+  2,
+  "Oscillations",
+  "impedance"
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  1,
+  "Polarization and intensity",
+  "polarizer"
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  2,
+  "Refraction through a glass bead",
+  "light"
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  3,
+  "Wave vectors and propagation",
+  "waves"
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  4,
+  "Interference of coherent beams",
+  "twoslit"
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  5,
+  "Optical models and error analysis",
+  ""
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  6,
+  "Reviewing geometrical and wave optics",
+  ""
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  7,
+  "Four-level laser systems",
+  "laser"
+ ],
+ [
+  "6.637",
+  "Spring 2003",
+  8,
+  "Dielectric slab waveguides",
+  "critical"
+ ],
+ [
+  "6.728",
+  "Fall 2006",
+  1,
+  "Applied Quantum and Statistical Physics · Unit 1",
+  "box"
+ ],
+ [
+  "6.728",
+  "Fall 2006",
+  2,
+  "Eigenfunction Expansion Tutorial",
+  "gas"
+ ],
+ [
+  "6.728",
+  "Fall 2006",
+  1,
+  "Applied Quantum and Statistical Physics · Unit 1",
+  "box"
+ ],
+ [
+  "6.728",
+  "Fall 2006",
+  2,
+  "Eigenfunction Expansion Tutorial",
+  "gas"
+ ],
+ [
+  "6.730",
+  "Spring 2003",
+  1,
+  "Molecules",
+  ""
+ ],
+ [
+  "6.730",
+  "Spring 2003",
+  2,
+  "Vibrations in solids",
+  "calorimetry"
+ ],
+ [
+  "6.730",
+  "Spring 2003",
+  3,
+  "Specific Heat",
+  "calorimetry"
+ ],
+ [
+  "6.730",
+  "Spring 2003",
+  4,
+  "LCAo for 1d crystals",
+  ""
+ ],
+ [
+  "6.730",
+  "Spring 2003",
+  5,
+  "Momentum",
+  ""
+ ],
+ [
+  "6.730",
+  "Spring 2003",
+  6,
+  "Fermi surfaces",
+  "fermions"
+ ],
+ [
+  "6.730",
+  "Spring 2003",
+  7,
+  "Heterostructures and inhomogeneous solids",
+  "scatter"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  1,
+  "Superconducting materials",
+  "band"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  2,
+  "Drude model and conductivity",
+  "parallel"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  3,
+  "Circuit energy and transmission",
+  "circuit"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  4,
+  "Perfect conductors",
+  "field"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  5,
+  "Josephson junctions and SQUIDs",
+  "flux"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  6,
+  "Josephson switches",
+  "flux"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  7,
+  "Vortices and thermodynamics",
+  "carnot"
+ ],
+ [
+  "6.763",
+  "Fall 2005",
+  8,
+  "Quantum circuits",
+  "qubit"
+ ],
+ [
+  "6.774",
+  "Fall 2004",
+  1,
+  "3. Crystal Growth, Wafer Fabrication, and Basic Properties of Si Wafers (cont.)",
+  ""
+ ],
+ [
+  "6.774",
+  "Fall 2004",
+  2,
+  "6. Oxidation and the Si/SiO2 Interface. Deal/Grove Model, Thin Oxide Models",
+  "diffusion"
+ ],
+ [
+  "6.774",
+  "Fall 2004",
+  3,
+  "10. Dopant Diffusion - Fermi Level Effects, I and V Assisted Diffusion",
+  "diffusion"
+ ],
+ [
+  "6.774",
+  "Fall 2004",
+  4,
+  "14. Transient Enhanced Diffusion (TED) - +1 Model, (311) Defects and TED Introduction",
+  "diffusion"
+ ],
+ [
+  "6.774",
+  "Fall 2004",
+  5,
+  "17. Thin Film Deposition and Epitaxy - Introduction to CVD, Si Epitaxial Growth",
+  ""
+ ],
+ [
+  "6.774",
+  "Fall 2004",
+  6,
+  "21. Etching - Poly Gate Etching, Stringers, Modeling of Etching",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  1,
+  "xv6 Source",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  2,
+  "lab1.gz (GZ) pointers (C",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  3,
+  "Locks ph (C",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  4,
+  "Uthreads uthread switch.S (S) uthread (C",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  5,
+  "Barrier barrier (C",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  6,
+  "Big Files big (C) Inode Diagram",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  7,
+  "Operating System Engineering · Unit 7",
+  ""
+ ],
+ [
+  "6.828",
+  "Fall 2012",
+  8,
+  "Lecture Notes and Readings",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  1,
+  "The relational model",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  2,
+  "Introduction to database internals",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  3,
+  "Join algorithms",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  4,
+  "Optimistic concurrency control",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  5,
+  "C-store Guest lecture: Sam Madden, MIT CSAIL",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  6,
+  "Big table",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  7,
+  "The Relational Model",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  8,
+  "Indexing and Access Methods",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  9,
+  "Transactions and Locking",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  10,
+  "Degrees of Consistency",
+  ""
+ ],
+ [
+  "6.830",
+  "Fall 2010",
+  11,
+  "Scientific Databases",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  1,
+  "Introduction and Course Overview",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  2,
+  "Curves Properties and Conversion, Surface Representation",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  3,
+  "Basics of Computer Animation — Skinning/ Enveloping",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  4,
+  "Particle Systems and ODE Solvers II, Mass Spring Modeling",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  5,
+  "Ray Casting and Rendering",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  6,
+  "Acceleration Structures for Ray Casting",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  7,
+  "Sampling, Aliasing, and Mipmaps",
+  ""
+ ],
+ [
+  "6.837",
+  "Fall 2012",
+  8,
+  "Graphics Pipeline and Rasterization II",
+  ""
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  1,
+  "Vectors and Newton’s laws",
+  "projectile"
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  2,
+  "Force diagrams and motion",
+  "ramp"
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  3,
+  "Momentum and collisions",
+  "elastic"
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  4,
+  "Work and energy",
+  "springwork"
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  5,
+  "Rotational dynamics",
+  "rotation"
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  6,
+  "Angular momentum",
+  "rolling"
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  7,
+  "Non-inertial frames",
+  "turn"
+ ],
+ [
+  "8.012",
+  "Fall 2008",
+  8,
+  "Central forces and rotation",
+  "orbit"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  1,
+  "Force as a Vector, Static Equilibrium, Addition and Subtraction of Vectors",
+  "lever"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  2,
+  "Free-body Diagrams and Example Problems, More Discussion of Specific Types of Vectors",
+  "fall"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  3,
+  "Kinematics: 2D Motion, Circular Motion",
+  "fall"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  4,
+  "Friction",
+  "grip"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  5,
+  "Conclusion of F=ma, Start of Work/Energy",
+  "grip"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  6,
+  "Potential Energy",
+  "elastic"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  7,
+  "Momentum, Combining Momentum and Energy",
+  "elastic"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  8,
+  "Simple Harmonic Motion",
+  "spring"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  9,
+  "Example Problems: Energy and Gravity",
+  ""
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  10,
+  "Introduction to Angular Motion",
+  ""
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  11,
+  "Pendulums and Kinetic Energy of Rotation",
+  "pendulum"
+ ],
+ [
+  "8.01L",
+  "Fall 2005",
+  12,
+  "More about Momentum of Rotation (cont",
+  "rotation"
+ ],
+ [
+  "8.01SC",
+  "Fall 2016",
+  1,
+  "Kinematics and forces",
+  "projectile"
+ ],
+ [
+  "8.01SC",
+  "Fall 2016",
+  2,
+  "Circular motion and impulse",
+  "turn"
+ ],
+ [
+  "8.01SC",
+  "Fall 2016",
+  3,
+  "Energy and collisions",
+  "elastic"
+ ],
+ [
+  "8.01SC",
+  "Fall 2016",
+  4,
+  "Rotation and rolling",
+  "rolling"
+ ],
+ [
+  "8.02",
+  "Spring 2007",
+  1,
+  "Charge and fields",
+  "coulomb"
+ ],
+ [
+  "8.02",
+  "Spring 2007",
+  2,
+  "Potential and circuits",
+  "circuit"
+ ],
+ [
+  "8.02",
+  "Spring 2007",
+  3,
+  "Magnetic forces",
+  "lorentz"
+ ],
+ [
+  "8.02",
+  "Spring 2007",
+  4,
+  "Induction",
+  "faraday"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  1,
+  "Introduction Coulomb’s Law, Superposition Energy of Charge Distributions",
+  "coulomb"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  2,
+  "Energy Density of the Field Electric Potential Gradient Gauss’s Law Revisited Divergence",
+  "electric"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  3,
+  "More on Capacitance",
+  "plates"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  4,
+  "Variable Currents, RC Circuits Thévenin Equivalence",
+  "circuit"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  5,
+  "Special Relativity II: Forces and Fields Equivalence of Electric and Magnetic Fields",
+  "time"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  6,
+  "Mutual and Self Inductance Magnetic Field Energy",
+  "faraday"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  7,
+  "AC Circuits (Conclusion) Filters Quality Factor and Resonance",
+  "impedance"
+ ],
+ [
+  "8.022",
+  "Fall 2004",
+  8,
+  "Radiation (cont.) Polarization, Poynting Vector: Energy, Power and Momentum of Radiation",
+  "polarizer"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  1,
+  "Electric charge and forces",
+  "coulomb"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  2,
+  "Electric fields and flux",
+  "flux"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  3,
+  "Electric potential and capacitance",
+  "plates"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  4,
+  "Current and RC circuits",
+  "circuit"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  5,
+  "Magnetic fields",
+  "wire"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  6,
+  "Faraday’s law and induction",
+  "faraday"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  7,
+  "Inductance and stored energy",
+  "lc"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  8,
+  "Driven oscillations and AC circuits",
+  "impedance"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  9,
+  "Traveling and standing waves",
+  "string"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  10,
+  "Interference and diffraction",
+  "twoslit"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  11,
+  "Electromagnetic wave applications",
+  "waves"
+ ],
+ [
+  "8.02T",
+  "Spring 2005",
+  12,
+  "Electricity and magnetism review",
+  "electric"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  1,
+  "Introduction; Electric Charge",
+  "coulomb"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  2,
+  "Electric Field",
+  "electric"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  3,
+  "Kelvin Water Drop Generator; Electric Potential Energy; Electric Potential",
+  "voltage"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  4,
+  "Capacitors as Energy Storage; Capacitors in Circuits",
+  "plates"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  5,
+  "DC and RC Circuits",
+  "circuit"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  6,
+  "Charged Particles in a Magnetic Field; Sources of Magnetic Fields",
+  "lorentz"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  7,
+  "RLC Circuits",
+  "circuit"
+ ],
+ [
+  "8.02X",
+  "Spring 2005",
+  8,
+  "LR circuit",
+  "circuit"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  1,
+  "Black Holes",
+  "horizon"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  2,
+  "Derivation of Lorentz-Einstein transformations",
+  "time"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  3,
+  "Doppler",
+  "doppler"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  4,
+  "Lorentz Force",
+  "momentumrel"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  5,
+  "A moving test charge",
+  "lorentz"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  6,
+  "Gravitation",
+  "orbit"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  7,
+  "Schwarzschild",
+  "horizon"
+ ],
+ [
+  "8.033",
+  "Fall 2006",
+  8,
+  "Black holes and relativistic orbits",
+  "horizon"
+ ],
+ [
+  "8.033",
+  "Fall 2024",
+  1,
+  "Full Lecture Notes: Introduction to Relativity and Spacetime Physics",
+  "time"
+ ],
+ [
+  "8.033",
+  "Fall 2024",
+  2,
+  "From Galilean Relativity to …?",
+  "velocityadd"
+ ],
+ [
+  "8.033",
+  "Fall 2024",
+  3,
+  "4-Momentum and 4-Velocity",
+  "momentumrel"
+ ],
+ [
+  "8.033",
+  "Fall 2024",
+  4,
+  "A Covariant Formulation of Electrodynamics (Part I)",
+  "lorentz"
+ ],
+ [
+  "8.033",
+  "Fall 2024",
+  5,
+  "Introduction to Gravity",
+  "orbit"
+ ],
+ [
+  "8.033",
+  "Fall 2024",
+  6,
+  "Exploring Strong Gravity",
+  "horizon"
+ ],
+ [
+  "8.03SC",
+  "Fall 2016",
+  1,
+  "Vibrations",
+  "spring"
+ ],
+ [
+  "8.03SC",
+  "Fall 2016",
+  2,
+  "Wave propagation",
+  "string"
+ ],
+ [
+  "8.03SC",
+  "Fall 2016",
+  3,
+  "Electromagnetic waves",
+  "polarizer"
+ ],
+ [
+  "8.03SC",
+  "Fall 2016",
+  4,
+  "Optics and interference",
+  "twoslit"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  1,
+  "Lecture Note 1",
+  ""
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  2,
+  "Lecture Note 12",
+  ""
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  3,
+  "Photons and the loss of determinism",
+  "spin"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  4,
+  "de Broglie wavelength in different frames",
+  "matterwave"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  5,
+  "Is probability conserved? Hermiticity of the Hamiltonian",
+  ""
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  6,
+  "Expectation values of operators",
+  ""
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  7,
+  "Energy eigenstates for particle on a circle",
+  "box"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  8,
+  "Delta function potential I: Solving for the bound state",
+  "spring"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  9,
+  "Energy below the barrier and phase shift",
+  "box"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  10,
+  "Excursion of the phase shift",
+  "resonance"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  11,
+  "Associated Legendre functions and spherical harmonics",
+  "atom"
+ ],
+ [
+  "8.04",
+  "Spring 2016",
+  12,
+  "More on the hydrogen atom degeneracies and orbits",
+  ""
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  1,
+  "Single random variables",
+  ""
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  2,
+  "Probability distributions and transformations",
+  ""
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  3,
+  "Thermodynamic systems",
+  "gas"
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  4,
+  "Microcanonical ensembles",
+  "mixing"
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  5,
+  "Interstitial atoms and thermodynamic identities",
+  ""
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  6,
+  "Canonical ensembles",
+  "gas"
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  7,
+  "Energy fluctuations and thermal equilibrium",
+  "calorimetry"
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  8,
+  "Indistinguishable particles",
+  "fermions"
+ ],
+ [
+  "8.044",
+  "Spring 2013",
+  9,
+  "Quantum statistics review",
+  "bosons"
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  1,
+  "Wave Mechanics Wave Mechanics",
+  "spin"
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  2,
+  "Linear Algebra: Vector Spaces and Operators",
+  ""
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  3,
+  "Two State Systems",
+  "rotation"
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  4,
+  "Wave Mechanics",
+  "spin"
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  5,
+  "Spin One-half, Bras, Kets, and Operators",
+  "spin"
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  6,
+  "Linear Algebra: Vector Spaces and Operators (cont.)",
+  ""
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  7,
+  "Quantum Dynamics",
+  ""
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  8,
+  "Quantum Dynamics (cont.) and Two State Systems",
+  ""
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  9,
+  "Multiparticle States and Tensor Products (cont.) and Angular Momentum",
+  "rotation"
+ ],
+ [
+  "8.05",
+  "Fall 2013",
+  10,
+  "Addition of Angular Momentum",
+  "rotation"
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  1,
+  "Quantum Physics III · Unit 1",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  2,
+  "Quantum Physics III · Unit 2",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  3,
+  "Quantum Physics III · Unit 3",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  4,
+  "Quantum Physics III · Unit 4",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  5,
+  "Quantum Physics III · Unit 5",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  6,
+  "Quantum Physics III · Unit 6",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  7,
+  "Quantum Physics III · Unit 7",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2005",
+  8,
+  "Quantum Physics III · Unit 8",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  1,
+  "Selecting Lecture Material",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  2,
+  "Approximate Methods for Time-Independent Hamiltonians",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  3,
+  "Time-Dependent Approximation Methods",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  4,
+  "Entanglement, Density Matrices, and Decoherence",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  5,
+  "Identical Particles",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  6,
+  "Quantum Computing",
+  "qubit"
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  7,
+  "Charged particles in a magnetic field",
+  "lorentz"
+ ],
+ [
+  "8.06",
+  "Spring 2016",
+  8,
+  "Quantum Physics III · Unit 8",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  1,
+  "Non-degenerate and Degenerate Perturbation theory",
+  "atom"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  2,
+  "Differential and total cross section",
+  "scatter"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  3,
+  "Integral Equation for Scattering and Green's Function",
+  "scatter"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  4,
+  "Symmetrizer and Antisymmetrizer for N Particles",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  5,
+  "Transition rates for stimulated emission and absorption processes",
+  "laser"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  6,
+  "Transition rates induced by thermal radiation (continued)",
+  "radiation"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  7,
+  "Classical adiabatic invariant",
+  "adiabat"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  8,
+  "Berry's phase and Berry's connection",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  9,
+  "First order correction to the state. Second order correction to energy",
+  ""
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  10,
+  "Scales and zeroth-order spectrum",
+  "atom"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  11,
+  "Zeeman effect and fine structure",
+  "zeeman"
+ ],
+ [
+  "8.06",
+  "Spring 2018",
+  12,
+  "Asymptotic expansions of Airy functions",
+  ""
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  1,
+  "Vector Analysis",
+  "field"
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  2,
+  "Integral Formulation of Basic Equations",
+  "electric"
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  3,
+  "Image Charge Method; Separation of Variables",
+  "coulomb"
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  4,
+  "A Spherical Shell of Charge with a Circular Hole",
+  "electric"
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  5,
+  "Magnetic Multipole Expansion and Magnetic Dipoles",
+  "wire"
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  6,
+  "Reversed Cherenkov Radiation in Left-Handed Meta-material",
+  "radiation"
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  7,
+  "Electromagnetic Waves",
+  "waves"
+ ],
+ [
+  "8.07",
+  "Fall 2012",
+  8,
+  "Radiation",
+  "radiation"
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  1,
+  "Entropy",
+  "mixing"
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  2,
+  "Equation Of State",
+  "gas"
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  3,
+  "Chemical potential and temperature",
+  ""
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  4,
+  "Semiconductor",
+  "band"
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  5,
+  "Black Body",
+  "wien"
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  6,
+  "Continuity Equation",
+  "nozzle"
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  7,
+  "Boson systems",
+  "bosons"
+ ],
+ [
+  "8.08",
+  "Spring 2005",
+  8,
+  "Ideal Gas",
+  "gas"
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  1,
+  "Advanced Classical Mechanics",
+  ""
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  2,
+  "A Review of Analytical Mechanics",
+  ""
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  3,
+  "Rigid Body Dynamics",
+  "rotation"
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  4,
+  "Vibrations & Oscillations",
+  ""
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  5,
+  "Canonical Transformations, Hamilton-Jacobi Equations, and Action-Angle Variables",
+  ""
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  6,
+  "PerturbationTheory",
+  ""
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  7,
+  "FluidMechanics",
+  ""
+ ],
+ [
+  "8.09",
+  "Fall 2014",
+  8,
+  "Chaos and Non-Linear Dynamics",
+  "chaos"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  1,
+  "Foundations of Special Relativity",
+  "time"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  2,
+  "History of Special Relativity",
+  "time"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  3,
+  "Course Organization",
+  "velocityadd"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  4,
+  "Stellar Aberration",
+  "time"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  5,
+  "Lorentz Transformation",
+  "velocityadd"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  6,
+  "Causality",
+  "time"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  7,
+  "Relativistic Doppler Effect",
+  "doppler"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  8,
+  "Introduction to 4-Vector Notation",
+  "momentumrel"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  9,
+  "Forces and Kinetic Energy",
+  "momentumrel"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  10,
+  "Decay of a Pion",
+  "decay"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  11,
+  "Electric and Magnetic Fields",
+  "lorentz"
+ ],
+ [
+  "8.20",
+  "January IAP 2021",
+  12,
+  "General Relativity",
+  "horizon"
+ ],
+ [
+  "8.223",
+  "January IAP 2017",
+  1,
+  "Ramp with Masses (NB) With m2 free to swing, using F = ma",
+  "ramp"
+ ],
+ [
+  "8.223",
+  "January IAP 2017",
+  2,
+  "Solving Equations of Motion (NB) with NDSolve in Mathematica",
+  "action"
+ ],
+ [
+  "8.223",
+  "January IAP 2017",
+  3,
+  "IAP 2017 Lecture 8 Kepler's Laws",
+  "orbit"
+ ],
+ [
+  "8.223",
+  "January IAP 2017",
+  4,
+  "Damped Oscillations",
+  "damping"
+ ],
+ [
+  "8.223",
+  "January IAP 2017",
+  5,
+  "Classical Mechanics II · Unit 5",
+  ""
+ ],
+ [
+  "8.223",
+  "January IAP 2017",
+  6,
+  "IAP 2017 Lecture 18 Connections",
+  "resonance"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  1,
+  "Astronomical observations",
+  "light"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  2,
+  "Stellar photometry",
+  "wien"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  3,
+  "Radial velocities",
+  "doppler"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  4,
+  "Stellar structure",
+  "gas"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  5,
+  "Stellar scaling relations",
+  "radiation"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  6,
+  "Solar neutrinos",
+  "binding"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  7,
+  "Gravitational potentials",
+  "orbit"
+ ],
+ [
+  "8.284",
+  "Spring 2006",
+  8,
+  "The Boltzmann equation",
+  "gas"
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  1,
+  "Background",
+  ""
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  2,
+  "Symmetry in Quantum Mechanics",
+  "spin"
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  3,
+  "Relativistic Quantum Mechanics",
+  "momentumrel"
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  4,
+  "Quantum Theory II · Unit 4",
+  ""
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  5,
+  "Quantum Theory II · Unit 5",
+  ""
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  6,
+  "Quantum Theory II · Unit 6",
+  ""
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  7,
+  "Quantum Theory II · Unit 7",
+  ""
+ ],
+ [
+  "8.322",
+  "Spring 2003",
+  8,
+  "Quantum Theory II · Unit 8",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  1,
+  "Classical Field Theories and Principle of Locality",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  2,
+  "Why Quantum Field Theory",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  3,
+  "Complex Scalar Field Theory and Anti-Particle",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  4,
+  "Interacting Theories and S-Matrix",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  5,
+  "Path Integral Formalism for QFT; Computation of Time-Ordered Correlation Functions",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  6,
+  "Computation of Correlation Functions in Perturbation Theory and Feynman Diagrams",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  7,
+  "Introducing the Dirac Equation",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  8,
+  "Quantization of the Dirac Theory",
+  "spin"
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  9,
+  "Path Integrals of Fermions",
+  "fermions"
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  10,
+  "Quantum Maxwell Theory (continued)",
+  ""
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  11,
+  "Cross Section and Decay Rate",
+  "decay"
+ ],
+ [
+  "8.323",
+  "Spring 2023",
+  12,
+  "Elementary Processes in QED (II)",
+  ""
+ ],
+ [
+  "8.325",
+  "Spring 2007",
+  1,
+  "Lagrangian",
+  "action"
+ ],
+ [
+  "8.325",
+  "Spring 2007",
+  2,
+  "Relativistic Quantum Field Theory III · Unit 2",
+  ""
+ ],
+ [
+  "8.325",
+  "Spring 2007",
+  3,
+  "Relativistic Quantum Field Theory III · Unit 3",
+  "action"
+ ],
+ [
+  "8.325",
+  "Spring 2007",
+  4,
+  "Higgs Decay)",
+  "decay"
+ ],
+ [
+  "8.325",
+  "Spring 2007",
+  5,
+  "Due: Thur. April 19",
+  ""
+ ],
+ [
+  "8.325",
+  "Spring 2007",
+  6,
+  "Due: Thur. May 3",
+  ""
+ ],
+ [
+  "8.325",
+  "Spring 2007",
+  7,
+  "Due: Thur. May 17",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  1,
+  "Statistical Mechanics II: Lecture 1",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  2,
+  "Statistical Mechanics II: Lecture 5",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  3,
+  "Statistical Mechanics II: Lecture 9",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  4,
+  "Statistical Mechanics II: Lecture 14",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  5,
+  "Statistical Mechanics II: Lecture 18",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  6,
+  "Statistical Mechanics II: Lecture 23",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  7,
+  "Collective Behavior, from Particles to Fields Part 1",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  8,
+  "The Landau-Ginzburg Approach Part 4",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  9,
+  "Perturbative Renormalization Group Part 2",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  10,
+  "Position Space Renormalization Group, Part 2",
+  ""
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  11,
+  "Series Expansions Part 5",
+  "spin"
+ ],
+ [
+  "8.334",
+  "Spring 2014",
+  12,
+  "Continuous Spins at Low Temperatures Part 4",
+  "spin"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  1,
+  "Resonance and atomic spectra",
+  "resonance"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  2,
+  "Resonance and response",
+  "resonance"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  3,
+  "Atomic structure",
+  "atom"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  4,
+  "Atoms in external fields",
+  "zeeman"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  5,
+  "Atom–light interactions",
+  "laser"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  6,
+  "Optical transitions",
+  "atom"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  7,
+  "Two-photon excitation",
+  "laser"
+ ],
+ [
+  "8.421",
+  "Spring 2014",
+  8,
+  "Coherence",
+  "twoslit"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  1,
+  "Atomic and optical physics",
+  "atom"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  2,
+  "The QED Hamiltonian",
+  "atom"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  3,
+  "Nonclassical light",
+  "light"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  4,
+  "Entanglement and metrology",
+  "qubit"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  5,
+  "Light–atom interactions",
+  "atom"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  6,
+  "Optical Bloch equations",
+  "resonance"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  7,
+  "Light forces and dressed atoms",
+  "mot"
+ ],
+ [
+  "8.422",
+  "Spring 2013",
+  8,
+  "Fermi gases and trapped ions",
+  "fermions"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  1,
+  "Course Overview",
+  "binding"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  2,
+  "Reactions",
+  "decay"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  3,
+  "Free Wave Equation",
+  "scatter"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  4,
+  "Deep Inelastic Scattering",
+  "scatter"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  5,
+  "In the Standard Model",
+  ""
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  6,
+  "Fission",
+  "binding"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  7,
+  "Higgs Physics",
+  ""
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  8,
+  "Relativistic Kinematics (15:21)",
+  "momentumrel"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  9,
+  "Introduction (07:15)",
+  ""
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  10,
+  "Renormalization and Higher-Order QED Diagrams (04:43)",
+  ""
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  11,
+  "Neutral Current (02:19)",
+  "decay"
+ ],
+ [
+  "8.701",
+  "Fall 2020",
+  12,
+  "Binding Energies (09:31)",
+  "binding"
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  1,
+  "Fundamental Building Blocks and their Interactions",
+  ""
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  2,
+  "Symmetries and Quarks; Discoveries of the J, Upsilon",
+  ""
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  3,
+  "Dirac Formalism, Chirality, Helicity, Why Higgs?",
+  ""
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  4,
+  "Lepton mass mixing and quark mass mixing",
+  "mixing"
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  5,
+  "Polarization, Propagator, Interaction Matrix, Cross Sections and Unitarity Bounds",
+  "polarizer"
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  6,
+  "Unitarity Bound Violation and “New” Particles",
+  ""
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  7,
+  "Unitarity Bounds, Higgs, its Coupling Constants and Limit on its Mass",
+  ""
+ ],
+ [
+  "8.811",
+  "Fall 2005",
+  8,
+  "Constraints on the couplings from unitarity",
+  ""
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  1,
+  "String Theory and Holographic Duality · Unit 1",
+  ""
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  2,
+  "Black Holes",
+  "horizon"
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  3,
+  "String Theory and Holographic Duality · Unit 3",
+  ""
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  4,
+  "Black Hole",
+  "horizon"
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  5,
+  "String Theory and Holographic Duality · Unit 5",
+  ""
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  6,
+  "String Theory and Holographic Duality · Unit 6",
+  ""
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  7,
+  "Basics of String Theory and Light-cone Gauge",
+  "horizon"
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  8,
+  "Computation of the Wilson Loop",
+  ""
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  9,
+  "Euclidean Correlation Functions: Two-point Functions",
+  "mixing"
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  10,
+  "Holographic Principle",
+  ""
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  11,
+  "More on AdS / CFT Duality",
+  "horizon"
+ ],
+ [
+  "8.821",
+  "Fall 2014",
+  12,
+  "Physics of D-branes, Part III",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  1,
+  "Brain Talk and the Ancient Activities of Brain Cells Notes",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  2,
+  "CNS Structure at the Spinal Level, Autonomic and Enteric Nervous Systems Notes",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  3,
+  "Descending pathways and evolution Notes",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  4,
+  "Introduction to the Forebrain and its Adaptive Prizes Notes",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  5,
+  "Notes Lecture 34 Notes",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  6,
+  "8 Reading Questions",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  7,
+  "29 Reading Questions",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  8,
+  "38 Reading Questions",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  9,
+  "5. Specializations in the evolving CNS, part 1",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  10,
+  "14. CNS differentiation and axon growth, part 2",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  11,
+  "24. Auditory systems, part 1",
+  ""
+ ],
+ [
+  "9.14",
+  "Spring 2014",
+  12,
+  "32. Hypothalamus and limbic system, part 6",
+  ""
+ ],
+ [
+  "MAS.450",
+  "Spring 2003",
+  1,
+  "Course Description Lab #0 handout",
+  ""
+ ],
+ [
+  "MAS.450",
+  "Spring 2003",
+  2,
+  "Lab #6 Notes Lab #6 Prelab Questions Holochemistry Schematic",
+  ""
+ ],
+ [
+  "RES.6-002",
+  "Spring 2008",
+  1,
+  "Electromagnetic Field Theory - A Problem-Solving Approach – Chapter 1: Problems",
+  "lorentz"
+ ],
+ [
+  "RES.6-002",
+  "Spring 2008",
+  2,
+  "Electromagnetic Field Theory - A Problem-Solving Approach – Chapter 2: The Electric Field",
+  "electric"
+ ],
+ [
+  "RES.6-002",
+  "Spring 2008",
+  3,
+  "Electromagnetic Field Theory - A Problem-Solving Approach – Chapter 6: Electromagnetic Induction",
+  "faraday"
+ ],
+ [
+  "RES.6-002",
+  "Spring 2008",
+  4,
+  "Electromagnetic Field Theory - A Problem-Solving Approach – Chapter 2: Problems",
+  "electric"
+ ],
+ [
+  "RES.6-002",
+  "Spring 2008",
+  5,
+  "Electromagnetic Field Theory - A Problem-Solving Approach – Chapter 4: Problems",
+  "electric"
+ ],
+ [
+  "RES.6-002",
+  "Spring 2008",
+  6,
+  "Electromagnetic Field Theory - A Problem-Solving Approach – Chapter 6: Problems",
+  "coulomb"
+ ],
+ [
+  "RES.6-002",
+  "Spring 2008",
+  7,
+  "Electromagnetic Field Theory - A Problem-Solving Approach – Chapter 8: Problems",
+  "waves"
+ ],
+ [
+  "RES.8-009",
+  "Summer 2017",
+  1,
+  "Mathematical Modeling and Physics",
+  ""
+ ],
+ [
+  "RES.8-009",
+  "Summer 2017",
+  2,
+  "Lectures 2–3: Simple Harmonic Oscillator, Classical Pendulum, and General Oscillations",
+  "pendulum"
+ ],
+ [
+  "RES.8-009",
+  "Summer 2017",
+  3,
+  "Damped Oscillations",
+  "damping"
+ ],
+ [
+  "RES.8-009",
+  "Summer 2017",
+  4,
+  "Coupled Oscillations",
+  ""
+ ],
+ [
+  "RES.8-009",
+  "Summer 2017",
+  5,
+  "Wave Equation and Standing Waves",
+  "string"
+ ],
+ [
+  "RES.8-009",
+  "Summer 2017",
+  6,
+  "Maxwell’s Equations and Electromagnetic Waves",
+  ""
+ ],
+ [
+  "RES.8-009",
+  "Summer 2017",
+  7,
+  "Linear Dynamics",
+  ""
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  1,
+  "RES.8-010 Introduction to Statistical Physics, Lecture 1: Introduction to Statistical Physics",
+  ""
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  2,
+  "RES.8-010 Introduction to Statistical Physics, Lecture 2: Calculus, Probability, and Combinatorics",
+  "mixing"
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  3,
+  "RES.8-010 Introduction to Statistical Physics, Lecture 4: Laws of Thermodynamics",
+  "spin"
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  4,
+  "RES.8-010 Introduction to Statistical Physics, Lecture 7: Statistical Physics of the Ideal Gas",
+  "gas"
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  5,
+  "Introduction to Statistical Physics · Unit 5",
+  ""
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  6,
+  "RES.8-010 Introduction to Statistical Physics, Lecture 10: Simulations in Statistical Physics",
+  ""
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  7,
+  "RES.8-010 Introduction to Statistical Physics, Lecture 11: Non-Equilibrium Statistical Physics",
+  ""
+ ],
+ [
+  "RES.8-010",
+  "Summer 2018",
+  8,
+  "RES.8-010 Introduction to Statistical Physics, Supplementary Notes 2: Derivations as Arguments",
+  ""
+ ],
+ [
+  "STS.035",
+  "Spring 2004",
+  1,
+  "The History of Computing · Unit 1",
+  ""
+ ]
+]

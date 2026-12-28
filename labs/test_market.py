@@ -35,7 +35,7 @@ class MarketTests(TestCase):
         self.assertEqual(market.bls()['openings'],1600)
     def test_readings(self):
         data=self.client.get('/catalog/').json()['lessons']
-        self.assertEqual(len(data),100)
+        self.assertEqual(len(data),260)
         for l in data:
             self.assertTrue(l['equation'] and l['derivation'] and l['reasoning'])
             self.assertTrue(l['textbook_url'].startswith('https://phys.libretexts.org/'))

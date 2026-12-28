@@ -3,6 +3,7 @@ import json
 import re
 import secrets
 from urllib.request import urlopen
+from .network import tls_context
 
 from django.core.cache import cache
 from django.http import JsonResponse
@@ -20,7 +21,7 @@ def pool():
     questions = cache.get('science-bank', {})
     if cache.add('science-lock', True, 60):
         try:
-            with urlopen(URL, timeout=3) as response:
+            with urlopen(URL, timeout=3, context=tls_context()) as response:
                 rows = json.load(response)['results']
             for row in rows:
                 prompt = html.unescape(row['question']).strip()

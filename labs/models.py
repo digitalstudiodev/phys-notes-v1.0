@@ -117,6 +117,8 @@ class NoteBookmark(models.Model):
 
 
 class StudyEntry(models.Model):
+    course_id26=models.CharField(max_length=50,blank=True)
+    submitted=models.BooleanField(default=False)
     owner = models.ForeignKey('auth.User', on_delete=models.CASCADE)
     kind = models.CharField(max_length=16)
     title = models.CharField(max_length=160)
@@ -152,6 +154,7 @@ class Feedback(models.Model):
 
 
 class Profile(models.Model):
+    photo=models.TextField(blank=True,editable=False)
     user = models.OneToOneField('auth.User', on_delete=models.CASCADE)
     name = models.CharField(max_length=100)
     details = models.JSONField(default=dict)
@@ -180,6 +183,8 @@ class Publication(models.Model):
 
 
 class StudentNote(models.Model):
+    bookmarked_by=models.ManyToManyField('auth.User',related_name='community_bookmarks',blank=True)
+    course_id26=models.CharField(max_length=50,blank=True)
     library=models.BooleanField(default=False)
     resources=models.JSONField(default=list)
     published = models.BooleanField(default=False)
@@ -190,3 +195,237 @@ class StudentNote(models.Model):
     extension = models.CharField(max_length=4,blank=True)
     content = models.BinaryField(blank=True)
     updated = models.DateTimeField(auto_now=True)
+
+class Enrollment(models.Model):
+    scores=models.JSONField(default=dict)
+    showcase=models.BooleanField(default=False)
+    owner=models.ForeignKey('auth.User',on_delete=models.CASCADE)
+    course=models.CharField(max_length=50)
+    progress=models.JSONField(default=dict)
+    checks=models.JSONField(default=dict)
+    pending=models.JSONField(default=dict)
+    class Meta:
+        unique_together=('owner','course')
+
+
+class Credential(models.Model):
+    enrollment=models.ForeignKey(Enrollment,on_delete=models.CASCADE)
+    award=models.CharField(max_length=80)
+    issued=models.DateTimeField(auto_now_add=True)
+    public=models.BooleanField(default=False)
+    token=models.UUIDField(unique=True,editable=False)
+    evidence=models.JSONField(default=dict)
+    class Meta:
+        unique_together=('enrollment','award')
+
+class Contribution(models.Model):
+    owner=models.ForeignKey('auth.User',on_delete=models.CASCADE)
+    room=models.CharField(max_length=100,db_index=True)
+    text=models.TextField()
+    created=models.DateTimeField(auto_now_add=True)
+
+class Capstone(models.Model):
+    enrollment=models.OneToOneField(Enrollment,on_delete=models.CASCADE)
+    report=models.TextField(max_length=30000)
+    submitted=models.DateTimeField(auto_now_add=True)
+    question=models.PositiveSmallIntegerField(choices=[(i,str(i)) for i in range(5)],default=0)
+    analysis=models.PositiveSmallIntegerField(choices=[(i,str(i)) for i in range(5)],default=0)
+    interpretation=models.PositiveSmallIntegerField(choices=[(i,str(i)) for i in range(5)],default=0)
+    feedback=models.TextField(blank=True)
+    reviewed=models.BooleanField(default=False)
+
+    def __str__(self):
+        return f'{self.enrollment.owner} · {self.enrollment.course}'
+
+class AccountPreferences(models.Model):
+    user=models.OneToOneField('auth.User',on_delete=models.CASCADE)
+    phone=models.CharField(max_length=32,blank=True)
+    encrypted_key=models.TextField(blank=True,editable=False)
+    verified_email=models.EmailField(unique=True,null=True)
+    login_method=models.CharField(max_length=12,default='username')
+    notifications=models.JSONField(default=dict)
+
+
+class EmailChallenge(models.Model):
+    email=models.EmailField()
+    purpose=models.CharField(max_length=12)
+    binding=models.CharField(max_length=64)
+    digest=models.CharField(max_length=64)
+    issued=models.DateTimeField()
+    attempts=models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        unique_together=('email','purpose')
+
+
+class ReadingSource(models.Model):
+    headings=models.JSONField(default=list)
+    url=models.URLField(unique=True,max_length=700)
+    provider=models.CharField(max_length=12)
+    title=models.TextField()
+    author=models.TextField(blank=True)
+    date=models.CharField(max_length=80,blank=True)
+    summary=models.TextField()
+    content=models.TextField(blank=True)
+    license_url=models.URLField(blank=True)
+    added=models.DateTimeField(auto_now_add=True)
+
+
+class SavedReading(models.Model):
+    private_text=models.TextField(blank=True)
+    owner=models.ForeignKey('auth.User',on_delete=models.CASCADE)
+    source=models.ForeignKey(ReadingSource,on_delete=models.CASCADE)
+    created=models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together=('owner','source')
+
+
+class ReadingMark(models.Model):
+    reading=models.ForeignKey(SavedReading,on_delete=models.CASCADE,related_name='marks')
+    start=models.PositiveIntegerField()
+    end=models.PositiveIntegerField()
+    quote=models.TextField()
+    note=models.TextField(blank=True)
+    color=models.CharField(max_length=12,default='gold')
+
+    class Meta:
+        ordering=('start',)
+
+
+class LibraryItem(models.Model):
+    owner=models.ForeignKey('auth.User',on_delete=models.CASCADE)
+    parent=models.ForeignKey('self',on_delete=models.CASCADE,null=True,related_name='children')
+    name=models.CharField(max_length=180)
+    ext=models.CharField(max_length=10,blank=True)
+    size=models.PositiveBigIntegerField(default=0)
+    original_size=models.PositiveBigIntegerField(default=0)
+    revision=models.PositiveIntegerField(default=1)
+    updated=models.DateTimeField(auto_now=True)
+
+
+class LibraryAccess(models.Model):
+    item=models.ForeignKey(LibraryItem,on_delete=models.CASCADE,related_name='grants')
+    member=models.ForeignKey('auth.User',on_delete=models.CASCADE)
+    edit=models.BooleanField(default=False)
+
+    class Meta:
+        unique_together=('item','member')
+
+
+class LibraryBlock(models.Model):
+    item=models.ForeignKey(LibraryItem,on_delete=models.CASCADE,related_name='blocks')
+    original=models.BooleanField(default=False)
+    position=models.PositiveIntegerField()
+    data=models.BinaryField()
+
+    class Meta:
+        unique_together=('item','original','position')
+
+
+class StorageIdentity(models.Model):
+    import uuid
+    owner=models.OneToOneField('auth.User',on_delete=models.CASCADE)
+    namespace=models.UUIDField(default=uuid.uuid4,unique=True,editable=False)
+
+
+class TextbookPage(models.Model):
+    key = models.CharField(max_length=24, primary_key=True)
+    page = models.JSONField()
+
+
+class TextbookProgress(models.Model):
+    owner = models.ForeignKey('auth.User', on_delete=models.CASCADE)
+    page = models.CharField(max_length=24)
+    state = models.JSONField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['owner', 'page'], name='unique_reader_page')]
+
+
+class StudyCollection(models.Model):
+    owner = models.ForeignKey('auth.User', on_delete=models.CASCADE)
+    topic = models.CharField(max_length=150)
+    entries = models.JSONField(default=list)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['owner','topic'],name='unique_study_collection')]
+
+
+class Discussion(models.Model):
+    author = models.ForeignKey('auth.User', on_delete=models.CASCADE)
+    thread = models.ForeignKey('self', related_name='responses', null=True, blank=True, on_delete=models.CASCADE)
+    parent = models.ForeignKey('self', related_name='children', null=True, blank=True, on_delete=models.CASCADE)
+    title = models.CharField(max_length=160,blank=True)
+    topic = models.CharField(max_length=45,blank=True)
+    body = models.TextField(max_length=6000)
+    created = models.DateTimeField(auto_now_add=True,db_index=True)
+    hidden = models.BooleanField(default=False)
+    locked = models.BooleanField(default=False)
+    pinned = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title or 'Reply '+str(self.pk)
+
+
+class DiscussionVote(models.Model):
+    post = models.ForeignKey(Discussion,on_delete=models.CASCADE,related_name='votes')
+    voter = models.ForeignKey('auth.User',on_delete=models.CASCADE)
+    value = models.SmallIntegerField()
+
+    class Meta:
+        constraints=[
+            models.UniqueConstraint(fields=['post','voter'],name='discussion_one_vote'),
+            models.CheckConstraint(condition=models.Q(value__in=[-1,1]),name='discussion_valid_vote'),
+        ]
+
+
+class DiscussionReport(models.Model):
+    post = models.ForeignKey(Discussion,on_delete=models.CASCADE,related_name='reports')
+    reporter = models.ForeignKey('auth.User',on_delete=models.CASCADE)
+    reason = models.CharField(max_length=300)
+    resolved = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['post','reporter'],name='one_discussion_report')]
+
+
+class SecondFactor(models.Model):
+    user = models.OneToOneField('auth.User', on_delete=models.CASCADE)
+    method = models.CharField(max_length=8, blank=True)
+    secret = models.TextField(blank=True)
+    recovery = models.TextField(blank=True)
+    counter = models.BigIntegerField(default=-1)
+    attempts = models.IntegerField(default=0)
+    window = models.BigIntegerField(default=0)
+    sent = models.BigIntegerField(default=0)
+    revision = models.IntegerField(default=0)
+
+
+class SupportPost(models.Model):
+    author = models.ForeignKey('auth.User', on_delete=models.CASCADE)
+    parent = models.ForeignKey('self', null=True, blank=True, on_delete=models.CASCADE, related_name='updates')
+    title = models.CharField(max_length=140, blank=True)
+    body = models.TextField(max_length=4000)
+    status = models.CharField(max_length=20, default='Reported', choices=[(x,x) for x in ('Reported','Investigating','Monitoring','Resolved','Announcement')])
+    official = models.BooleanField(default=False)
+    hidden = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.title or self.body[:60]
+
+
+class PhysicsThread(models.Model):
+    owner = models.ForeignKey('auth.User', on_delete=models.CASCADE)
+    title = models.CharField(max_length=90)
+    messages = models.JSONField(default=list)
+    updated = models.DateTimeField(auto_now=True)
+
+
+class FolderStudio(models.Model):
+    folder = models.OneToOneField(LibraryItem, on_delete=models.CASCADE)
+    links = models.JSONField(default=list)
+    outputs = models.JSONField(default=list)

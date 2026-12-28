@@ -1,3 +1,4 @@
+from django.views.decorators.debug import sensitive_post_parameters
 import json
 from urllib.parse import urlsplit
 from django.core.validators import URLValidator
@@ -13,19 +14,19 @@ from django.db.models import Q
 from django.http import JsonResponse, HttpResponse, Http404
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_GET
-from .models import Profile, Mentorship, Publication, StudentNote, StudyEntry, HomeworkPDF
+from .models import Enrollment, Credential, Profile, Mentorship, Publication, StudentNote, StudyEntry, HomeworkPDF
 from .reviews import pdf_bytes, fail
 
 FIELDS = {'headline':140,'education':900,'experience':1800,'about':1500,
           'skills':500,'interests':500,'mentoring':500}
 WEBSITES={'github':('github.com','www.github.com'),'linkedin':('linkedin.com','www.linkedin.com'),'website':(),'projectSite':()}
 FIELDS.update(dict.fromkeys(WEBSITES,500))
-VISIBLE = {'homework':['Problems','My solutions'],
+VISIBLE = {'python':['cells'],'homework':['Problems','My solutions'],
            'experiment':['concept','Research question','Hypothesis','Procedure','Measurements','Uncertainty','Conclusion']}
 
 
 def profile_card(p, viewer):
-    return dict(id=p.pk,username=p.user.username,name=p.name,details=p.details,mentor=p.mentor,seeking=p.seeking,
+    return dict(id=p.pk,username=p.user.username,photo=p.photo,name=p.name,details=p.details,mentor=p.mentor,seeking=p.seeking,
                 mine=bool(viewer and viewer.pk==p.pk),
                 following=bool(viewer and viewer.following.filter(pk=p.pk).exists()),
                 followers=p.followers.count())
@@ -35,10 +36,12 @@ def snapshot(entry):
     return {k:entry.data[k] for k in VISIBLE[entry.kind] if entry.data.get(k,'').strip()}
 
 
+@sensitive_post_parameters('apiKey','currentPassword','code')
 @never_cache
 @require_POST
 @transaction.atomic
 def community(request):
+    from .courses import badges, public_courses,CAT
     form=request.POST
     action=form.get('action')
     raw=form.get('id','')
@@ -58,19 +61,28 @@ def community(request):
         if not p:
             return fail('Profile is private or unavailable.',404)
         papers=Publication.objects.filter(entry__owner=p.user,entry__kind__in=VISIBLE).order_by('-updated')
-        work=list(papers.values('id','title','body','entry__kind','updated'))
+        work=list(papers.values('id','title','body','entry__kind','updated','entry__course_id26'))
         files=set(papers.filter(pdf__isnull=False).values_list('id',flat=True))
         for item in work:
             item['pdf']=item['id'] in files
         for n in StudentNote.objects.filter(owner=p.user,published=True).defer('content'):
-            work.append(dict(id=n.pk,title=n.title,entry__kind='note',updated=n.updated,
+            work.append(dict(id=n.pk,title=n.title,entry__kind='note',entry__course_id26=n.course_id26,updated=n.updated,
                              body={'Course':n.course,'Notes':n.latex},extension=n.extension))
-        return JsonResponse(dict(profile=profile_card(p,me),work=work))
+        return JsonResponse(dict(profile=profile_card(p,me),credentials=badges(p.user,True),courses=public_courses(p.user,True),work=work))
     if not me:
         return fail('Sign in to continue.',403)
+    if action in ('settings','updateAccount','updateKey','notifications','loginMethod'):
+        from .preferences import preferences
+        return preferences(request,Profile.objects.select_for_update().get(pk=me.pk))
+    if action in ('showCourse','hideCourse'):
+        if action=='showCourse' and not Profile.objects.select_for_update().get(pk=me.pk).public:
+            return fail('Publish your profile first.')
+        if raw not in CAT or not Enrollment.objects.filter(owner=user,course=raw).update(showcase=action=='showCourse'):
+            return fail('Course unavailable.',404)
+        return JsonResponse({'ok':True})
     if action=='mine':
         pairs=Mentorship.objects.filter(Q(student=me)|Q(mentor=me)).select_related('student','mentor')
-        return JsonResponse(dict(profile=profile_card(me,me),public=me.public,
+        return JsonResponse(dict(profile=profile_card(me,me),credentials=badges(user),courses=public_courses(user),public=me.public,
             following=list(me.following.filter(public=True,user__is_active=True).values('pk','name','user__username')),
             followers=[dict(pk=x.pk,name=x.name,public=x.public,user__username=x.user.username if x.public else '') for x in me.followers.select_related('user')],
             notes=list(StudentNote.objects.filter(owner=user).values('id','title','course','extension','published')),
@@ -123,6 +135,8 @@ def community(request):
             if not seeking:
                 me.requests_out.all().delete()
             if not public:
+                Enrollment.objects.filter(owner=user).update(showcase=False)
+                Credential.objects.filter(enrollment__owner=user).update(public=False)
                 Publication.objects.filter(entry__owner=user).delete()
                 StudentNote.objects.filter(owner=user).update(published=False)
         return JsonResponse({'ok':True})
@@ -135,7 +149,7 @@ def community(request):
         return JsonResponse({'ok':True})
     if action in ('publish','withdraw'):
         entry=StudyEntry.objects.select_for_update().filter(owner=user,pk=pk,kind__in=VISIBLE).first()
-        if not entry:
+        if not entry or (entry.kind=='python' and not entry.course_id26):
             return fail('Work unavailable.',404)
         if action=='withdraw':
             Publication.objects.filter(entry=entry).delete()
@@ -216,7 +230,7 @@ def student_notes(request):
     form=request.POST
     action=form.get('action')
     if action=='list':
-        return JsonResponse({'notes':list(notes.order_by('-updated').values('id','title','course','latex','extension','updated','library','resources'))})
+        return JsonResponse({'notes':list(notes.order_by('-updated').values('id','title','course','latex','extension','updated','library','resources','course_id26','published'))})
     if action in ('listNote','unlistNote','links'):
         raw=form.get('id','')
         if not raw.isdecimal() or len(raw)>18:
@@ -255,7 +269,10 @@ def student_notes(request):
             data=pdf_bytes(upload) if ext=='pdf' else word_document(upload)
         except (ValueError,zipfile.BadZipFile,KeyError,RuntimeError,ET.ParseError,EOFError,OSError):
             return fail('Select a valid PDF or Word .docx file up to 5 MB.')
-    note=StudentNote.objects.create(resources=json.loads(links),owner=request.user,title=title,course=course,latex=latex,content=data,extension=ext)
+    key=form.get('courseKey','')
+    if key and not Enrollment.objects.filter(owner=request.user,course=key).exists():
+        return fail('Enroll first.',403)
+    note=StudentNote.objects.create(course_id26=key,resources=json.loads(links),owner=request.user,title=title,course=course,latex=latex,content=data,extension=ext)
     return JsonResponse({'id':note.pk})
 
 

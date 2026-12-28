@@ -1,3 +1,217 @@
+# Phys Notes v45
+
+Run python manage.py migrate before serving the release. Keep your existing course_store and database. Study Studio lives inside owned platform folders. Link your saved work and select sources explicitly. Summaries, briefings, quizzes, cards, Q&A, guides and podcast scripts use your own Settings key. Generated outputs are private and persist in the folder until deleted. Removing a link or source does not purge past outputs. Text downloads include references. Listen uses browser speech synthesis with available voices, not an exported audio file. Excerpts are capped at 24,000 characters per item and 72,000 total, with up to 12 items. PDFs must have a text layer. For audio, video or scans add a transcript. Do not include confidential data or credentials in sources.
+
+The Gunicorn config starts an automatic daily market refresh when MARKET_AUTO_REFRESH is enabled (default). Use JSEARCH_API_KEY, or the existing provider variables. One daily run requests one page per US search across 12 sectors, up to 12 requests per day in addition to board traffic. The loop checks every 30 minutes. UTC date locks in the database prevent duplicate runs across workers. Jobs show links from LinkedIn and Indeed. Daily counts are a sample of posting links, can overlap across categories, and do not measure total hiring. 90 days of history are retained. A failed batch preserves the previous sample. Set MARKET_AUTO_REFRESH=0 and schedule python manage.py refresh_market daily instead when there is no always-on web worker. To retry immediately use python manage.py refresh_market --force.
+
+For Heroku use a shared persistent database across web and scheduled processes. Set PHYS_NOTES_DATABASE_URL to the PostgreSQL connection URL only after planning migration of existing SQLite data. Changing the URL does not copy existing records. Local SQLite remains the default. Do not commit database credentials. The offline HTML preview excludes account data, AI generation and live market results.
+
+# Phys Notes v44
+
+Run `python manage.py migrate` and keep course_store. Set DEBUG=0, stable SECRET_KEY, HOSTS and SITE_URL=https://www.phys-notes.com in production. Use persistent database storage and shared rate limiting before deploying multiple instances. Submit /sitemap.xml to Search Console. Public directories use /learn/, /llms.txt and /robots.txt. Search engines decide indexing and citations.
+
+Keep PHYS_NOTES_VAULT_KEY stable and private. Generate it once for a new installation with `python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"`. Replacing it breaks existing secrets. Set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_VERIFY_SERVICE_SID for SMS, with provider spend limits. Authenticator setup uses a time-based secret and a single-use recovery key. Staff with two-factor enabled must sign in on the main site before opening Studio. Disabling or recovering a factor requires re-enrollment.
+
+Physics AI uses the user's OpenAI key and optional OPENAI_MODEL. It sends recent messages and excerpts from selected Django records. Private chat history remains in the platform database until deletion. Externally managed files and raw attachments are excluded. Support reports are public. Moderate via Studio. Configure JSEARCH_API_KEY for job searches. Resume matching uses browser PDF.js and keyword overlap, without OCR. The HTML preview cannot use live account or provider services.
+
+# Phys Notes v43
+
+Run `python manage.py migrate` on the destination database. Retain your existing course_store. Migration 0033 adds 160 original single-input graph investigations without replacing existing rows. Keep labs/migrations/catalog43.json alongside the migration. The default catalog now includes 260 labs. The searchable topic directory connects 507 related labels drawn from the Georgia State University HyperPhysics alphabetical index (https://hyperphysics.gsu.edu/hbase/indx.html). Tags describe related topics, including applications and prerequisites. Background resources are shared with related labs. The new mark is in phys-notes.svg.
+
+# Phys Notes v42
+
+Retain your existing course_store and run `python manage.py migrate` before serving traffic. Open Dashboard → Community → Physics Q&A to ask questions, reply, vote and report content. Use Django admin to review reports, hide or restore content, and lock or pin questions. The standalone preview uses fictional local discussions.
+
+All 912 equations have distinct names and retain their IDs. Find Document Library under Practice & experiments and use the updated footer for site navigation. Sign-in preferences are managed in Settings.
+
+Local .env email settings now load correctly. On Heroku set the SMTP environment variables directly and use a persistent SECRET_KEY and shared persistent database. Run `python manage.py check_email --connect` or use the Studio email connection test as a superuser. This checks the configured connection without sending mail. Verify delivery separately with a controlled account and review provider delivery logs.
+
+# Phys Notes v41
+
+Run `python manage.py migrate` before starting the new version. Retain your existing course_store. The Notes library shows only contributions explicitly listed by an active student. Existing legacy platform notes and their bookmarks stay outside the public app and Studio. Fresh installations start with no default notes. The standalone preview excludes all student contributions.
+
+The dashboard groups Study plan, Scores by subject and Quiz history inside Study & review. Graphs, Homework tutor and Physics calculators are under Practice & experiments. The featured investigation rotates through the lab catalog by UTC calendar month on page load.
+
+## Email troubleshooting
+
+Use Django for email. The HTML preview cannot send messages. In production set the mail values as Heroku config vars. Local development also reads those keys from a project .env. Environment variables take precedence. Choose the SMTP settings supplied by your provider, for example
+
+    EMAIL_HOST=smtp.example.org
+    EMAIL_PORT=587
+    EMAIL_USE_TLS=true
+    EMAIL_USE_SSL=false
+    EMAIL_HOST_USER=provider-username
+    EMAIL_HOST_PASSWORD=provider-password
+    DEFAULT_FROM_EMAIL=Phys Notes <notifications@phys-notes.com>
+    SITE_URL=https://www.phys-notes.com
+
+Use a sender accepted by the provider. For implicit SSL use 465, SSL true and TLS false. Deploy with DEBUG=0, a stable SECRET_KEY and persistent shared database storage for sessions and email challenges. The app defaults to localhost if no SMTP host is configured. It needs a working relay.
+
+    python manage.py check_email
+    python manage.py check_email --connect
+
+The first command checks settings. The second opens the mail connection and authenticates if credentials are supplied. Neither sends mail. To run against a deployed Heroku app, prefix the command with heroku run and select the target app. To request a single test message, use python manage.py check_email --to your-address@example.org. A provider accepting mail does not guarantee inbox placement. Review provider events and spam folders if necessary. Search web logs for Phys Notes email failures. Notifications require the account's verified email and enabled topic. Verification codes expire after ten minutes and are independent of subscriptions. Personal-storage creations that bypass Django do not trigger server notifications.
+
+# Phys Notes v40
+
+Run `python manage.py migrate` before launch. This version adds private saved equation graphs and course annotations. Graphs store plot settings and parameters so the curve can be reconstructed. The graph menu is under Equations → My saved equation graphs. For non-scalar equations, enter a scalar expression in x. References point to related chapters in OpenStax University Physics on LibreTexts and are not citations for individual derivations.
+
+Select text on a page in a course document that passes the existing 90% threshold. Save the highlight, optionally with a comment. Combine saved annotations across documents from the same course into an editable Notes draft and save it while enrolled. Clear the page search to see persistent highlights. Guests and the HTML preview use browser storage and download a combined text file. Combined notes exceeding the Notes limit are also exported as text. Account saves support 500 entries per course and 500 graphs. A selected personal storage provider takes precedence for highlights and graphs.
+
+title-audit.csv lists the course catalog, modules and reader resources including transcripts and auxiliary files. Titles were reviewed programmatically using tables of contents, linked text, metadata, paired videos and available extracted document text. Filter Basis by Review for unresolved generic titles. The audit did not change progress keys or repackage the original MIT media. Retain the existing course_store or use the course synchronization instructions.
+
+# Phys Notes v39 · Textbook Reader
+
+Run `python manage.py migrate` for the page cache and per-account progress. Use Dashboard → Learning resources → Textbook Reader, or /#textbooks. The former #math route still works.
+
+The included textbooks39.json snapshot contains three LibreTexts libraries, 36 subject shelves, 373 book or collection links and selected OpenStax material. This is a starter collection. Opening another section in Django pulls the original from the math, phys or chem LibreTexts host and caches eligible content. No LibreTexts API key is required. The server needs outbound HTTPS. Figures are remote and require network access. The standalone HTML preview only reads bundled material. If an import fails, follow Original source. The search covers titles in the local catalog, including sections discovered by the importer.
+
+To prefetch more pages, schedule `python manage.py import_textbooks --limit 25` against the same persistent database. Use --root followed by the final 24-character reader URL ID for a particular book, or add --refresh to revisit previously checked pages. No scheduler is installed by this release. On Heroku use a persistent shared database for the cache and account data. The development SQLite database is ephemeral there. To generate a new shelf-only snapshot for review, use --index with a separate JSON output path. Keep the bundled snapshot for preloaded readings.
+
+The included snapshot and HTML preview assume noncommercial educational use. They include material labeled BY-NC and BY-NC-SA. Set TEXTBOOK_ALLOW_NC=0 on Django to omit those bodies from responses. Do not publish the standalone preview or distribute the raw snapshot for commercial use without appropriate permission. Check individual licenses, third-party images and exceptions before publication. The importer filters on the page's attribution URL, which cannot detect all third-party exceptions. Each reading retains its attribution and source links. Reformatted readings retain their source licenses. Other content remains accessible by link.
+
+Users can mark pages read, bookmark, highlight plain text, annotate, and open study tools. Highlights refer to the exact text and offset. An updated source can invalidate the highlight location while the quotation remains in the annotations list. Guest and preview history is browser-local. Signed-in readers use the active storage destination. Export to Notes creates an editable draft for signed-in readers. Guests can download text.
+
+# Phys Notes v38 · Personal storage and compute
+
+Run python manage.py migrate before starting Django. Open Settings → Storage & compute (#settings/connections). Browser storage is local to this browser profile and can be erased by clearing site data. For external services see companion/README.md. Each user runs their own companion. No provider credentials belong in the deployment.
+
+Switching changes which private workspace opens on this device. Returning to platform storage restores the existing workspace. Use the separate copy action for Document Library files that fit. It copies current files, excluding sharing permissions and revision history. Other personal records remain at their original destination. Avoid simultaneous edits on multiple devices. Public work, course submissions and account records stay on the platform. Remote compute transfers notebooks for manual execution.
+
+# Phys Notes 37 · Document Library
+
+Back up your database, install requirements and run python manage.py migrate. Keep library_assets/ with the application. No Google, Microsoft or file storage API key is required. Open Dashboard → Learning resources → Document Library or /#documents.
+
+The standalone HTML opens the library in a temporary browser session. Export or download files before refreshing. For durable storage, named users, private sharing, change detection and access checks, use Django with a persistent database. The supplied local configuration uses SQLite. Configure a persistent database before deploying to Heroku. Do not rely on a dyno's local disk for user files. Configure the reverse proxy and timeouts for your chosen upload limits.
+
+## Files and folders
+
+Drag files into a folder or choose Upload files. Search and sort the current folder. Use Actions to rename, download, move or delete. Empty a folder before deleting it. A deletion is permanent and also removes the stored original. Use the exact Phys Notes username to share a file or folder. The recipient can open Shared with me. Viewers can read and download. Editors can also save supported file edits. Only owners add and manage items and grants. The strongest access across all enclosing folders and direct grants applies. Moving an item changes inherited permissions. Removing a direct grant leaves inherited permissions in place. Previously downloaded copies cannot be recalled.
+
+Files are stored in the Django database in 1 MiB blocks. The first saved upload and current edited version count against the owner's quota. Configurable environment variables LIBRARY_FILE_MB and LIBRARY_USER_MB default to 100 and 500 respectively. Use quotas appropriate to your database. The library validates supported extensions and checks PDF headers and Office containers. It does not include malware scanning. Add upload scanning before accepting untrusted public uploads. Media streaming supports byte ranges for seeking. Playback depends on the browser and codec.
+
+## Editing
+
+Save writes a new version. Export edits writes a local copy. Simultaneous changes are detected on save. This release does not offer live coauthoring. Download the original when advanced formatting matters.
+
+* DOCX supports headings, text styles, lists, alignment, tables and printing. Imported document layout, headers, comments, tracked changes and complex formatting may change or be lost on export.
+* XLSX supports multiple tabs, formulas and basic styling. The browser calculator covers basic arithmetic, cell references and single-range SUM, AVERAGE, MIN, MAX and COUNT. Use a full spreadsheet app to recalculate advanced formulas. Grid limits are 25,000 cells, 1,000 rows and 100 columns. CSV exports plain values. For Google Sheets, download as XLSX, edit and export here, then import the resulting file into Sheets. No live Google Drive sync.
+* PDF annotation includes highlight, ink, text, rectangles, visual cover, rotation and deletion of pages. Annotations flatten into the PDF when saved. Visual cover is not secure redaction. Existing paragraph text cannot be reflowed. Encrypted or signed files should be handled separately.
+* Older DOC and XLS files can be stored and downloaded. Convert them to DOCX or XLSX to edit. Browser text editors support TXT, Markdown, TSV, TeX and Python source.
+
+Third-party browser libraries are packaged in library_assets with license notices. PDF.js 5.4.54, pdf-lib 1.17.1, ExcelJS 4.4.0, Mammoth 1.10.0, docx 9.5.1 and DOMPurify 3.3.1.
+
+# Phys Notes 36
+
+Install requirements, back up the database and run python manage.py migrate before starting the new application. No new API key is needed. Open Dashboard → Articles & research papers. Signed-in members can also open Saved readings from My profile.
+
+arXiv queries use the Atom API. Default results include physics, quantum physics, astrophysics and computer science. Searching with terms, an arXiv identifier or an arXiv abstract link searches across subjects. Results are cached for 30 minutes. Use one shared Django cache across workers for API throttling. The default in-process cache only coordinates one process. For busy deployments coordinate all arXiv requests across processes according to https://info.arxiv.org/help/api/tou.html.
+
+Phys.org search covers the local index built from the general, quantum, optics, particle and nuclear, general physics, and biophysics feeds. Opening Phys.org refreshes the index on demand. Optionally schedule python manage.py refresh_news hourly with a persistent shared database. Original titles, credits and links are retained. See https://phys.org/feeds/ for syndication terms.
+
+The reader displays summaries and abstracts first. HTML text is imported only with a supported CC BY or CC0 license and readable body. Extraction omits figures and may flatten equations. Use the original for citation and precise notation. Source summaries are stable so existing selections keep their locations. Open a reading without full text and choose Annotate your own PDF to import a personal copy you can use. The existing browser PDF.js loader requires internet. Up to 15 MB, 200 pages and 500,000 text characters. No OCR. Only extracted text goes to the private library. Removing the reading deletes that user's annotations and private copy. Highlights cannot overlap.
+
+The HTML preview has a local sample article. Live feeds, private uploads and persistent saves require Django.
+
+# Phys Notes 35
+
+Before opening signup, back up the database, install requirements, run python manage.py migrate and configure outbound email. Use a persistent database. Existing members keep username/password access. In Dashboard → Account settings they can confirm an existing address or add a new one with a code and their current password. Resolve duplicate legacy addresses before verification.
+
+## Email delivery on Heroku
+
+Set the following Config Vars using your mail provider's SMTP credentials and a verified sender.
+
+    EMAIL_HOST=smtp.example.org
+    EMAIL_PORT=587
+    EMAIL_USE_TLS=1
+    EMAIL_USE_SSL=0
+    EMAIL_HOST_USER=your-provider-user
+    EMAIL_HOST_PASSWORD=your-provider-secret
+    DEFAULT_FROM_EMAIL=Phys Notes <notifications@phys-notes.com>
+    SITE_URL=https://www.phys-notes.com
+
+For implicit TLS on 465 set EMAIL_USE_SSL=1 and EMAIL_USE_TLS=0. Never commit credentials. Use DEBUG=0, HTTPS and a stable SECRET_KEY in production. The email backend defaults to Django SMTP. For local development only, set EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend to print messages to a private terminal. Do not use this setting in production.
+
+New accounts must confirm the address before signup. Request the eight-digit code and use it in the same browser within ten minutes. Codes expire after five failed attempts. Resend after one minute. Login defaults to username and password. Switching sign-in methods requires the current password. Email-based methods require verification. Staff admin has separate Django authentication. Keep access to the verified mailbox when using email codes.
+
+Activity notifications are enabled by default and can be controlled separately. Welcome and verification codes are independent. Only new server records send activity emails. Browser-only graph saves and changes to existing documents do not. Notifications run synchronously after commit with no retry queue. Monitor delivery and provider bounces. The IP request throttle uses Django cache (per process by default). Use a shared cache and upstream request limits for multi-worker deployments.
+
+Smoke test with a mailbox you control after SMTP setup. Request a signup code, complete signup, confirm welcome delivery, enroll in a course, save and edit a workbook, then disable that category and create another workbook. Confirm inbox delivery before switching sign-in methods.
+
+# Phys Notes 34
+
+Install dependencies with python -m pip install -r requirements.txt and run python manage.py migrate. Use a persistent database and HTTPS, with DEBUG=0 in production. The Django app now ignores OPENAI_API_KEY. Remove the old shared credential from your environment.
+
+Generate a unique encryption key once on a trusted machine.
+
+    python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+
+Set PHYS_NOTES_VAULT_KEY to this output in Heroku Settings → Config Vars or the server process environment. Keep the same value across workers and deployments. Back it up separately from the database. Changing or losing it makes stored API keys unreadable. Never put it in the HTML, repository or a shared file. Without this variable, online solving and new key storage are unavailable. No site-wide OpenAI key is needed.
+
+Students use Dashboard → Account settings or their header username to save, replace or remove a key, add a picture and update contact information. Saving a key checks its format. The first online request checks provider access. Contact information stays private. A photo follows profile visibility. Personal keys are decrypted on the server for requests. Ensure that request bodies and authorization headers are excluded from logs. Review the privacy policy before enabling uploads.
+
+Dashboard → Learning resources now includes Graphs and Homework tutor. The course catalog features nine illustrated subject certificates. Each links to its own overview and three component courses.
+
+# Phys Notes 33
+
+All 89 courses support three independent credentials. The course overview links to modules, two suggested career pathways and a companion textbook. Migration 0022 adds 43 books. WorldCat links search for library holdings. The recommendations are not an official MIT reading list.
+
+Completion requires all materials, assigned simulation finals and a completed attempt on every knowledge check. Proficiency also requires a best-score average of 80% across modules and all mapped submissions, with independent practice if no problem sets are assigned. Use the outstanding assignment links under Certificates to create linked work. Earlier unlinked submissions remain saved and do not automatically count. Mastery adds a research or computational report scored by staff under Django admin > Capstones. Mark Reviewed after scoring question and method, analysis and evidence, and interpretation and limitations from 0 to 4 each. Passing score is 9/12. Each of nine subject certificates is issued automatically after proficiency in its three courses. Manage visibility from the first course of the group.
+
+Historical release notes follow. Current credential rules above supersede older eligibility requirements.
+
+Run python manage.py migrate before starting Django. Keep your existing database and make a backup before upgrading. Run python manage.py restore_ocw ~/Desktop/mit_courses to make PDFs available locally. The download excludes original OCW archives. Original PDFs fall back to MIT when not restored. Low-coverage PowerPoint slides open in the online Microsoft document viewer using public MIT links. External viewing requires internet and host permission.
+
+Courses use the existing lab final quiz submission as completion, including previous attempts. One attempt counts in all modules assigning the same lab. No score minimum is applied. Existing issued certificates remain intact. See Module-labs.json for the assignments. Automatically inferred titles and lab associations should be reviewed before formal use.
+
+Under My profile, publish your profile and individually select courses to show. Course cards show completed module counts. Publish individual work samples in Portfolio. Hiding a course leaves independently published items visible. Making the profile private removes course sharing.
+
+Document coverage is an estimate. For PDFs, compare recovered printable character frequencies by page to an independent PDFKit extraction after Unicode normalization. Use the intersection divided by the larger character count, averaged across pages. Sparse pages with fewer than 12 letters or replacement/private-use characters are scored zero. Slide text is compared to the XML text runs. Only scores of at least 90% use the native text reader. This measures coverage, not reading order or equation accuracy. Two HTML exam indexes mislabeled as PDFs link to the exams page. See document-scores.json for the inventory.
+
+# Phys Notes 31
+
+Modules now group assigned resources by Readings, Videos and Assignments. Related lectures are optional. Original progress keys and course enrollment records are unchanged. To update a v30 installation replace index.html only. No database migration is needed for this update.
+
+# Phys Notes 30
+
+Open /#courses and select a lesson or use Resources. The course reader loads extracted pages directly from readings30. The scans30 directory contains page images for sparse or image-based source pages. Both directories and readers are required for the complete Django experience. No extraction service or API key is needed for reading. Use the setup below to run Django. Restoring original PDFs is optional and improves the equation and diagram comparison view.
+
+Reading-inventory.json lists resource counts by edition, including repeat references to shared materials. Text extraction can lose subscripts, columns and figures. The two mislabeled quiz PDFs in 8.022 supplied an HTML exam index and are linked back to MIT. Hosted lecture streams require internet and permission to embed. Use Switch player or the source link when playback is unavailable. Transcripts are supplied where available.
+
+The standalone preview uses gzip decompression in current browsers to open course content locally. It excludes scan images and original PDFs. Serve over HTTP for video providers that require a referring site. For authenticated use, run Django.
+
+# Phys Notes 29
+
+Open /#courses for the redesigned catalog and classroom. The standalone HTML starts on Courses. Sign in through Django for My learning, course progress, assignments, discussions and certificates. Within a module, open an assigned material to navigate adjacent lessons and mark it complete. Resource library items outside the assignment list do not change progress.
+
+## Tools and content
+
+Use the setup below. Run restore_ocw against your original MIT course folder for reliable inline PDFs. Source links remain for other installations. Video streams require internet and embedding permission. Readers include extracted transcript and slide text where available and PDF excerpts from up to three opening pages. Check automatically generated passage questions before graded use. Open Trivia DB science, computer and mathematics seed data in trivia28.json and live matching questions are from https://opentdb.com/ under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ with HTML entities decoded and options shuffled.
+
+The graphing calculator supports explicit functions of x, radians or degrees, a parameter slider, and numeric pairs. Enter multiplication as * for clarity. One chart can be recalled per browser tab. The tutor handles basic arithmetic, simple linear and standard-form quadratic examples and plots locally. Other requests including attachments require authenticated Django and a personal OpenAI key. The HTML preview is for local browsing. It has no server-side grading or hosted tutor.
+
+## Setup
+
+Run inside the unzipped project with Python 3.12 or newer.
+
+    python -m pip install -r requirements.txt
+    python manage.py migrate
+    python manage.py runserver
+
+Visit http://127.0.0.1:8000/#courses and create an account. Use #graphs and #ask for the new tools. See OCW-IMPORT.json for the inventory by edition. 89 local OCW ZIPs were indexed. Course text and resource metadata are included. Original packages, local user data and binary assets are excluded. Reader links fall back to MIT without the files. Restore locally on persistent storage with
+
+    python manage.py restore_ocw ~/Desktop/mit_courses
+
+Course order and task matching are heuristic. The six matching certificate tracks retain their custom checks. All editions now support certificates. Review course mappings, especially attachments and handouts, before assigning to a class. Existing v26 progress is positional and should be backed up before switching catalogs. Self-reported completion is for study guidance only.
+
+Homework tutor uses the signed-in learner’s own OpenAI key and optional TUTOR_MODEL (default gpt-4.1-mini). Requests send recent text and the current upload to OpenAI. No key is included. Only enable after configuring billing, quotas and student data policies. Chat is transient. Review generated answers. The development throttle is per process. For production set DEBUG=0, SECRET_KEY and HOSTS and provision persistent database and course storage. Default SQLite is local only. Run migrations before serving. No live deployment included.
+
+Observations are private by default. Save notes and finish a final quiz to see shared copies. Withdraw removes your copy. Discussion is visible to enrolled users. Graph recall uses session storage. Inserted charts are saved inside the parent document. Python embeds are linked code previews in private notebook and report views. Use the workbook link to execute code.
+
+Course text adapted from MIT OpenCourseWare https://ocw.mit.edu/ under CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ except where otherwise indicated. See course readers and inventory for authors and sources. Phys Notes independently reorganizes lessons and adds ISLE prompts. No MIT credits or endorsement.
+
+
+
 # Phys Notes 25
 
 Run the Django application for multi-user résumé reviews, private file storage and authenticated Wolfram|Alpha access. Phys-Notes-v25.html is a standalone preview.
@@ -163,7 +377,6 @@ Each lab offers a three-question investigation quiz and a five-question reading 
 Use Studio → Physics to edit concepts and numeric exercises. Numeric grading allows 1% relative error and requires exact zero for a zero target. The latest score is saved to the signed-in notebook. Download the detailed PDF or print the review before leaving the page or starting another attempt. Full answer sheets are temporary. Browser grading is intended for practice. Previous scores remain readable.
 
 ## Publish material
-Use Studio → Physics or College notes. Text tools insert simple formatting, headings, lists and inline formulas. The adjacent interactive preview is local to your draft. Save to publish. Private notes are superuser-only. Original Notion materials stay in Notion. Never distribute the source ZIP publicly because college.json contains your private index.
 
 A lab needs a unique lowercase slug. Pick a built-in simulation, or supply a custom function in x with axis labels, units and finite bounds. Set lower < initial < upper. The formula editor supports real numbers, pi, +, -, *, /, **, parentheses, sin, cos, asin, atan, exp, log, sqrt, abs. Example: 0.5*9.81*x**2. The graph samples the domain, so avoid singularities. Built-in animations keep their own ranges, equations and units. Editing their drawing code still requires JavaScript. The custom graph overrides any selected animation. The second quiz question can be computed or manually supplied. The homepage uses the orbit lab as its featured investigation.
 

@@ -91,7 +91,8 @@ def posting(url):
         return
 
 
-def jobs(key,provider='rapidapi'):
+def jobs(key,provider='rapidapi',filters=None):
+    filters=filters or {}
     if provider=='rapidapi':
         host='jsearch.p.rapidapi.com'
         endpoint='https://'+host+'/search?'
@@ -102,8 +103,8 @@ def jobs(key,provider='rapidapi'):
     else:
         raise ValueError('Unknown provider')
     found={}
-    for query in ('physicist OR "physics engineer" in United States','physics research scientist in United States'):
-        params=urlencode(dict(query=query,country='us',page=1,num_pages=1))
+    for query in ([filters['query']] if filters else ('physicist OR "physics engineer" in United States','physics research scientist in United States')):
+        params=urlencode(dict(dict(query=query,country='us',page=1,num_pages=1),**filters))
         data=read(endpoint+params,headers)
         rows=job_rows(data)
         for job in rows:
@@ -121,7 +122,7 @@ def jobs(key,provider='rapidapi'):
                     location=job.get('job_location') or ', '.join(str(x) for x in (job.get('job_city'),job.get('job_state')) if x)
                     found[url]=dict(title=job['job_title'],company=job.get('employer_name') or '',
                                     location=location or ('Remote' if job.get('job_is_remote') else ''),
-                                    description=desc[:25000] or 'See the original posting for details.',source=source,url=url)
+                                    posted=job.get('job_posted_at_datetime_utc'),remote=job.get('job_is_remote'),employment=job.get('job_employment_type'),salary=job.get('job_max_salary'),period=job.get('job_salary_period'),currency=job.get('job_salary_currency'),description=desc[:25000] or 'See the original posting for details.',source=source,url=url)
         if found:
             break
     return list(found.values())
@@ -154,11 +155,22 @@ def listings(request, kind):
         return JsonResponse(dict(items=[],status='provider'))
     if kind == 'jobs' and not key:
         return JsonResponse(dict(items=[],status='unconfigured'))
-    name = 'feed24-'+kind+sha256((provider+key).encode()).hexdigest()[:16]
+    filters={}
+    if kind=='jobs' and request.GET.get('q'):
+        g=request.GET
+        filters=dict(query=g['q'][:100]+' in '+(g.get('where','')[:80] or 'United States'),page=min(20,int(g['page'])) if re.fullmatch('[1-9][0-9]?',g.get('page','')) else 1)
+        if g.get('date') in ('today','3days','week','month'):filters['date_posted']=g['date']
+        if g.get('type') in ('FULLTIME','PARTTIME','CONTRACTOR','INTERN'):filters['employment_types']=g['type']
+        if g.get('remote'):filters['remote_jobs_only']='true'
+        if g.get('level') in ('under_3_years_experience','more_than_3_years_experience','no_experience'):filters['job_requirements']=g['level']
+        bucket='jobquery44:'+str(request.user.pk or request.META.get('REMOTE_ADDR'))
+        cache.add(bucket,0,300)
+        if cache.incr(bucket)>30:return JsonResponse(dict(items=[],status='quota'))
+    name = 'feed44-'+sha256(str(filters).encode()).hexdigest()[:20]+kind+sha256((provider+key).encode()).hexdigest()[:16]
     result = cache.get(name)
     if result is None:
         try:
-            items = jobs(key,provider) if kind=='jobs' else research()
+            items = (jobs(key,provider,filters) if filters else jobs(key,provider)) if kind=='jobs' else research()
             result = dict(items=items,status='ok',asof=datetime.datetime.now(datetime.timezone.utc).isoformat())
             if items:
                 cache.set(name+'-last',result,86400)
